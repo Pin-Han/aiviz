@@ -36,6 +36,42 @@ describe('fetchPage', () => {
     await expect(fetchPage('https://shop.com/', {}, 1000)).rejects.toBeInstanceOf(UnsafeUrlError)
   })
 
+  it('refuses a redirect to a non-default port', async () => {
+    const spy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(redirect('https://shop.com:8443/admin'))
+
+    await expect(fetchPage('https://shop.com/', {}, 1000)).rejects.toBeInstanceOf(UnsafeUrlError)
+    expect(spy).toHaveBeenCalledTimes(1)
+  })
+
+  it('accepts an explicit :443', async () => {
+    vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(redirect('https://shop.com:443/next'))
+      .mockResolvedValueOnce(new Response('ok', { status: 200 }))
+
+    expect((await fetchPage('https://shop.com/', {}, 1000)).text).toBe('ok')
+  })
+
+  it('refuses a body over 2 MB', async () => {
+    const chunk = new Uint8Array(500_000)
+    let sent = 0
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        if (sent >= 5) return controller.close()
+        sent++
+        controller.enqueue(chunk)
+      },
+    })
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response(body, { status: 200 }))
+
+    await expect(fetchPage('https://shop.com/', {}, 1000)).rejects.toThrow('response_too_large')
+  })
+
+  it('decodes the body as UTF-8', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response('運費 €5', { status: 200 }))
+
+    expect((await fetchPage('https://shop.com/', {}, 1000)).text).toBe('運費 €5')
+  })
+
   it('gives up after too many redirects', async () => {
     vi.spyOn(globalThis, 'fetch').mockImplementation(async () => redirect('https://shop.com/loop'))
 
