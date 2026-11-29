@@ -9,6 +9,7 @@ import { detectPageType } from './_lib/page-detector.js'
 import { parseRobotsTxt, AI_BOTS } from './_rules/accessibility/robots-txt.js'
 import { translateRuleResults } from './_lib/rule-i18n.js'
 import { getClientIp } from './_lib/client-ip.js'
+import { discoverStore, withScheme } from './_lib/discover.js'
 
 function isValidUrl(str: string): boolean {
   try {
@@ -59,7 +60,8 @@ export default async function handler(
   }
 
   // Parse and validate input
-  const { url, locale } = req.body ?? {}
+  const { url: rawUrl, locale } = req.body ?? {}
+  const url = typeof rawUrl === 'string' ? withScheme(rawUrl) : rawUrl
   const lang = locale === 'en' ? 'en' : 'zh-TW'
 
   if (!url || typeof url !== 'string' || !isValidUrl(url)) {
@@ -83,26 +85,47 @@ export default async function handler(
   }
 
   try {
-    // Step 1: Crawl
-    const crawlResult = await crawlUrl(url)
+    // Step 1: Crawl the page the user entered
+    const inputCrawl = await crawlUrl(url)
+    const inputData = parseHtml(inputCrawl.html, inputCrawl.url, inputCrawl.crawlTimeMs)
 
-    // Step 2: Parse
-    const pageData = parseHtml(crawlResult.html, crawlResult.url, crawlResult.crawlTimeMs)
-
-    // Step 3: Detect platform & page type
+    // Step 2: Detect platform & page type
     const isShopify = /myshopify\.com/i.test(url)
-      || /cdn\.shopify\.com/i.test(crawlResult.html)
-      || /Shopify\.theme/i.test(crawlResult.html)
-      || /<meta[^>]+name=["']generator["'][^>]+content=["']Shopify/i.test(crawlResult.html)
+      || /cdn\.shopify\.com/i.test(inputCrawl.html)
+      || /Shopify\.theme/i.test(inputCrawl.html)
+      || /<meta[^>]+name=["']generator["'][^>]+content=["']Shopify/i.test(inputCrawl.html)
     const platform = isShopify ? 'shopify' as const : null
+    const inputType = detectPageType(inputData)
 
-    const pageType = detectPageType(pageData)
+    // Step 3: Find the store's pages; a non-product input is scored through
+    // the first product page found (keeping the input if that page fails).
+    const found = await discoverStore(url, inputCrawl.html, isShopify)
+      .catch(() => ({ policies: [], products: [] }))
+
+    let crawlResult = inputCrawl
+    let pageData = inputData
+    let pageType = inputType
+    let analyzedUrl = url
+    if (inputType !== 'product' && found.products.length > 0) {
+      const candidate = found.products[0].url
+      try {
+        const productCrawl = await crawlUrl(candidate)
+        crawlResult = productCrawl
+        pageData = parseHtml(productCrawl.html, productCrawl.url, productCrawl.crawlTimeMs)
+        pageType = detectPageType(pageData)
+        analyzedUrl = candidate
+      } catch {
+        // Keep the page the user entered.
+      }
+    }
+    const substituted = analyzedUrl !== url
+
     let pageTypeMessage: string | undefined
-    if (pageType === 'homepage') {
+    if (!substituted && pageType === 'homepage') {
       pageTypeMessage = lang === 'en'
         ? 'This appears to be a homepage, not a product page. Homepages typically don\'t have Product Schema — this is normal. Try entering a single product URL for a more accurate analysis.'
         : '偵測到這是首頁而非商品頁。首頁通常不包含 Product Schema，這是正常的。建議輸入單一商品的 URL 以獲得更準確的分析。'
-    } else if (pageType === 'other') {
+    } else if (!substituted && pageType === 'other') {
       pageTypeMessage = lang === 'en'
         ? 'This page may not be a product page. If it is a product page but lacks structured data, see the fix suggestions below.'
         : '此頁面可能不是商品頁。如果這是商品頁但缺少結構化資料，請參考下方的修復建議。'
@@ -206,7 +229,7 @@ export default async function handler(
       .reduce((sum, r) => sum + r.score, 0)
 
     const response: AnalysisResponse = {
-      url,
+      url: analyzedUrl,
       analyzedAt: new Date().toISOString(),
       score: {
         total: accessibilityScore + basicScore + advancedScore,
@@ -220,6 +243,13 @@ export default async function handler(
       pageType,
       pageTypeMessage,
       platform,
+      discovery: {
+        inputUrl: url,
+        analyzedUrl,
+        substituted,
+        policies: found.policies,
+        products: found.products,
+      },
       meta: {
         crawlTimeMs: crawlResult.crawlTimeMs,
         aiCallTimeMs,

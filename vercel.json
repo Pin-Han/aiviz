@@ -4,7 +4,7 @@
   "installCommand": "npm install",
   "functions": {
     "api/analyze.ts": {
-      "maxDuration": 30
+      "maxDuration": 45
     },
     "api/ai-answers/start.ts": {
       "maxDuration": 20
