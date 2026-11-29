@@ -209,7 +209,7 @@ function Landing({ onAnalyze, onAbout, onBlog }: { onAnalyze: (url: string) => v
           {t('landing.title.line1')}<br className="sm:hidden" />
           <span className="text-accent">{t('landing.title.line2')}</span>
         </h1>
-        <p className="text-sm text-text-muted max-w-md mx-auto leading-relaxed whitespace-pre-line">
+        <p className="text-base text-text-primary/80 max-w-md mx-auto leading-relaxed whitespace-pre-line">
           {t('landing.subtitle')}
         </p>
       </div>

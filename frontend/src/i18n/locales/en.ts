@@ -32,8 +32,28 @@ const en: Record<string, string> = {
   'error.network': 'Network error. Please check your connection and try again.',
 
   // ── Report ───────────────────────────────────────────
-  'report.tag': 'REPORT',
-  'report.rescan': 'RESCAN',
+  'report.rescan': 'Check again',
+
+  // ── Visibility / Details ─────────────────────────────
+  'visibility.title': 'Can AI see your content?',
+  'visibility.verdict.visible': 'Yes, it can',
+  'visibility.verdict.partial': 'Partly',
+  'visibility.verdict.blocked': 'No, it can\'t',
+  'visibility.sub.visible': 'AI crawlers can get in and read your product content.',
+  'visibility.sub.partial': 'AI can see only part of it. The blockers are marked below.',
+  'visibility.sub.blocked': 'AI can\'t read your product content yet. Fix the items marked below first.',
+  'visibility.crawlers': 'AI crawlers',
+  'visibility.content': 'Page content',
+  'visibility.analyzed': 'Analyzed: {page}',
+  'visibility.inputWasNotProduct': '(the page you entered isn\'t a product page)',
+  'visibility.found': 'Found {policies} policy pages and {products} product pages',
+  'visibility.foundProductsOnly': 'Found {products} product pages',
+  'visibility.showPages': 'Show',
+  'visibility.hidePages': 'Hide',
+  'details.title': 'All checks',
+  'details.total': 'Total score {score} / {max}',
+  'details.show': 'Show',
+  'details.hide': 'Hide',
   'report.verdict.excellent.text': 'Your product performs excellently in AI search',
   'report.verdict.excellent.sub': 'AI search engines can fully understand and may recommend your product',
   'report.verdict.good.text': 'AI can find your product, but there\'s room for improvement',
@@ -44,7 +64,7 @@ const en: Record<string, string> = {
   'report.verdict.poor.sub': 'AI crawlers cannot obtain meaningful product information — optimization is urgently needed',
 
   // ── Page Type Warning ────────────────────────────────
-  'pageType.tryProduct': 'TRY A PRODUCT URL',
+  'pageType.tryProduct': 'Try a product URL',
   'pageType.example': '{domain}/products/product-name or {domain}/shop/product-name',
 
   // ── Dynamic Render Warning ───────────────────────────
@@ -52,7 +72,7 @@ const en: Record<string, string> = {
   'dynamic.desc': 'AI crawlers (GPTBot, PerplexityBot) may not be able to read your product information.',
   'dynamic.marketplace': 'Marketplace product pages are controlled by the platform. Consider building an independent product website.',
   'dynamic.comingSoon': 'COMING SOON: AI Brand Monitoring',
-  'dynamic.recommended': 'RECOMMENDED',
+  'dynamic.recommended': 'Recommended',
   'dynamic.fix1': '1. Use SSR to ensure AI crawlers can read your content',
   'dynamic.fix2': '2. Embed JSON-LD in HTML instead of injecting via JavaScript',
 
@@ -68,9 +88,9 @@ const en: Record<string, string> = {
   'category.basic': 'Structured Data',
   'category.basic.full': 'Structured Data',
   'category.advanced': 'Advanced',
-  'category.accessibility.tag': 'CRAWLER ACCESS',
-  'category.basic.tag': 'STRUCTURED DATA',
-  'category.advanced.tag': 'ADVANCED',
+  'category.accessibility.tag': 'Crawler access',
+  'category.basic.tag': 'Structured data',
+  'category.advanced.tag': 'Advanced',
 
   // ── Radar Chart ──────────────────────────────────────
   'radar.title': 'Score Distribution',
@@ -81,13 +101,12 @@ const en: Record<string, string> = {
 
   // ── Narrative Report ─────────────────────────────────
   'narrative.title': 'Your product\'s journey in AI search',
-  'narrative.tag': '3-LAYER ANALYSIS',
   'narrative.layer1.title': 'Can AI crawlers access your page?',
-  'narrative.layer1.subtitle': 'CRAWLER ACCESS',
+  'narrative.layer1.subtitle': 'Crawler access',
   'narrative.layer2.title': 'Can AI understand what you\'re selling?',
-  'narrative.layer2.subtitle': 'STRUCTURED DATA',
+  'narrative.layer2.subtitle': 'Structured data',
   'narrative.layer3.title': 'Is your page optimized for AI?',
-  'narrative.layer3.subtitle': 'ADVANCED OPTIMIZATION',
+  'narrative.layer3.subtitle': 'Advanced optimization',
   'narrative.access.good': 'AI crawlers can access your page normally',
   'narrative.access.warn': 'Mostly accessible, but with minor issues: {issues}',
   'narrative.access.bad': 'AI crawler access is blocked: {issues}',
@@ -103,12 +122,11 @@ const en: Record<string, string> = {
   'rules.collapsed.count': '{count} more checks unavailable without Product Schema',
   'rules.collapsed.unlock': 'Will unlock once Product Schema is added',
   'rules.fix': 'Fix',
-  'rules.copy': 'COPY',
-  'rules.copied': 'COPIED',
+  'rules.copy': 'Copy',
+  'rules.copied': 'Copied',
 
   // ── Search Simulation ────────────────────────────────
   'search.title': 'AI Search Simulation',
-  'search.tag': 'SIMULATED',
   'search.desc': 'Based on structured data quality, simulate the likelihood of your product being recommended in AI search',
   'search.disclaimer': 'This is a simulated analysis based on structured data, not real-time search results. Actual rankings are affected by brand awareness, user behavior, AI algorithms, and other factors.',
   'search.wouldRecommend': 'Likely to be recommended',
@@ -120,40 +138,39 @@ const en: Record<string, string> = {
   'search.visibility.none': 'None',
 
   // ── AI Readability ───────────────────────────────────
-  'aiReadability.unavailable': 'AI READABILITY UNAVAILABLE',
+  'aiReadability.unavailable': 'AI readability assessment unavailable',
   'aiReadability.title': 'AI Readability Assessment',
-  'aiReadability.tag': 'AI ANALYSIS',
-  'aiReadability.citation': 'AI CITATION LIKELIHOOD',
-  'aiReadability.strengths': 'STRENGTHS',
-  'aiReadability.weaknesses': 'WEAKNESSES',
+  'aiReadability.tag': 'AI analysis',
+  'aiReadability.citation': 'Chance AI cites you',
+  'aiReadability.strengths': 'Strengths',
+  'aiReadability.weaknesses': 'Weaknesses',
 
   // ── AI Suggestions ───────────────────────────────────
   'suggestions.allPass': 'Excellent performance — no fixes needed',
-  'suggestions.title': 'AI-Suggested Fixes',
-  'suggestions.tag': 'AI POWERED',
-  'suggestions.priorityFixes': 'PRIORITY FIXES',
+  'suggestions.title': 'Help AI understand you: what to fix',
+  'suggestions.priorityFixes': 'Fix first',
   'suggestions.showCode': '\u25BC Show fix code',
   'suggestions.hideCode': '\u25B2 Hide code',
   'suggestions.schemaUnlock': 'Add Product Schema to unlock {count} improvements',
-  'suggestions.ptsPotential': '+{pts} pts potential',
+  'suggestions.ptsPotential': '+{pts} pts',
 
   // ── Fix Suggestions ──────────────────────────────────
   'fix.allPass': 'All checks passed',
-  'fix.allPassTag': 'ALL CHECKS PASSED',
+  'fix.allPassTag': 'All checks passed',
   'fix.title': 'Priority Fixes',
-  'fix.tag': 'BY IMPACT',
+  'fix.tag': 'Sorted by impact',
   'fix.schemaUnlock': 'Add Product Schema to unlock {count} improvements',
   'fix.includes': 'Includes: {names}',
 
   // ── Share ────────────────────────────────────────────
-  'share.copied': 'COPIED',
-  'share.button': 'SHARE',
+  'share.copied': 'Copied',
+  'share.button': 'Share',
   'share.prompt': 'Copy this link to share the report:',
 
   // ── CTA ──────────────────────────────────────────────
   'cta.title': 'Want to track your AI visibility over time?',
   'cta.desc': 'Automated scans and change alerts — AI monitoring is in development. Leave your email for early access. Shopify stores can already test how AI answers their customers with SEO Checkup.',
-  'cta.button': 'GET EARLY ACCESS',
+  'cta.button': 'Get early access',
   'cta.consulting': 'Or inquire about SEO / AEO / GEO consulting \u2192',
 
   // ── Shopify CTA ─────────────────────────────────────

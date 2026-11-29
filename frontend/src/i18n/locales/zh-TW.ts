@@ -32,8 +32,28 @@ const zhTW: Record<string, string> = {
   'error.network': '網路連線錯誤，請檢查網路後再試',
 
   // ── Report ───────────────────────────────────────────
-  'report.tag': 'REPORT',
-  'report.rescan': 'RESCAN',
+  'report.rescan': '重新檢查',
+
+  // ── Visibility / Details ─────────────────────────────
+  'visibility.title': 'AI 看得到你的內容嗎？',
+  'visibility.verdict.visible': '看得到',
+  'visibility.verdict.partial': '部分看不到',
+  'visibility.verdict.blocked': '看不到',
+  'visibility.sub.visible': 'AI 爬蟲進得來，也讀得到你的商品內容。',
+  'visibility.sub.partial': 'AI 只看得到一部分，下面標出哪裡有阻礙。',
+  'visibility.sub.blocked': 'AI 目前讀不到你的商品內容，請先處理下面標出的項目。',
+  'visibility.crawlers': 'AI 爬蟲',
+  'visibility.content': '頁面內容',
+  'visibility.analyzed': '分析的是 {page}',
+  'visibility.inputWasNotProduct': '（你輸入的不是商品頁）',
+  'visibility.found': '找到 {policies} 個政策頁、{products} 個商品頁',
+  'visibility.foundProductsOnly': '找到 {products} 個商品頁',
+  'visibility.showPages': '查看',
+  'visibility.hidePages': '收起',
+  'details.title': '詳細檢查項目',
+  'details.total': '總分 {score} / {max}',
+  'details.show': '展開',
+  'details.hide': '收起',
   'report.verdict.excellent.text': '你的商品在 AI 搜尋中表現優異',
   'report.verdict.excellent.sub': 'AI 搜尋引擎能充分理解並可能推薦你的商品',
   'report.verdict.good.text': 'AI 可以找到你的商品，但還有提升空間',
@@ -44,7 +64,7 @@ const zhTW: Record<string, string> = {
   'report.verdict.poor.sub': 'AI 爬蟲無法取得有意義的商品資訊，急需優化',
 
   // ── Page Type Warning ────────────────────────────────
-  'pageType.tryProduct': 'TRY A PRODUCT URL',
+  'pageType.tryProduct': '請改試商品網址',
   'pageType.example': '{domain}/products/商品名稱 or {domain}/shop/商品名稱',
 
   // ── Dynamic Render Warning ───────────────────────────
@@ -52,7 +72,7 @@ const zhTW: Record<string, string> = {
   'dynamic.desc': 'AI 爬蟲（GPTBot、PerplexityBot）可能無法讀取你的商品資訊。',
   'dynamic.marketplace': '平台商品頁面由平台控制渲染方式，建議考慮建立獨立商品網站。',
   'dynamic.comingSoon': 'COMING SOON: AI 品牌監測',
-  'dynamic.recommended': 'RECOMMENDED',
+  'dynamic.recommended': '建議做法',
   'dynamic.fix1': '1. 採用 SSR 確保 AI 爬蟲能讀取內容',
   'dynamic.fix2': '2. 在 HTML 中內嵌 JSON-LD，不依賴 JS 動態插入',
 
@@ -68,9 +88,9 @@ const zhTW: Record<string, string> = {
   'category.basic': '結構化資料',
   'category.basic.full': '結構化資料',
   'category.advanced': '進階優化',
-  'category.accessibility.tag': 'CRAWLER ACCESS',
-  'category.basic.tag': 'STRUCTURED DATA',
-  'category.advanced.tag': 'ADVANCED',
+  'category.accessibility.tag': '爬蟲存取',
+  'category.basic.tag': '結構化資料',
+  'category.advanced.tag': '進階優化',
 
   // ── Radar Chart ──────────────────────────────────────
   'radar.title': 'Score Distribution',
@@ -81,13 +101,12 @@ const zhTW: Record<string, string> = {
 
   // ── Narrative Report ─────────────────────────────────
   'narrative.title': '你的商品在 AI 搜尋中的旅程',
-  'narrative.tag': '3-LAYER ANALYSIS',
   'narrative.layer1.title': 'AI 爬蟲進得來嗎？',
-  'narrative.layer1.subtitle': 'CRAWLER ACCESS',
+  'narrative.layer1.subtitle': '爬蟲存取',
   'narrative.layer2.title': 'AI 看得懂你在賣什麼嗎？',
-  'narrative.layer2.subtitle': 'STRUCTURED DATA',
+  'narrative.layer2.subtitle': '結構化資料',
   'narrative.layer3.title': '你的頁面有為 AI 優化嗎？',
-  'narrative.layer3.subtitle': 'ADVANCED OPTIMIZATION',
+  'narrative.layer3.subtitle': '進階優化',
   'narrative.access.good': 'AI 爬蟲可以正常存取你的頁面',
   'narrative.access.warn': '大致可存取，但有小問題：{issues}',
   'narrative.access.bad': 'AI 爬蟲存取受阻：{issues}',
@@ -103,12 +122,11 @@ const zhTW: Record<string, string> = {
   'rules.collapsed.count': '另有 {count} 項因缺少 Product Schema 而無法檢查',
   'rules.collapsed.unlock': '加入 Product Schema 後自動解鎖',
   'rules.fix': 'Fix',
-  'rules.copy': 'COPY',
-  'rules.copied': 'COPIED',
+  'rules.copy': '複製',
+  'rules.copied': '已複製',
 
   // ── Search Simulation ────────────────────────────────
   'search.title': 'AI 搜尋模擬',
-  'search.tag': 'SIMULATED',
   'search.desc': '根據頁面結構化資料品質，模擬你的商品在 AI 搜尋中被推薦的可能性',
   'search.disclaimer': '以下為基於結構化資料的模擬分析，非即時搜尋結果。實際排名受品牌知名度、用戶行為、AI 演算法等多重因素影響。',
   'search.wouldRecommend': '可能被推薦',
@@ -120,40 +138,39 @@ const zhTW: Record<string, string> = {
   'search.visibility.none': '無',
 
   // ── AI Readability ───────────────────────────────────
-  'aiReadability.unavailable': 'AI READABILITY UNAVAILABLE',
+  'aiReadability.unavailable': 'AI 可讀性評估暫時無法使用',
   'aiReadability.title': 'AI 可讀性評估',
-  'aiReadability.tag': 'AI ANALYSIS',
-  'aiReadability.citation': 'AI CITATION LIKELIHOOD',
-  'aiReadability.strengths': 'STRENGTHS',
-  'aiReadability.weaknesses': 'WEAKNESSES',
+  'aiReadability.tag': 'AI 分析',
+  'aiReadability.citation': '被 AI 引用的可能性',
+  'aiReadability.strengths': '優點',
+  'aiReadability.weaknesses': '待改善',
 
   // ── AI Suggestions ───────────────────────────────────
   'suggestions.allPass': '表現優異，目前無需修正',
-  'suggestions.title': 'AI 建議的修正方向',
-  'suggestions.tag': 'AI POWERED',
-  'suggestions.priorityFixes': 'PRIORITY FIXES',
+  'suggestions.title': '讓 AI 更容易看懂：該修哪裡',
+  'suggestions.priorityFixes': '優先修正',
   'suggestions.showCode': '\u25BC 查看修復程式碼',
   'suggestions.hideCode': '\u25B2 隱藏程式碼',
   'suggestions.schemaUnlock': '加入 Product Schema 後可解鎖 {count} 項改善',
-  'suggestions.ptsPotential': '+{pts} pts potential',
+  'suggestions.ptsPotential': '+{pts} 分',
 
   // ── Fix Suggestions ──────────────────────────────────
   'fix.allPass': '所有項目都通過了',
-  'fix.allPassTag': 'ALL CHECKS PASSED',
+  'fix.allPassTag': '全部通過',
   'fix.title': '優先修復建議',
-  'fix.tag': 'BY IMPACT',
+  'fix.tag': '依影響程度排序',
   'fix.schemaUnlock': '加入 Product Schema 後可解鎖 {count} 項改善',
   'fix.includes': '包含：{names}',
 
   // ── Share ────────────────────────────────────────────
-  'share.copied': 'COPIED',
-  'share.button': 'SHARE',
+  'share.copied': '已複製',
+  'share.button': '分享',
   'share.prompt': '複製此連結分享報告：',
 
   // ── CTA ──────────────────────────────────────────────
   'cta.title': '想持續追蹤你的 AI 可見度？',
   'cta.desc': '自動定期掃描、變化通知 — AI 監控功能開發中，留下 email 搶先體驗。Shopify 店家可以先用 SEO Checkup 實測 AI 怎麼回答你的顧客。',
-  'cta.button': 'GET EARLY ACCESS',
+  'cta.button': '搶先體驗',
   'cta.consulting': '或洽詢 SEO / AEO / GEO 顧問服務 \u2192',
 
   // ── Shopify CTA ─────────────────────────────────────
