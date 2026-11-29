@@ -2,11 +2,11 @@ const en: Record<string, string> = {
   // ── Landing ──────────────────────────────────────────
   'landing.title.line1': 'Your product — ',
   'landing.title.line2': 'Can AI find it?',
-  'landing.subtitle': 'Scan your product page in 60 seconds, check AI search engine visibility,\nand get copy-paste fix code',
+  'landing.subtitle': 'Enter a store or product page URL and see in 60 seconds whether AI search can find and understand your products.\nShopify stores also see how AI answers their customers',
   'landing.feature1.title': 'Structured Data Scoring',
   'landing.feature1.desc': 'Scan schema.org markup completeness with 8 check rules',
-  'landing.feature2.title': 'AI Readability Assessment',
-  'landing.feature2.desc': 'Diagnose your product data quality from an AI search engine perspective',
+  'landing.feature2.title': 'AI Shopping Assistant Test',
+  'landing.feature2.desc': "Ask your Shopify store's AI assistant shopper questions and see how it answers shipping, returns and payment",
   'landing.feature3.title': 'One-Click Fix Suggestions',
   'landing.feature3.desc': 'Generate copy-paste JSON-LD code snippets',
   'landing.footer': 'OPEN SOURCE \u00B7 ZERO COST \u00B7 PRIVACY FIRST',
@@ -152,14 +152,14 @@ const en: Record<string, string> = {
 
   // ── CTA ──────────────────────────────────────────────
   'cta.title': 'Want to track your AI visibility over time?',
-  'cta.desc': 'Automated scans, change alerts, competitor comparison — AI monitoring is coming soon. Leave your email for early access.',
+  'cta.desc': 'Automated scans and change alerts — AI monitoring is in development. Leave your email for early access. Shopify stores can already test how AI answers their customers with SEO Checkup.',
   'cta.button': 'GET EARLY ACCESS',
   'cta.consulting': 'Or inquire about SEO / AEO / GEO consulting \u2192',
 
   // ── Shopify CTA ─────────────────────────────────────
-  'shopify.cta.detected': 'This store runs on Shopify — install SEO Checkup to scan all your products at once, track progress, and get fix links.',
+  'shopify.cta.detected': 'This store runs on Shopify. Install SEO Checkup to see how AI answers your customers: shipping, returns, payment and product questions tested in a shopper’s voice, with where to fill the gaps.',
   'shopify.cta.button': 'Install Free on Shopify',
-  'shopify.cta.generic': 'Running a Shopify store? Try our free Shopify app for full-store scanning.',
+  'shopify.cta.generic': 'Running a Shopify store? The free SEO Checkup app tests how AI answers your customers.',
 
   // ── Landing (About link) ─────────────────────────────
   'landing.learnMore': 'Learn more about AIViz',
@@ -185,9 +185,11 @@ const en: Record<string, string> = {
   'about.how.step2.desc': 'AI crawler access (30 pts) + Structured data (80 pts) + Advanced optimization (20 pts)',
   'about.how.step3.title': 'AI simulation',
   'about.how.step3.desc': 'Use Gemini AI to simulate search engine recommendation logic and assess your product\'s chances',
+  'about.how.step4.title': 'AI shopping assistant test (Shopify)',
+  'about.how.step4.desc': "Through Shopify's AI shopping assistant interface, ask your store shipping, returns and payment questions in a shopper's voice, and compare the answers with your own policy text",
 
-  'about.shopify.title': 'On Shopify? Scan your entire store',
-  'about.shopify.desc': 'Install our free Shopify App to scan all your products at once, track improvement progress, and get one-click fix links. No need to enter URLs one by one.',
+  'about.shopify.title': 'On Shopify? See how AI answers your customers',
+  'about.shopify.desc': "Install the free SEO Checkup app. It asks your store's AI shopping assistant shipping, returns, payment and product questions in a shopper's voice, lists answers that are incomplete or contradictory, and shows where to fix them.",
   'about.shopify.button': 'Install Free on Shopify',
 
   'about.roadmap.title': 'Roadmap',
@@ -235,7 +237,7 @@ const en: Record<string, string> = {
   'aiAnswers.error.rate_limited': "You've used today's checks. Come back tomorrow.",
   'aiAnswers.error.storage_unavailable': 'The AI answer check is temporarily unavailable. Please try again later.',
   'aiAnswers.error.generic': 'Connection failed. Please try again later.',
-  'aiAnswers.section.title': 'What the AI shopping assistant tells your shoppers',
+  'aiAnswers.section.title': 'What does AI tell your customers?',
   'aiAnswers.section.desc': "We asked this store's AI shopping assistant a few shipping, returns and payment questions in a shopper's voice. Here are its answers, beside your own policy text.",
   'aiAnswers.section.sharedNote': 'AI assistant answers are only shown to the person who ran the check.',
   'aiAnswers.section.sharedButton': "See this store's AI answers",

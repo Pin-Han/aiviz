@@ -96,7 +96,7 @@ export function About({ onBack }: AboutProps) {
               <h2 className="text-sm font-semibold text-text-primary">{t('about.how.title')}</h2>
             </div>
             <div className="space-y-4">
-              {([1, 2, 3] as const).map((step) => (
+              {([1, 2, 3, 4] as const).map((step) => (
                 <div key={step} className="flex gap-4">
                   <div className="w-7 h-7 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <span className="text-xs font-bold text-accent">{step}</span>

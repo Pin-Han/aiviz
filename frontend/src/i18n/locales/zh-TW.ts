@@ -2,11 +2,11 @@ const zhTW: Record<string, string> = {
   // ── Landing ──────────────────────────────────────────
   'landing.title.line1': '你的商品，',
   'landing.title.line2': 'AI 搜得到嗎？',
-  'landing.subtitle': '60 秒掃描你的商品頁，檢查 AI 搜尋引擎的可見度，\n獲得可直接複製的修復程式碼',
+  'landing.subtitle': '輸入商店或商品頁網址，60 秒看懂 AI 搜尋引擎能不能找到、看懂你的商品，\nShopify 店家還能看到 AI 怎麼回答你的顧客',
   'landing.feature1.title': '結構化資料評分',
   'landing.feature1.desc': '掃描 schema.org 標記完整度，8 項檢查規則',
-  'landing.feature2.title': 'AI 可讀性評估',
-  'landing.feature2.desc': '從 AI 搜尋引擎的角度，診斷你的商品資料品質',
+  'landing.feature2.title': 'AI 購物助理實測',
+  'landing.feature2.desc': '用買家的口吻問你的 Shopify 商店，看 AI 怎麼回答運費、退貨、付款問題',
   'landing.feature3.title': '一鍵修復建議',
   'landing.feature3.desc': '產出可直接複製的 JSON-LD 程式碼片段',
   'landing.footer': 'OPEN SOURCE \u00B7 ZERO COST \u00B7 PRIVACY FIRST',
@@ -152,14 +152,14 @@ const zhTW: Record<string, string> = {
 
   // ── CTA ──────────────────────────────────────────────
   'cta.title': '想持續追蹤你的 AI 可見度？',
-  'cta.desc': '自動定期掃描、變化通知、競品比較 — AI 監控功能即將推出。留下 email 搶先體驗。',
+  'cta.desc': '自動定期掃描、變化通知 — AI 監控功能開發中，留下 email 搶先體驗。Shopify 店家可以先用 SEO Checkup 實測 AI 怎麼回答你的顧客。',
   'cta.button': 'GET EARLY ACCESS',
   'cta.consulting': '或洽詢 SEO / AEO / GEO 顧問服務 \u2192',
 
   // ── Shopify CTA ─────────────────────────────────────
-  'shopify.cta.detected': '此商店使用 Shopify — 安裝 SEO Checkup 即可一次掃描全店商品、追蹤改善進度、取得修復連結。',
+  'shopify.cta.detected': '這家店使用 Shopify。安裝 SEO Checkup，看 AI 怎麼回答你的顧客：用買家的口吻實測運費、退貨、付款和商品問題，並告訴你該去哪裡補資料。',
   'shopify.cta.button': 'Install Free on Shopify',
-  'shopify.cta.generic': '你有 Shopify 商店嗎？試試我們的免費 Shopify App，一次掃描全站商品。',
+  'shopify.cta.generic': '你有 Shopify 商店嗎？免費的 SEO Checkup 會實測 AI 怎麼回答你的顧客。',
 
   // ── Landing (About link) ─────────────────────────────
   'landing.learnMore': '了解更多關於 AIViz',
@@ -185,9 +185,11 @@ const zhTW: Record<string, string> = {
   'about.how.step2.desc': 'AI 爬蟲可及性（30 分）+ 結構化資料（80 分）+ 進階優化（20 分）',
   'about.how.step3.title': 'AI 模擬分析',
   'about.how.step3.desc': '用 Gemini AI 模擬搜尋引擎的推薦邏輯，評估你的商品被推薦的機率',
+  'about.how.step4.title': 'AI 購物助理實測（Shopify）',
+  'about.how.step4.desc': '透過 Shopify 的 AI 購物助理介面，用買家的口吻問你的商店運費、退貨、付款問題，把 AI 的回答和你的政策原文並排比對',
 
-  'about.shopify.title': 'Shopify 店家？一鍵掃描全站',
-  'about.shopify.desc': '安裝免費的 Shopify App，一次掃描全店商品的 AI 可見度、追蹤改善進度、取得一鍵修復連結。不需要逐頁輸入 URL。',
+  'about.shopify.title': 'Shopify 店家？看 AI 怎麼回答你的顧客',
+  'about.shopify.desc': '安裝免費的 SEO Checkup，它會用買家的口吻問你商店的 AI 購物助理運費、退貨、付款和商品問題，列出答不完整或互相矛盾的地方，並告訴你該去哪裡修。',
   'about.shopify.button': 'Install Free on Shopify',
 
   'about.roadmap.title': '未來計畫',
@@ -235,7 +237,7 @@ const zhTW: Record<string, string> = {
   'aiAnswers.error.rate_limited': '今天的檢查次數用完了，明天再來。',
   'aiAnswers.error.storage_unavailable': 'AI 回答檢查暫時無法使用，請稍後再試。',
   'aiAnswers.error.generic': '連線失敗，請稍後再試。',
-  'aiAnswers.section.title': 'AI 購物助理怎麼回答你的買家',
+  'aiAnswers.section.title': 'AI 怎麼回答你的顧客？',
   'aiAnswers.section.desc': '我們用買家的口吻問了這家店的 AI 購物助理幾個運費、退貨、付款問題。下面是它的回答，旁邊是你的政策原文。',
   'aiAnswers.section.sharedNote': 'AI 購物助理的回答只有檢查的人看得到。',
   'aiAnswers.section.sharedButton': '看這家店的 AI 回答',
