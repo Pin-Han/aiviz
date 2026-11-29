@@ -210,6 +210,12 @@ function findMessageKey(rule: RuleTranslation, status: string, originalMsg: stri
   return keys[0] ?? status
 }
 
+// robots-txt-ai warn carries a bot list, not numbers: take the text after the full-width colon
+function extractBotList(str: string): string[] {
+  const i = str.indexOf('：')
+  return i === -1 ? [] : [str.slice(i + 1).trim()]
+}
+
 function interpolate(template: string, numbers: string[]): string {
   let result = template
   numbers.forEach((n, i) => {
@@ -225,14 +231,15 @@ export function translateRuleResults(results: ScoredRuleResult[], locale: string
     const tr = EN[r.id]
     if (!tr) return r
 
-    const nums = extractNumbers(r.message)
+    const isBotList = r.id === 'robots-txt-ai' && r.status === 'warn'
+    const nums = isBotList ? extractBotList(r.message) : extractNumbers(r.message)
     const msgKey = findMessageKey(tr, r.status, r.message)
     const translatedMsg = tr.messages[msgKey]
     const fixKey = findMessageKey(tr, r.status, r.fix ?? '')
     const translatedFix = tr.fixes[fixKey]
 
     // For fixes, also extract numbers from original fix text
-    const fixNums = r.fix ? extractNumbers(r.fix) : []
+    const fixNums = r.fix ? (isBotList ? extractBotList(r.fix) : extractNumbers(r.fix)) : []
 
     return {
       ...r,
