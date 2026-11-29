@@ -83,13 +83,14 @@ Google Analytics 4 (G-Y76NWTCKV1). Custom event `analysis_complete` with params:
 - `analyzed_url` — the URL that was scanned
 - `score` — total score
 - `page_type` — product/homepage/other
+- `analyzed_substitute` — whether a found product page was scored instead of the input
 
 ## Commands
 
 ```bash
 npm install                          # Install all workspaces
 cd frontend && npm run dev           # Frontend dev server (localhost:5173)
-npm test                             # Run all tests (152 tests, API only)
+npm test                             # Run all tests (164 tests, API only)
 cd frontend && npx tsc --noEmit      # Type check frontend
 cd frontend && npm run build         # Build frontend
 vercel --prod                        # Deploy to production

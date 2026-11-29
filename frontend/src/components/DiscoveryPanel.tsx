@@ -1,6 +1,19 @@
 import type { Discovery } from '@aiviz/shared/types.js'
 import { useI18n } from '../i18n'
 
+/** https + host + path without trailing slash, so equal pages compare equal; a bad URL matches nothing. */
+function samePage(a: string, b: string): boolean {
+  try {
+    const norm = (u: string) => {
+      const url = new URL(u)
+      return `https://${url.hostname}${url.pathname.replace(/\/$/, '')}`
+    }
+    return norm(a) === norm(b)
+  } catch {
+    return false
+  }
+}
+
 /** "Pages we found": the substitution note, store policies and likely product pages. */
 export function DiscoveryPanel({
   discovery,
@@ -52,7 +65,7 @@ export function DiscoveryPanel({
         ) : (
           <ul className="space-y-2">
             {products.map((p) => {
-              const current = p.url === discovery.analyzedUrl
+              const current = samePage(p.url, discovery.analyzedUrl)
               return (
                 <li key={p.url} className="flex items-center justify-between gap-3 text-sm">
                   <a

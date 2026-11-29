@@ -66,9 +66,10 @@ function App() {
     }
   }, [setSharedReport])
 
-  // Auto-save report to backend, update URL, and track GA4 event
+  // Auto-save report to backend, update URL, and track GA4 event.
+  // A shared report was already saved and tracked when it was made.
   useEffect(() => {
-    if (state.status !== 'success' || savedRef.current) return
+    if (state.status !== 'success' || sharedView || savedRef.current) return
     savedRef.current = true
 
     // GA4: track analysis completion
@@ -93,7 +94,7 @@ function App() {
         }
       })
       .catch(() => {})
-  }, [state])
+  }, [state, sharedView])
 
   const reset = () => {
     savedRef.current = false
