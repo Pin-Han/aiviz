@@ -3,14 +3,14 @@
  * question: three answers land at once, and writing one field cannot lose a
  * neighbour's write the way rewriting one JSON blob would.
  *
- * Falls back to an in-memory map when Redis is not configured (local dev),
- * like rate-limiter.ts.
+ * Falls back to an in-memory map when Redis is not configured (local dev) or fails (e.g. a suspended database), like rate-limiter.ts.
  */
 import {
   ANSWERS_ASK_LOCK_SECONDS,
   ANSWERS_CACHE_TTL_SECONDS,
   ANSWERS_UNSUPPORTED_TTL_SECONDS,
 } from '../../../shared/constants.js'
+import type { Redis } from '@upstash/redis'
 import { getRedis } from '../redis.js'
 import type { AnswerRow, AnswerRun, QuestionLanguage, Unsupported } from './types.js'
 
@@ -37,41 +37,61 @@ function memSet(key: string, value: unknown, ttlSeconds: number): void {
   memory.set(key, { value, expiresAt: Date.now() + ttlSeconds * 1000 })
 }
 
+let warned = false
+
+/**
+ * Run a Redis command, or the in-memory equivalent when Redis is not
+ * configured or fails (a suspended database answers every command with an
+ * error). Same idea as rate-limiter.ts: degrade, never 500.
+ */
+async function withRedis<T>(redisOp: (redis: Redis) => Promise<T>, memOp: () => T): Promise<T> {
+  const redis = getRedis()
+  if (!redis) return memOp()
+  try {
+    return await redisOp(redis)
+  } catch (error) {
+    if (!warned) {
+      warned = true
+      console.warn('[answers/store] Redis unavailable, using memory:', error instanceof Error ? error.message : error)
+    }
+    return memOp()
+  }
+}
+
 // ── Public API ────────────────────────────────────────
 export async function getCachedRunId(host: string, lang: QuestionLanguage): Promise<string | null> {
-  const redis = getRedis()
-  if (!redis) return memGet<string>(hostKey(host, lang))
-  return (await redis.get<string>(hostKey(host, lang))) ?? null
+  return withRedis(
+    async (redis) => (await redis.get<string>(hostKey(host, lang))) ?? null,
+    () => memGet<string>(hostKey(host, lang)),
+  )
 }
 
 export async function saveRun(run: AnswerRun): Promise<void> {
   const ttl = ANSWERS_CACHE_TTL_SECONDS
-  const redis = getRedis()
-  if (!redis) {
-    memSet(runKey(run.id), run, ttl)
-    memSet(rowsKey(run.id), {}, ttl)
-    memSet(hostKey(run.host, run.language), run.id, ttl)
-    return
-  }
-  await Promise.all([
-    redis.set(runKey(run.id), run, { ex: ttl }),
-    redis.set(hostKey(run.host, run.language), run.id, { ex: ttl }),
-  ])
+  await withRedis(
+    async (redis) => {
+      await Promise.all([
+        redis.set(runKey(run.id), run, { ex: ttl }),
+        redis.set(hostKey(run.host, run.language), run.id, { ex: ttl }),
+      ])
+    },
+    () => {
+      memSet(runKey(run.id), run, ttl)
+      memSet(rowsKey(run.id), {}, ttl)
+      memSet(hostKey(run.host, run.language), run.id, ttl)
+    },
+  )
 }
 
 export async function getRun(runId: string): Promise<AnswerRun | null> {
-  const redis = getRedis()
-  let run: AnswerRun | null
-  let stored: Record<string, AnswerRow> | null
-  if (!redis) {
-    run = memGet<AnswerRun>(runKey(runId))
-    stored = memGet<Record<string, AnswerRow>>(rowsKey(runId))
-  } else {
-    ;[run, stored] = await Promise.all([
-      redis.get<AnswerRun>(runKey(runId)),
-      redis.hgetall<Record<string, AnswerRow>>(rowsKey(runId)),
-    ])
-  }
+  const [run, stored] = await withRedis<[AnswerRun | null, Record<string, AnswerRow> | null]>(
+    async (redis) =>
+      Promise.all([
+        redis.get<AnswerRun>(runKey(runId)),
+        redis.hgetall<Record<string, AnswerRow>>(rowsKey(runId)),
+      ]),
+    () => [memGet<AnswerRun>(runKey(runId)), memGet<Record<string, AnswerRow>>(rowsKey(runId))],
+  )
   if (!run || run.version !== 1) return null
   return {
     ...run,
@@ -81,50 +101,56 @@ export async function getRun(runId: string): Promise<AnswerRun | null> {
 
 export async function updateRow(runId: string, row: AnswerRow): Promise<void> {
   const ttl = ANSWERS_CACHE_TTL_SECONDS
-  const redis = getRedis()
-  if (!redis) {
-    const rows = memGet<Record<string, AnswerRow>>(rowsKey(runId)) ?? {}
-    memSet(rowsKey(runId), { ...rows, [row.questionId]: row }, ttl)
-    return
-  }
-  await redis.hset(rowsKey(runId), { [row.questionId]: row })
-  await redis.expire(rowsKey(runId), ttl)
+  await withRedis(
+    async (redis) => {
+      await redis.hset(rowsKey(runId), { [row.questionId]: row })
+      await redis.expire(rowsKey(runId), ttl)
+    },
+    () => {
+      const rows = memGet<Record<string, AnswerRow>>(rowsKey(runId)) ?? {}
+      memSet(rowsKey(runId), { ...rows, [row.questionId]: row }, ttl)
+    },
+  )
 }
 
 export async function getUnsupported(host: string): Promise<Unsupported | null> {
-  const redis = getRedis()
-  if (!redis) return memGet<Unsupported>(unsupportedKey(host))
-  return (await redis.get<Unsupported>(unsupportedKey(host))) ?? null
+  return withRedis(
+    async (redis) => (await redis.get<Unsupported>(unsupportedKey(host))) ?? null,
+    () => memGet<Unsupported>(unsupportedKey(host)),
+  )
 }
 
 export async function setUnsupported(host: string, reason: Unsupported): Promise<void> {
   const ttl = ANSWERS_UNSUPPORTED_TTL_SECONDS
-  const redis = getRedis()
-  if (!redis) {
-    memSet(unsupportedKey(host), reason, ttl)
-    return
-  }
-  await redis.set(unsupportedKey(host), reason, { ex: ttl })
+  await withRedis(
+    async (redis) => {
+      await redis.set(unsupportedKey(host), reason, { ex: ttl })
+    },
+    () => memSet(unsupportedKey(host), reason, ttl),
+  )
 }
 
 /** True when this request may ask the question; false while another one is. */
 export async function acquireAskLock(runId: string, questionId: string): Promise<boolean> {
   const key = lockKey(runId, questionId)
-  const redis = getRedis()
-  if (!redis) {
-    if (memGet<number>(key) !== null) return false
-    memSet(key, 1, ANSWERS_ASK_LOCK_SECONDS)
-    return true
-  }
-  return (await redis.set(key, 1, { nx: true, ex: ANSWERS_ASK_LOCK_SECONDS })) === 'OK'
+  return withRedis(
+    async (redis) => (await redis.set(key, 1, { nx: true, ex: ANSWERS_ASK_LOCK_SECONDS })) === 'OK',
+    () => {
+      if (memGet<number>(key) !== null) return false
+      memSet(key, 1, ANSWERS_ASK_LOCK_SECONDS)
+      return true
+    },
+  )
 }
 
 export async function releaseAskLock(runId: string, questionId: string): Promise<void> {
   const key = lockKey(runId, questionId)
-  const redis = getRedis()
-  if (!redis) {
-    memory.delete(key)
-    return
-  }
-  await redis.del(key)
+  await withRedis(
+    async (redis) => {
+      await redis.del(key)
+    },
+    () => {
+      memory.delete(key)
+    },
+  )
 }
