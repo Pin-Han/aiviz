@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import type { AnswersError } from '../../shared/ai-answers.js'
 import { QUESTION_IDS } from '../_lib/answers/questions.js'
 import { askOne } from '../_lib/answers/run.js'
+import { getClientIp } from '../_lib/client-ip.js'
 
 const RUN_ID = /^[0-9a-f-]{36}$/
 
@@ -22,7 +23,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   }
 
   try {
-    const row = await askOne(runId, questionId)
+    const row = await askOne(runId, questionId, getClientIp(req))
+    if (row === 'rate_limited') {
+      res.status(429).json({ error: 'rate_limited' } satisfies AnswersError)
+      return
+    }
     if (!row) {
       res.status(404).json({ error: 'not_found' } satisfies AnswersError)
       return

@@ -7,6 +7,7 @@
  * like rate-limiter.ts.
  */
 import {
+  ANSWERS_ASK_LOCK_SECONDS,
   ANSWERS_CACHE_TTL_SECONDS,
   ANSWERS_UNSUPPORTED_TTL_SECONDS,
 } from '../../../shared/constants.js'
@@ -17,6 +18,7 @@ const hostKey = (host: string, lang: QuestionLanguage) => `answers:v1:host:${hos
 const runKey = (runId: string) => `answers:v1:run:${runId}`
 const rowsKey = (runId: string) => `answers:v1:rows:${runId}`
 const unsupportedKey = (host: string) => `answers:v1:unsupported:${host}`
+const lockKey = (runId: string, questionId: string) => `answers:v1:lock:${runId}:${questionId}`
 
 // ── In-memory fallback ────────────────────────────────
 const memory = new Map<string, { value: unknown; expiresAt: number }>()
@@ -103,4 +105,26 @@ export async function setUnsupported(host: string, reason: Unsupported): Promise
     return
   }
   await redis.set(unsupportedKey(host), reason, { ex: ttl })
+}
+
+/** True when this request may ask the question; false while another one is. */
+export async function acquireAskLock(runId: string, questionId: string): Promise<boolean> {
+  const key = lockKey(runId, questionId)
+  const redis = getRedis()
+  if (!redis) {
+    if (memGet<number>(key) !== null) return false
+    memSet(key, 1, ANSWERS_ASK_LOCK_SECONDS)
+    return true
+  }
+  return (await redis.set(key, 1, { nx: true, ex: ANSWERS_ASK_LOCK_SECONDS })) === 'OK'
+}
+
+export async function releaseAskLock(runId: string, questionId: string): Promise<void> {
+  const key = lockKey(runId, questionId)
+  const redis = getRedis()
+  if (!redis) {
+    memory.delete(key)
+    return
+  }
+  await redis.del(key)
 }

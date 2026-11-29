@@ -8,19 +8,45 @@
  */
 import { randomUUID } from 'node:crypto'
 import {
+  ANSWERS_ASK_RATE_LIMIT_GLOBAL,
+  ANSWERS_ASK_RATE_LIMIT_PER_IP,
+  ANSWERS_MAX_ATTEMPTS,
   ANSWERS_RATE_LIMIT_GLOBAL,
   ANSWERS_RATE_LIMIT_PER_IP,
+  ANSWERS_START_RATE_LIMIT_GLOBAL,
+  ANSWERS_START_RATE_LIMIT_PER_IP,
 } from '../../../shared/constants.js'
 import { checkRateLimit } from '../rate-limiter.js'
 import { askBusiness, checkAskSupport } from './ask.js'
 import { bestExcerpt, looksUnanswered, reportsContradiction } from './judge.js'
 import { QUESTIONS, marketName, questionLanguage, questionText } from './questions.js'
 import { readPolicies, readStorefront, type PolicyTexts } from './sources.js'
-import { getCachedRunId, getRun, getUnsupported, saveRun, setUnsupported, updateRow } from './store.js'
+import {
+  acquireAskLock,
+  getCachedRunId,
+  getRun,
+  getUnsupported,
+  releaseAskLock,
+  saveRun,
+  setUnsupported,
+  updateRow,
+} from './store.js'
 import { normalizeStoreUrl } from './url.js'
 import type { AnswerRow, AnswerRun, AnswersRunView, QuestionLanguage, Unsupported } from './types.js'
 
+/** New runs: each one spends store reads and seven asks. */
 const RATE_LIMIT = { prefix: 'rate:answers', perIp: ANSWERS_RATE_LIMIT_PER_IP, global: ANSWERS_RATE_LIMIT_GLOBAL }
+/** Every start, cache hits included, since each one fetches the store. */
+const START_RATE_LIMIT = {
+  prefix: 'rate:answers-start',
+  perIp: ANSWERS_START_RATE_LIMIT_PER_IP,
+  global: ANSWERS_START_RATE_LIMIT_GLOBAL,
+}
+const ASK_RATE_LIMIT = {
+  prefix: 'rate:answers-ask',
+  perIp: ANSWERS_ASK_RATE_LIMIT_PER_IP,
+  global: ANSWERS_ASK_RATE_LIMIT_GLOBAL,
+}
 
 /** A hand-off to customer service is the correct answer here. */
 const NO_UNANSWERED_CHECK = new Set(['contact'])
@@ -68,6 +94,9 @@ export async function startRun(input: { url: string; uiLocale: string; ip: strin
   const known = await getUnsupported(host)
   if (known) return { kind: 'unsupported', reason: known }
 
+  const startLimit = await checkRateLimit(input.ip, START_RATE_LIMIT)
+  if (!startLimit.allowed) return { kind: 'rate_limited' }
+
   const read = await readStorefront(host)
   if (!read.ok) return rememberUnsupported(host, read.unsupported)
   const storefront = read.storefront
@@ -87,7 +116,7 @@ export async function startRun(input: { url: string; uiLocale: string; ip: strin
   if (unsupported) return rememberUnsupported(host, unsupported)
 
   const policies = await readPolicies(storefront.host, QUESTIONS.map((q) => q.policy))
-  const market = marketName(storefront.country, storefront.locale ?? lang)
+  const market = marketName(storefront.country, lang)
 
   const run: AnswerRun = {
     version: 1,
@@ -106,32 +135,44 @@ export async function startRun(input: { url: string; uiLocale: string; ip: strin
   return { kind: 'ok', view: toView(run, null) }
 }
 
-export async function askOne(runId: string, questionId: string): Promise<AnswerRow | null> {
+export async function askOne(runId: string, questionId: string, ip: string): Promise<AnswerRow | null | 'rate_limited'> {
   const run = await getRun(runId)
   const row = run?.rows.find((r) => r.questionId === questionId)
   if (!run || !row) return null
   if (row.state === 'answered' || row.state === 'unavailable') return row
+  if (row.state === 'error' && (row.attempts ?? 0) >= ANSWERS_MAX_ATTEMPTS) return row
 
-  const result = await askBusiness(run.host, row.question, run.context)
+  const limit = await checkRateLimit(ip, ASK_RATE_LIMIT)
+  if (!limit.allowed) return 'rate_limited'
 
-  let next: AnswerRow
-  if (!result.ok) {
-    next = { ...row, state: 'error', error: result.error }
-  } else {
-    let flag: AnswerRow['flag']
-    if (reportsContradiction(result.answer)) {
-      flag = 'contradiction'
-    } else if (!NO_UNANSWERED_CHECK.has(questionId) && (result.unavailable || looksUnanswered(result.answer))) {
-      flag = 'maybe_unanswered'
+  // Another request is already asking this question; it will store the result.
+  if (!(await acquireAskLock(runId, questionId))) return row
+  try {
+    const result = await askBusiness(run.host, row.question, run.context)
+    const attempts = (row.attempts ?? 0) + 1
+
+    let next: AnswerRow
+    if (!result.ok) {
+      next = { ...row, state: 'error', error: result.error, attempts }
+    } else {
+      let flag: AnswerRow['flag']
+      if (reportsContradiction(result.answer)) {
+        flag = 'contradiction'
+      } else if (!NO_UNANSWERED_CHECK.has(questionId) && (result.unavailable || looksUnanswered(result.answer))) {
+        flag = 'maybe_unanswered'
+      }
+      next = {
+        ...row,
+        state: result.unavailable ? 'unavailable' : 'answered',
+        answer: result.answer,
+        flag,
+        error: undefined,
+        attempts,
+      }
     }
-    next = {
-      ...row,
-      state: result.unavailable ? 'unavailable' : 'answered',
-      answer: result.answer,
-      flag,
-      error: undefined,
-    }
+    await updateRow(runId, next)
+    return next
+  } finally {
+    await releaseAskLock(runId, questionId)
   }
-  await updateRow(runId, next)
-  return next
 }

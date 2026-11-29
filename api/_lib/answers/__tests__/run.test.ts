@@ -5,6 +5,7 @@ const UCP = '{"ucp":{"capabilities":{"dev.ucp.common.ask":[{"version":"draft"}]}
 const POLICY = '<div class="shopify-policy__body"><p>Shipping is free on orders over $50 within the US.</p>\n\n<p>Orders arrive in 3-5 business days after dispatch.</p></div>'
 
 interface Shop {
+  home?: string
   ucpStatus?: number
   answer?: (query: string) => string
   mcpStatus?: number
@@ -13,7 +14,7 @@ interface Shop {
 function installShop(shop: Shop = {}) {
   return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
     const url = new URL(String(input))
-    if (url.pathname === '/') return new Response(HOME)
+    if (url.pathname === '/') return new Response(shop.home ?? HOME)
     if (url.pathname === '/.well-known/ucp') {
       return shop.ucpStatus ? new Response('no', { status: shop.ucpStatus }) : new Response(UCP)
     }
@@ -79,6 +80,17 @@ describe('startRun', () => {
     expect(outcome.view.rows[0].question).toContain('United States')
   })
 
+  it('names the market in the question language, not the store locale', async () => {
+    installShop({ home: HOME.replace('Shopify.locale = "en"', 'Shopify.locale = "ja"') })
+    const { startRun } = await import('../run.js')
+    const outcome = await startRun({ url: 'demo.com', uiLocale: 'en', ip: '1.1.1.2' })
+
+    expect(outcome.kind).toBe('ok')
+    if (outcome.kind !== 'ok') return
+    expect(outcome.view.language).toBe('en')
+    expect(outcome.view.rows[0].question).toContain('United States')
+  })
+
   it('serves a cached run without spending the daily quota', async () => {
     installShop()
     const { startRun } = await import('../run.js')
@@ -100,6 +112,17 @@ describe('startRun', () => {
       expect((await startRun({ url: `shop${i}.com`, uiLocale: 'en', ip: '3.3.3.3' })).kind).toBe('ok')
     }
     expect(await startRun({ url: 'shop9.com', uiLocale: 'en', ip: '3.3.3.3' })).toEqual({ kind: 'rate_limited' })
+  })
+
+  it('stops a 31st start from one IP before reading the store, cache hits included', async () => {
+    const spy = installShop()
+    const { startRun } = await import('../run.js')
+    for (let i = 0; i < 30; i++) {
+      expect((await startRun({ url: 'demo.com', uiLocale: 'en', ip: '3.3.3.4' })).kind).toBe('ok')
+    }
+    const callsBefore = spy.mock.calls.length
+    expect(await startRun({ url: 'other.com', uiLocale: 'en', ip: '3.3.3.4' })).toEqual({ kind: 'rate_limited' })
+    expect(spy.mock.calls.length).toBe(callsBefore)
   })
 
   it('reports no_ask and remembers it for an hour', async () => {
@@ -130,39 +153,86 @@ describe('askOne', () => {
     return { spy, ...mod, runId: outcome.view.runId }
   }
 
+  const IP = '7.7.7.7'
+
   it('stores the answer and never asks the same question twice', async () => {
     const { spy, askOne, runId } = await startDemo({})
-    const row = await askOne(runId, 'ship_cost')
-    expect(row).toMatchObject({ state: 'answered', answer: 'Shipping is free over $50.' })
-    expect(row?.flag).toBeUndefined()
+    const row = await askOne(runId, 'ship_cost', IP)
+    expect(row).toMatchObject({ state: 'answered', answer: 'Shipping is free over $50.', attempts: 1 })
+    expect(typeof row === 'object' && row?.flag).toBeUndefined()
 
-    await askOne(runId, 'ship_cost')
+    await askOne(runId, 'ship_cost', IP)
     expect(mcpCalls(spy)).toBe(1)
   })
 
   it('flags likely non-answers, except for the contact question', async () => {
     const { askOne, runId } = await startDemo({ answer: () => "I don't have that information. Please contact customer service." })
-    expect((await askOne(runId, 'ship_time'))?.flag).toBe('maybe_unanswered')
-    expect((await askOne(runId, 'contact'))?.flag).toBeUndefined()
+    expect(await askOne(runId, 'ship_time', IP)).toMatchObject({ flag: 'maybe_unanswered' })
+    expect(await askOne(runId, 'contact', IP)).not.toHaveProperty('flag', expect.anything())
   })
 
   it('flags contradictions first', async () => {
     const { askOne, runId } = await startDemo({ answer: () => 'The shipping zones conflict with the policy, so it is not specified.' })
-    expect((await askOne(runId, 'ship_intl'))?.flag).toBe('contradiction')
+    expect(await askOne(runId, 'ship_intl', IP)).toMatchObject({ flag: 'contradiction' })
   })
 
   it('marks failures as error and lets them be asked again', async () => {
     const { askOne, runId } = await startDemo({ mcpStatus: 500 })
-    expect(await askOne(runId, 'payment')).toMatchObject({ state: 'error', error: 'http_500' })
+    expect(await askOne(runId, 'payment', IP)).toMatchObject({ state: 'error', error: 'http_500', attempts: 1 })
 
     vi.restoreAllMocks()
     installShop({})
-    expect((await askOne(runId, 'payment'))?.state).toBe('answered')
+    expect(await askOne(runId, 'payment', IP)).toMatchObject({ state: 'answered', attempts: 2 })
+  })
+
+  it('stops asking a failing question after three attempts', async () => {
+    const { spy, askOne, runId } = await startDemo({ mcpStatus: 500 })
+    for (let i = 1; i <= 3; i++) {
+      expect(await askOne(runId, 'payment', IP)).toMatchObject({ state: 'error', attempts: i })
+    }
+    expect(await askOne(runId, 'payment', IP)).toMatchObject({ state: 'error', attempts: 3 })
+    expect(mcpCalls(spy)).toBe(3)
+  })
+
+  it('returns the stored row without asking while another request holds the lock', async () => {
+    const { spy, askOne, runId } = await startDemo({})
+    const store = await import('../store.js')
+    expect(await store.acquireAskLock(runId, 'ship_cost')).toBe(true)
+
+    expect(await askOne(runId, 'ship_cost', IP)).toMatchObject({ questionId: 'ship_cost', state: 'pending' })
+    expect(mcpCalls(spy)).toBe(0)
+
+    await store.releaseAskLock(runId, 'ship_cost')
+    expect(await askOne(runId, 'ship_cost', IP)).toMatchObject({ state: 'answered' })
+  })
+
+  it('releases the lock after asking', async () => {
+    const { askOne, runId } = await startDemo({ mcpStatus: 500 })
+    await askOne(runId, 'payment', IP)
+    const store = await import('../store.js')
+    expect(await store.acquireAskLock(runId, 'payment')).toBe(true)
+  })
+
+  it('stops the 101st ask from one IP', async () => {
+    installShop({})
+    const { startRun, askOne } = await import('../run.js')
+    const targets: Array<[string, string]> = []
+    for (let i = 0; i < 15; i++) {
+      const outcome = await startRun({ url: `shop${i}.com`, uiLocale: 'en', ip: `10.0.0.${i}` })
+      if (outcome.kind !== 'ok') throw new Error('expected ok')
+      for (const row of outcome.view.rows) targets.push([outcome.view.runId, row.questionId])
+    }
+    for (const [runId, questionId] of targets.slice(0, 100)) {
+      expect(await askOne(runId, questionId, '9.9.9.9')).toMatchObject({ state: 'answered' })
+    }
+    const [runId, questionId] = targets[100]
+    expect(await askOne(runId, questionId, '9.9.9.9')).toBe('rate_limited')
+    expect(await askOne(runId, questionId, '9.9.9.8')).toMatchObject({ state: 'answered' })
   })
 
   it('returns null for unknown runs or questions', async () => {
     const { askOne, runId } = await startDemo({})
-    expect(await askOne('nope', 'ship_cost')).toBeNull()
-    expect(await askOne(runId, 'product_price')).toBeNull()
+    expect(await askOne('nope', 'ship_cost', IP)).toBeNull()
+    expect(await askOne(runId, 'product_price', IP)).toBeNull()
   })
 })

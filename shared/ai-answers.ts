@@ -28,6 +28,8 @@ export interface AnswerRow {
   sourceUrl?: string
   flag?: AutoFlag
   error?: string
+  /** How many times ask_business was called for this row. */
+  attempts?: number
 }
 
 export interface AnswersRunView {

@@ -26,8 +26,13 @@ async function main() {
   const { view } = outcome
   console.log(`host: ${view.host}  language: ${view.language}  cachedAt: ${view.cachedAt}`)
   for (const row of view.rows) {
-    const done = await askOne(view.runId, row.questionId)
+    const asked = await askOne(view.runId, row.questionId, 'local')
     console.log(`\n[${row.questionId}] ${row.question}`)
+    if (asked === 'rate_limited') {
+      console.log('  rate_limited')
+      continue
+    }
+    const done = asked
     console.log(`  state: ${done?.state}  flag: ${done?.flag ?? '-'}  error: ${done?.error ?? '-'}`)
     console.log(`  answer: ${(done?.answer ?? '').slice(0, 200)}`)
     console.log(`  source: ${(row.source ?? row.sourceGap ?? '').slice(0, 120)}`)
