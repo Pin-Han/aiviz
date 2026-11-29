@@ -28,7 +28,7 @@ export function AnswerCard({ row, onRetry }: { row: AnswerRow; onRetry: () => vo
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="rounded-xl bg-surface-2 p-4">
-          <p className="text-xs font-mono text-text-dim tracking-wider mb-2">{t('aiAnswers.card.answer')}</p>
+          <p className="text-xs text-text-dim mb-2">{t('aiAnswers.card.answer')}</p>
           {row.state === 'pending' && (
             <div className="flex items-center gap-2 text-sm text-text-muted">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
@@ -54,7 +54,7 @@ export function AnswerCard({ row, onRetry }: { row: AnswerRow; onRetry: () => vo
         </div>
 
         <div className="rounded-xl border border-border p-4">
-          <p className="text-xs font-mono text-text-dim tracking-wider mb-2">{t('aiAnswers.card.source')}</p>
+          <p className="text-xs text-text-dim mb-2">{t('aiAnswers.card.source')}</p>
           {row.source ? (
             <p className="text-sm text-text-muted leading-relaxed break-words">{row.source}</p>
           ) : (

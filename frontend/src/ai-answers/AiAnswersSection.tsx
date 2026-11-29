@@ -97,7 +97,6 @@ export function AiAnswersSection({ host, autoStart }: { host: string; autoStart:
       {(state.status === 'asking' || state.status === 'done') && (
         <>
           <Summary run={state.run} asking={state.status === 'asking'} />
-          <InstallCta location="ai_answers_summary" />
           {state.run.rows.map((row) => (
             <AnswerCard key={row.questionId} row={row} onRetry={() => retry(row.questionId)} />
           ))}
@@ -117,7 +116,7 @@ function Summary({ run, asking }: { run: AnswersRunView; asking: boolean }) {
 
   return (
     <div className="glass-card p-6 animate-fade-in-up">
-      <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono text-text-dim mb-4">
+      <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-text-dim mb-4">
         <span>{t('aiAnswers.summary.store')}: <span className="text-text-primary">{run.host}</span></span>
         <span>{t('aiAnswers.summary.language')}: <span className="text-text-primary">{t(`aiAnswers.language.${run.language}`)}</span></span>
         {days !== null && (

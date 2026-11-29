@@ -30,7 +30,6 @@ export function SearchSimulation({ data }: SearchSimulationProps) {
             </svg>
           </div>
           <h3 className="text-sm font-semibold text-text-primary">{t('search.title')}</h3>
-          <span className="text-xs font-mono text-text-dim tracking-wider bg-surface-2 px-1.5 py-0.5 rounded ml-1">{t('search.tag')}</span>
         </div>
         <p className="text-sm text-text-muted mb-4 ml-7">
           {t('search.desc')}
@@ -112,7 +111,7 @@ export function SearchSimulation({ data }: SearchSimulationProps) {
                 <div key={i}>
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-sm text-text-primary">{k.keyword}</span>
-                    <span className={`text-xs font-mono ${config.color}`}>{config.label}</span>
+                    <span className={`text-xs ${config.color}`}>{config.label}</span>
                   </div>
                   <div className="h-1.5 bg-surface-2 rounded-full overflow-hidden mb-1">
                     <div

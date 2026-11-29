@@ -1,14 +1,12 @@
+import { useState } from 'react'
 import type { AnalysisResponse } from '@aiviz/shared/types.js'
 import { SCORE_MAX_TOTAL } from '@aiviz/shared/constants.js'
 import { useI18n } from '../i18n'
-import { SHOPIFY_APP_URL, trackShopifyClick } from '../utils/shopify'
-import { ScoreCard } from './ScoreCard'
-import { RadarChart } from './RadarChart'
 import { NarrativeReport } from './NarrativeReport'
 import { AiSuggestions } from './AiSuggestions'
 import { SearchSimulation } from './SearchSimulation'
 import { ShareButton } from './ShareButton'
-import { DiscoveryPanel } from './DiscoveryPanel'
+import { VisibilityHero, pageName } from './VisibilityHero'
 import { AiAnswersSection } from '../ai-answers/AiAnswersSection'
 
 interface ReportProps {
@@ -22,33 +20,8 @@ interface ReportProps {
 export function Report({ data, onReset, shared, onAnalyzeUrl }: ReportProps) {
   const { t, locale } = useI18n()
   const host = new URL(data.url).hostname
-  const pct = Math.round((data.score.total / SCORE_MAX_TOTAL) * 100)
-
-  const verdict = pct >= 80 ? {
-    emoji: '\u{1F7E2}',
-    text: t('report.verdict.excellent.text'),
-    sub: t('report.verdict.excellent.sub'),
-    color: 'text-pass',
-    border: 'rgba(52, 211, 153, 0.2)',
-  } : pct >= 60 ? {
-    emoji: '\u{1F7E1}',
-    text: t('report.verdict.good.text'),
-    sub: t('report.verdict.good.sub'),
-    color: 'text-warn',
-    border: 'rgba(251, 191, 36, 0.2)',
-  } : pct >= 30 ? {
-    emoji: '\u{1F7E0}',
-    text: t('report.verdict.fair.text'),
-    sub: t('report.verdict.fair.sub'),
-    color: 'text-warn',
-    border: 'rgba(251, 191, 36, 0.2)',
-  } : {
-    emoji: '\u{1F534}',
-    text: t('report.verdict.poor.text'),
-    sub: t('report.verdict.poor.sub'),
-    color: 'text-fail',
-    border: 'rgba(248, 113, 113, 0.2)',
-  }
+  const isShopify = data.platform === 'shopify'
+  const [showDetails, setShowDetails] = useState(false)
 
   const jsRule = data.rules.find((r) => r.id === 'js-rendering')
   const isDynamicRender = jsRule && jsRule.status === 'fail'
@@ -59,14 +32,10 @@ export function Report({ data, onReset, shared, onAnalyzeUrl }: ReportProps) {
         {/* Header */}
         <div className="flex items-start justify-between animate-fade-in-up">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-mono text-accent tracking-[0.15em]">{t('report.tag')}</span>
-              <span className="w-1 h-1 rounded-full bg-text-dim" />
-              <span className="text-xs font-mono text-text-dim">
-                {new Date(data.analyzedAt).toLocaleString(locale)}
-              </span>
-            </div>
-            <p className="text-sm text-text-muted truncate max-w-lg">{data.url}</p>
+            <h1 className="text-xl font-semibold text-text-primary truncate">{host}</h1>
+            <p className="text-sm text-text-muted truncate max-w-lg mt-0.5">
+              {pageName(data)} &middot; {new Date(data.analyzedAt).toLocaleString(locale)}
+            </p>
           </div>
           <div className="flex gap-2 flex-shrink-0 ml-4">
             <ShareButton data={data} />
@@ -74,7 +43,7 @@ export function Report({ data, onReset, shared, onAnalyzeUrl }: ReportProps) {
               onClick={onReset}
               className="
                 flex items-center gap-2 px-4 py-2.5
-                bg-accent text-bg rounded-xl text-xs font-mono font-semibold tracking-wider
+                bg-accent text-bg rounded-xl text-xs font-semibold
                 hover:bg-accent/90 active:scale-[0.97]
                 transition-all duration-200
               "
@@ -88,19 +57,8 @@ export function Report({ data, onReset, shared, onAnalyzeUrl }: ReportProps) {
           </div>
         </div>
 
-        {/* Verdict hook */}
-        <div className="glass-card p-5 animate-fade-in-up" style={{ borderColor: verdict.border }}>
-          <div className="flex items-start gap-4">
-            <span className="text-2xl flex-shrink-0">{verdict.emoji}</span>
-            <div>
-              <p className={`text-base font-semibold ${verdict.color}`}>{verdict.text}</p>
-              <p className="text-sm text-text-muted mt-1">{verdict.sub}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Shopify detected CTA */}
-        {data.platform === 'shopify' && <ShopifyCta />}
+        {/* Can AI see your content? */}
+        <VisibilityHero data={data} onAnalyzeUrl={onAnalyzeUrl} />
 
         {/* Page type warning */}
         {data.pageTypeMessage && (
@@ -112,68 +70,67 @@ export function Report({ data, onReset, shared, onAnalyzeUrl }: ReportProps) {
           <DynamicRenderWarning url={data.url} />
         )}
 
-        {/* Pages we found */}
-        {data.discovery && <DiscoveryPanel discovery={data.discovery} onAnalyze={onAnalyzeUrl} />}
-
         {/* AI shopping assistant answers (Shopify stores) */}
-        {data.platform === 'shopify' && (
-          <AiAnswersSection key={host} host={host} autoStart={!shared} />
-        )}
+        {isShopify && <AiAnswersSection key={host} host={host} autoStart={!shared} />}
 
-        {/* Score overview */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <ScoreCard
-            total={data.score.total}
-            accessibility={data.score.accessibility}
-            basic={data.score.basic}
-            advanced={data.score.advanced}
-          />
-          <RadarChart
-            accessibility={data.score.accessibility}
-            basic={data.score.basic}
-            advanced={data.score.advanced}
-          />
-        </div>
-
-        {/* 3-Layer Narrative */}
-        <NarrativeReport data={data} />
+        {/* What to fix so AI understands the page */}
+        <AiSuggestions rules={data.rules} aiReadability={data.aiReadability} />
 
         {/* AI Search Simulation */}
         <SearchSimulation data={data.searchSimulation} />
 
-        {/* AI Suggestions */}
-        <AiSuggestions rules={data.rules} aiReadability={data.aiReadability} />
-
-        {/* Generic Shopify CTA (non-Shopify stores) */}
-        {data.platform !== 'shopify' && <ShopifyCtaGeneric />}
-
-        {/* CTA */}
-        <div className="glass-card p-6 text-center animate-fade-in-up" style={{ borderColor: 'rgba(13, 115, 119, 0.15)' }}>
-          <h3 className="text-sm font-semibold text-text-primary mb-2">{t('cta.title')}</h3>
-          <p className="text-sm text-text-muted mb-4 max-w-md mx-auto leading-relaxed">{t('cta.desc')}</p>
-          <a
-            href="mailto:patrick04184@gmail.com?subject=AIViz%20-%20Early%20Access%20Request"
-            className="
-              inline-flex items-center gap-2 px-5 py-2.5
-              bg-accent text-bg rounded-xl text-xs font-mono font-semibold tracking-wider
-              hover:bg-accent/90 active:scale-[0.97] transition-all duration-200
-            "
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
-            {t('cta.button')}
-          </a>
-          <p className="text-xs text-text-dim mt-3">
-            <a
-              href="mailto:patrick04184@gmail.com?subject=AIViz%20-%20SEO/AEO/GEO%20Consultation"
-              className="hover:text-text-muted transition-colors"
-            >
-              {t('cta.consulting')}
-            </a>
-          </p>
+        {/* Detailed checks, collapsed */}
+        <div className="glass-card p-5 animate-fade-in-up">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-sm font-semibold text-text-primary">{t('details.title')}</h2>
+            <div className="flex items-center gap-3 flex-shrink-0">
+              <span className="text-xs font-mono text-text-muted">
+                {t('details.total', { score: data.score.total, max: SCORE_MAX_TOTAL })}
+              </span>
+              <button
+                onClick={() => setShowDetails(!showDetails)}
+                className="text-xs text-accent hover:text-accent/80 transition-colors"
+              >
+                {showDetails ? t('details.hide') : t('details.show')}
+              </button>
+            </div>
+          </div>
+          {showDetails && (
+            <div className="mt-4">
+              <NarrativeReport data={data} />
+            </div>
+          )}
         </div>
+
+        {/* CTA (non-Shopify stores; Shopify reports promote inside the AI answers section) */}
+        {!isShopify && (
+          <div className="glass-card p-6 text-center animate-fade-in-up" style={{ borderColor: 'rgba(13, 115, 119, 0.15)' }}>
+            <h3 className="text-sm font-semibold text-text-primary mb-2">{t('cta.title')}</h3>
+            <p className="text-sm text-text-muted mb-4 max-w-md mx-auto leading-relaxed">{t('cta.desc')}</p>
+            <a
+              href="mailto:patrick04184@gmail.com?subject=AIViz%20-%20Early%20Access%20Request"
+              className="
+                inline-flex items-center gap-2 px-5 py-2.5
+                bg-accent text-bg rounded-xl text-xs font-semibold
+                hover:bg-accent/90 active:scale-[0.97] transition-all duration-200
+              "
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              {t('cta.button')}
+            </a>
+            <p className="text-xs text-text-dim mt-3">
+              <a
+                href="mailto:patrick04184@gmail.com?subject=AIViz%20-%20SEO/AEO/GEO%20Consultation"
+                className="hover:text-text-muted transition-colors"
+              >
+                {t('cta.consulting')}
+              </a>
+            </p>
+          </div>
+        )}
 
         {/* Footer */}
         <div className="text-center pt-4 pb-8">
@@ -205,7 +162,7 @@ function PageTypeWarning({ message, pageType, url }: { message: string; pageType
           <p className="text-sm text-text-muted leading-relaxed">{message}</p>
           {pageType === 'homepage' && domain && (
             <div className="mt-3 p-3 rounded-lg bg-surface-2/50">
-              <p className="text-xs text-text-muted mb-1.5 font-mono tracking-wider">{t('pageType.tryProduct')}</p>
+              <p className="text-xs text-text-muted mb-1.5">{t('pageType.tryProduct')}</p>
               <p className="text-xs text-text-muted">
                 {t('pageType.example', { domain })}
               </p>
@@ -241,79 +198,19 @@ function DynamicRenderWarning({ url }: { url: string }) {
           {isMarketplace ? (
             <div className="mt-3 p-3 rounded-lg bg-surface-2/50 space-y-2">
               <p className="text-xs text-text-muted">{t('dynamic.marketplace')}</p>
-              <p className="text-xs font-mono text-accent/60 tracking-wider">
+              <p className="text-xs text-accent/60">
                 {t('dynamic.comingSoon')}
               </p>
             </div>
           ) : (
             <div className="mt-3 p-3 rounded-lg bg-surface-2/50 space-y-1.5">
-              <p className="text-xs text-text-muted font-mono tracking-wider mb-1">{t('dynamic.recommended')}</p>
+              <p className="text-xs text-text-muted mb-1">{t('dynamic.recommended')}</p>
               <p className="text-xs text-text-muted">{t('dynamic.fix1')}</p>
               <p className="text-xs text-text-muted">{t('dynamic.fix2')}</p>
             </div>
           )}
         </div>
       </div>
-    </div>
-  )
-}
-
-function ShopifyCta() {
-  const { t } = useI18n()
-
-  return (
-    <div className="glass-card p-5 animate-fade-in-up" style={{ borderColor: 'rgba(99, 102, 241, 0.25)', background: 'rgba(99, 102, 241, 0.03)' }}>
-      <div className="flex items-start gap-3">
-        <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: '#96bf48' }}>
-          <svg width="16" height="18" viewBox="0 0 256 292" fill="white">
-            <path d="M223.774 57.34c-.201-1.46-1.48-2.268-2.537-2.357-1.055-.088-22.768-.517-22.768-.517s-15.129-14.71-16.818-16.399c-1.69-1.69-4.954-1.143-6.24-.826-.09 0-3.387 1.028-8.577 2.7-5.013-14.71-13.94-28.207-29.606-28.207-.428 0-.876.022-1.324.044C132.878 7.7 129.336 5 126.303 5c-28.872 0-42.7 36.108-47.043 54.471-11.303 3.518-19.352 5.982-20.407 6.316-6.33 1.983-6.508 2.18-7.342 8.123C50.962 78.69 33 222.972 33 222.972L173.906 252l55.752-12.078s-5.686-180.916-5.884-182.582z"/>
-          </svg>
-        </div>
-        <div className="flex-1">
-          <p className="text-sm text-text-primary leading-relaxed">
-            {t('shopify.cta.detected')}
-          </p>
-          <a
-            href={SHOPIFY_APP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={trackShopifyClick('report_detected')}
-            className="
-              inline-flex items-center gap-2 mt-3 px-4 py-2
-              rounded-lg text-xs font-mono font-semibold tracking-wider
-              text-white transition-all duration-200
-              hover:opacity-90 active:scale-[0.97]
-            "
-            style={{ background: '#96bf48' }}
-          >
-            {t('shopify.cta.button')}
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function ShopifyCtaGeneric() {
-  const { t } = useI18n()
-
-  return (
-    <div className="flex items-center justify-center gap-2 py-3 animate-fade-in-up">
-      <svg width="14" height="16" viewBox="0 0 256 292" fill="#96bf48" opacity="0.7">
-        <path d="M223.774 57.34c-.201-1.46-1.48-2.268-2.537-2.357-1.055-.088-22.768-.517-22.768-.517s-15.129-14.71-16.818-16.399c-1.69-1.69-4.954-1.143-6.24-.826-.09 0-3.387 1.028-8.577 2.7-5.013-14.71-13.94-28.207-29.606-28.207-.428 0-.876.022-1.324.044C132.878 7.7 129.336 5 126.303 5c-28.872 0-42.7 36.108-47.043 54.471-11.303 3.518-19.352 5.982-20.407 6.316-6.33 1.983-6.508 2.18-7.342 8.123C50.962 78.69 33 222.972 33 222.972L173.906 252l55.752-12.078s-5.686-180.916-5.884-182.582z"/>
-      </svg>
-      <a
-        href={SHOPIFY_APP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={trackShopifyClick('report_generic')}
-        className="text-xs text-text-muted hover:text-accent transition-colors"
-      >
-        {t('shopify.cta.generic')}
-      </a>
     </div>
   )
 }

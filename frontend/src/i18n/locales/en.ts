@@ -54,14 +54,6 @@ const en: Record<string, string> = {
   'details.total': 'Total score {score} / {max}',
   'details.show': 'Show',
   'details.hide': 'Hide',
-  'report.verdict.excellent.text': 'Your product performs excellently in AI search',
-  'report.verdict.excellent.sub': 'AI search engines can fully understand and may recommend your product',
-  'report.verdict.good.text': 'AI can find your product, but there\'s room for improvement',
-  'report.verdict.good.sub': 'After fixing the issues below, the chance of AI recommendation will increase significantly',
-  'report.verdict.fair.text': 'AI search engines may not recommend your product',
-  'report.verdict.fair.sub': 'Your product information is insufficient for AI search engines to trust and recommend',
-  'report.verdict.poor.text': 'This page is nearly invisible to AI search engines',
-  'report.verdict.poor.sub': 'AI crawlers cannot obtain meaningful product information — optimization is urgently needed',
 
   // ── Page Type Warning ────────────────────────────────
   'pageType.tryProduct': 'Try a product URL',
@@ -76,31 +68,15 @@ const en: Record<string, string> = {
   'dynamic.fix1': '1. Use SSR to ensure AI crawlers can read your content',
   'dynamic.fix2': '2. Embed JSON-LD in HTML instead of injecting via JavaScript',
 
-  // ── Score Card ───────────────────────────────────────
-  'score.excellent': 'Excellent',
-  'score.good': 'Good',
-  'score.fair': 'Fair',
-  'score.poor': 'Poor',
-  'score.pts': '{total}/{max} pts',
-
   // ── Category Labels ──────────────────────────────────
   'category.accessibility': 'AI Crawler Access',
-  'category.basic': 'Structured Data',
   'category.basic.full': 'Structured Data',
   'category.advanced': 'Advanced',
   'category.accessibility.tag': 'Crawler access',
   'category.basic.tag': 'Structured data',
   'category.advanced.tag': 'Advanced',
 
-  // ── Radar Chart ──────────────────────────────────────
-  'radar.title': 'Score Distribution',
-  'radar.accessibility': 'AI Crawler Access',
-  'radar.basic': 'Structured Data',
-  'radar.advanced': 'Advanced',
-  'radar.score': 'Score',
-
   // ── Narrative Report ─────────────────────────────────
-  'narrative.title': 'Your product\'s journey in AI search',
   'narrative.layer1.title': 'Can AI crawlers access your page?',
   'narrative.layer1.subtitle': 'Crawler access',
   'narrative.layer2.title': 'Can AI understand what you\'re selling?',
@@ -140,7 +116,6 @@ const en: Record<string, string> = {
   // ── AI Readability ───────────────────────────────────
   'aiReadability.unavailable': 'AI readability assessment unavailable',
   'aiReadability.title': 'AI Readability Assessment',
-  'aiReadability.tag': 'AI analysis',
   'aiReadability.citation': 'Chance AI cites you',
   'aiReadability.strengths': 'Strengths',
   'aiReadability.weaknesses': 'Weaknesses',
@@ -148,7 +123,7 @@ const en: Record<string, string> = {
   // ── AI Suggestions ───────────────────────────────────
   'suggestions.allPass': 'Excellent performance — no fixes needed',
   'suggestions.title': 'Help AI understand you: what to fix',
-  'suggestions.priorityFixes': 'Fix first',
+  'suggestions.priorityFixes': 'What to fix first',
   'suggestions.showCode': '\u25BC Show fix code',
   'suggestions.hideCode': '\u25B2 Hide code',
   'suggestions.schemaUnlock': 'Add Product Schema to unlock {count} improvements',
@@ -157,7 +132,7 @@ const en: Record<string, string> = {
   // ── Fix Suggestions ──────────────────────────────────
   'fix.allPass': 'All checks passed',
   'fix.allPassTag': 'All checks passed',
-  'fix.title': 'Priority Fixes',
+  'fix.title': 'What to fix first',
   'fix.tag': 'Sorted by impact',
   'fix.schemaUnlock': 'Add Product Schema to unlock {count} improvements',
   'fix.includes': 'Includes: {names}',
@@ -172,11 +147,6 @@ const en: Record<string, string> = {
   'cta.desc': 'Automated scans and change alerts — AI monitoring is in development. Leave your email for early access. Shopify stores can already test how AI answers their customers with SEO Checkup.',
   'cta.button': 'Get early access',
   'cta.consulting': 'Or inquire about SEO / AEO / GEO consulting \u2192',
-
-  // ── Shopify CTA ─────────────────────────────────────
-  'shopify.cta.detected': 'This store runs on Shopify. Install SEO Checkup to see how AI answers your customers: shipping, returns, payment and product questions tested in a shopper’s voice, with where to fill the gaps.',
-  'shopify.cta.button': 'Install Free on Shopify',
-  'shopify.cta.generic': 'Running a Shopify store? The free SEO Checkup app tests how AI answers your customers.',
 
   // ── Landing (About link) ─────────────────────────────
   'landing.learnMore': 'Learn more about AIViz',
@@ -258,8 +228,6 @@ const en: Record<string, string> = {
   'aiAnswers.section.desc': "We asked this store's AI shopping assistant a few shipping, returns and payment questions in a shopper's voice. Here are its answers, beside your own policy text.",
   'aiAnswers.section.sharedNote': 'AI assistant answers are only shown to the person who ran the check.',
   'aiAnswers.section.sharedButton': "See this store's AI answers",
-  'discovery.title': 'Pages we found',
-  'discovery.substituted': "The page you entered isn't a product page, so we analyzed this one instead:",
   'discovery.policies': 'Store policies',
   'discovery.policy.shipping': 'Shipping policy',
   'discovery.policy.refund': 'Refund policy',

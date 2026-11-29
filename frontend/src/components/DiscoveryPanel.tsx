@@ -1,8 +1,8 @@
-import type { Discovery } from '@aiviz/shared/types.js'
+import type { Discovery, DiscoveredProduct } from '@aiviz/shared/types.js'
 import { useI18n } from '../i18n'
 
 /** https + host + path without trailing slash, so equal pages compare equal; a bad URL matches nothing. */
-function samePage(a: string, b: string): boolean {
+export function samePage(a: string, b: string): boolean {
   try {
     const norm = (u: string) => {
       const url = new URL(u)
@@ -14,7 +14,21 @@ function samePage(a: string, b: string): boolean {
   }
 }
 
-/** "Pages we found": the substitution note, store policies and likely product pages. */
+/**
+ * One entry per product name (the url when there is no title): the first one
+ * found wins, unless another entry with the same name is the analyzed page.
+ */
+export function uniqueProducts(products: DiscoveredProduct[], analyzedUrl: string): DiscoveredProduct[] {
+  const byName = new Map<string, DiscoveredProduct>()
+  for (const p of products) {
+    const name = p.title || p.url
+    const kept = byName.get(name)
+    if (!kept || (samePage(p.url, analyzedUrl) && !samePage(kept.url, analyzedUrl))) byName.set(name, p)
+  }
+  return [...byName.values()]
+}
+
+/** Pages we found, listed inside the visibility card: store policies and likely product pages. */
 export function DiscoveryPanel({
   discovery,
   onAnalyze,
@@ -23,23 +37,14 @@ export function DiscoveryPanel({
   onAnalyze: (url: string) => void
 }) {
   const { t } = useI18n()
-  const { policies, products } = discovery
-  if (!discovery.substituted && policies.length === 0 && products.length === 0) return null
+  const { policies } = discovery
+  const products = uniqueProducts(discovery.products, discovery.analyzedUrl)
 
   return (
-    <div className="glass-card p-5 animate-fade-in-up">
-      <h2 className="text-sm font-semibold text-text-primary mb-3">{t('discovery.title')}</h2>
-
-      {discovery.substituted && (
-        <p className="text-sm text-text-muted leading-relaxed mb-4">
-          {t('discovery.substituted')}{' '}
-          <span className="text-text-primary break-all">{discovery.analyzedUrl}</span>
-        </p>
-      )}
-
+    <div>
       {policies.length > 0 && (
         <div className="mb-4">
-          <p className="text-xs font-mono text-text-dim tracking-wider mb-2">{t('discovery.policies')}</p>
+          <p className="text-xs text-text-dim mb-2">{t('discovery.policies')}</p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {policies.map((p) => (
               <li key={p.kind} className="flex items-center gap-2 text-sm">
@@ -59,7 +64,7 @@ export function DiscoveryPanel({
       )}
 
       <div>
-        <p className="text-xs font-mono text-text-dim tracking-wider mb-2">{t('discovery.products')}</p>
+        <p className="text-xs text-text-dim mb-2">{t('discovery.products')}</p>
         {products.length === 0 ? (
           <p className="text-sm text-text-muted">{t('discovery.noProducts')}</p>
         ) : (

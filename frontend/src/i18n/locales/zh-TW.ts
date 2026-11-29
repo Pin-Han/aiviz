@@ -54,14 +54,6 @@ const zhTW: Record<string, string> = {
   'details.total': '總分 {score} / {max}',
   'details.show': '展開',
   'details.hide': '收起',
-  'report.verdict.excellent.text': '你的商品在 AI 搜尋中表現優異',
-  'report.verdict.excellent.sub': 'AI 搜尋引擎能充分理解並可能推薦你的商品',
-  'report.verdict.good.text': 'AI 可以找到你的商品，但還有提升空間',
-  'report.verdict.good.sub': '修復以下問題後，被 AI 推薦的機率將顯著提升',
-  'report.verdict.fair.text': 'AI 搜尋引擎可能不會推薦你的商品',
-  'report.verdict.fair.sub': '你的商品資訊不足以讓 AI 搜尋引擎信任並推薦',
-  'report.verdict.poor.text': '這個頁面對 AI 搜尋引擎幾乎隱形',
-  'report.verdict.poor.sub': 'AI 爬蟲無法取得有意義的商品資訊，急需優化',
 
   // ── Page Type Warning ────────────────────────────────
   'pageType.tryProduct': '請改試商品網址',
@@ -76,31 +68,15 @@ const zhTW: Record<string, string> = {
   'dynamic.fix1': '1. 採用 SSR 確保 AI 爬蟲能讀取內容',
   'dynamic.fix2': '2. 在 HTML 中內嵌 JSON-LD，不依賴 JS 動態插入',
 
-  // ── Score Card ───────────────────────────────────────
-  'score.excellent': 'Excellent',
-  'score.good': 'Good',
-  'score.fair': 'Fair',
-  'score.poor': 'Poor',
-  'score.pts': '{total}/{max} pts',
-
   // ── Category Labels ──────────────────────────────────
   'category.accessibility': 'AI 爬蟲可及性',
-  'category.basic': '結構化資料',
   'category.basic.full': '結構化資料',
   'category.advanced': '進階優化',
   'category.accessibility.tag': '爬蟲存取',
   'category.basic.tag': '結構化資料',
   'category.advanced.tag': '進階優化',
 
-  // ── Radar Chart ──────────────────────────────────────
-  'radar.title': 'Score Distribution',
-  'radar.accessibility': 'AI 爬蟲可及性',
-  'radar.basic': '結構化資料',
-  'radar.advanced': '進階優化',
-  'radar.score': 'Score',
-
   // ── Narrative Report ─────────────────────────────────
-  'narrative.title': '你的商品在 AI 搜尋中的旅程',
   'narrative.layer1.title': 'AI 爬蟲進得來嗎？',
   'narrative.layer1.subtitle': '爬蟲存取',
   'narrative.layer2.title': 'AI 看得懂你在賣什麼嗎？',
@@ -121,7 +97,7 @@ const zhTW: Record<string, string> = {
   // ── Rule List ────────────────────────────────────────
   'rules.collapsed.count': '另有 {count} 項因缺少 Product Schema 而無法檢查',
   'rules.collapsed.unlock': '加入 Product Schema 後自動解鎖',
-  'rules.fix': 'Fix',
+  'rules.fix': '修正',
   'rules.copy': '複製',
   'rules.copied': '已複製',
 
@@ -140,7 +116,6 @@ const zhTW: Record<string, string> = {
   // ── AI Readability ───────────────────────────────────
   'aiReadability.unavailable': 'AI 可讀性評估暫時無法使用',
   'aiReadability.title': 'AI 可讀性評估',
-  'aiReadability.tag': 'AI 分析',
   'aiReadability.citation': '被 AI 引用的可能性',
   'aiReadability.strengths': '優點',
   'aiReadability.weaknesses': '待改善',
@@ -149,7 +124,7 @@ const zhTW: Record<string, string> = {
   'suggestions.allPass': '表現優異，目前無需修正',
   'suggestions.title': '讓 AI 更容易看懂：該修哪裡',
   'suggestions.priorityFixes': '優先修正',
-  'suggestions.showCode': '\u25BC 查看修復程式碼',
+  'suggestions.showCode': '\u25BC 查看修正程式碼',
   'suggestions.hideCode': '\u25B2 隱藏程式碼',
   'suggestions.schemaUnlock': '加入 Product Schema 後可解鎖 {count} 項改善',
   'suggestions.ptsPotential': '+{pts} 分',
@@ -157,7 +132,7 @@ const zhTW: Record<string, string> = {
   // ── Fix Suggestions ──────────────────────────────────
   'fix.allPass': '所有項目都通過了',
   'fix.allPassTag': '全部通過',
-  'fix.title': '優先修復建議',
+  'fix.title': '優先修正建議',
   'fix.tag': '依影響程度排序',
   'fix.schemaUnlock': '加入 Product Schema 後可解鎖 {count} 項改善',
   'fix.includes': '包含：{names}',
@@ -172,11 +147,6 @@ const zhTW: Record<string, string> = {
   'cta.desc': '自動定期掃描、變化通知 — AI 監控功能開發中，留下 email 搶先體驗。Shopify 店家可以先用 SEO Checkup 實測 AI 怎麼回答你的顧客。',
   'cta.button': '搶先體驗',
   'cta.consulting': '或洽詢 SEO / AEO / GEO 顧問服務 \u2192',
-
-  // ── Shopify CTA ─────────────────────────────────────
-  'shopify.cta.detected': '這家店使用 Shopify。安裝 SEO Checkup，看 AI 怎麼回答你的顧客：用買家的口吻實測運費、退貨、付款和商品問題，並告訴你該去哪裡補資料。',
-  'shopify.cta.button': 'Install Free on Shopify',
-  'shopify.cta.generic': '你有 Shopify 商店嗎？免費的 SEO Checkup 會實測 AI 怎麼回答你的顧客。',
 
   // ── Landing (About link) ─────────────────────────────
   'landing.learnMore': '了解更多關於 AIViz',
@@ -258,8 +228,6 @@ const zhTW: Record<string, string> = {
   'aiAnswers.section.desc': '我們用買家的口吻問了這家店的 AI 購物助理幾個運費、退貨、付款問題。下面是它的回答，旁邊是你的政策原文。',
   'aiAnswers.section.sharedNote': 'AI 購物助理的回答只有檢查的人看得到。',
   'aiAnswers.section.sharedButton': '看這家店的 AI 回答',
-  'discovery.title': '我們找到的頁面',
-  'discovery.substituted': '你輸入的不是商品頁，我們改用這個商品頁來分析：',
   'discovery.policies': '商店政策',
   'discovery.policy.shipping': '運送政策',
   'discovery.policy.refund': '退貨政策',

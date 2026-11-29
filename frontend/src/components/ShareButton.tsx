@@ -55,7 +55,7 @@ export function ShareButton({ data }: ShareButtonProps) {
       disabled={saving}
       className="
         flex items-center gap-2 px-4 py-2.5
-        border border-border text-text-muted rounded-xl text-xs font-mono tracking-wider
+        border border-border text-text-muted rounded-xl text-xs
         hover:border-border-hover hover:text-text-primary
         disabled:opacity-50
         active:scale-[0.97] transition-all duration-200
