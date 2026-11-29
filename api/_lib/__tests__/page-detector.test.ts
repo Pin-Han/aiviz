@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { detectPageType } from '../page-detector.js'
+import { detectPageType, hasProductMarkup } from '../page-detector.js'
 import type { PageData } from '../../../shared/types.js'
 
 const basePage: PageData = {
@@ -55,5 +55,13 @@ describe('detectPageType', () => {
   it('JSON-LD Product takes precedence over homepage URL', () => {
     const page = { ...basePage, url: 'https://example.com/', jsonLd: { '@type': 'Product' } }
     expect(detectPageType(page)).toBe('product')
+  })
+})
+
+describe('hasProductMarkup', () => {
+  it('is true only for JSON-LD Product or og:type product', () => {
+    expect(hasProductMarkup({ ...basePage, jsonLd: { '@type': 'Product' } })).toBe(true)
+    expect(hasProductMarkup({ ...basePage, openGraph: { type: 'product' } })).toBe(true)
+    expect(hasProductMarkup({ ...basePage, url: 'https://example.com/products/a' })).toBe(false)
   })
 })

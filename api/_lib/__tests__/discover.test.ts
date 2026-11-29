@@ -84,6 +84,25 @@ describe('findPolicies', () => {
   })
 })
 
+describe('findPolicies on localized stores', () => {
+  it('counts a redirect to a locale-prefixed policy page as found', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const path = new URL(String(input)).pathname
+      if (path === '/policies/shipping-policy') {
+        return new Response(null, { status: 301, headers: { location: '/en/policies/shipping-policy/' } })
+      }
+      if (path === '/en/policies/shipping-policy/') return new Response('ok')
+      if (path === '/policies/refund-policy') {
+        return new Response(null, { status: 302, headers: { location: '/en/policies/refund-policy-old' } })
+      }
+      if (path === '/en/policies/refund-policy-old') return new Response('ok')
+      return new Response('missing', { status: 404 })
+    })
+    const found = await findPolicies('https://shop.com')
+    expect(found.map((p) => p.found)).toEqual([true, false, false, false])
+  })
+})
+
 describe('discoverStore', () => {
   it('lists only links for non-Shopify sites', async () => {
     const spy = vi.spyOn(globalThis, 'fetch')
@@ -105,6 +124,17 @@ describe('discoverStore', () => {
       { url: 'https://shop.com/products/a', title: 'A link' },
       { url: 'https://shop.com/products/b', title: 'B' },
     ])
+  })
+
+  it('keeps only /products/ page links for Shopify stores', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = new URL(String(input))
+      if (url.pathname === '/products.json') return Response.json({ products: [] })
+      return new Response('', { status: 404 })
+    })
+    const html = '<a href="/pages/product-care">Care</a><a href="/products/a">A</a>'
+    const found = await discoverStore('https://shop.com/', html, true)
+    expect(found.products).toEqual([{ url: 'https://shop.com/products/a', title: 'A' }])
   })
 
   it('falls back to page links when products.json is empty', async () => {

@@ -10,6 +10,7 @@ import { parseRobotsTxt, AI_BOTS } from './_rules/accessibility/robots-txt.js'
 import { translateRuleResults } from './_lib/rule-i18n.js'
 import { getClientIp } from './_lib/client-ip.js'
 import { discoverStore, withScheme } from './_lib/discover.js'
+import { pickAnalyzedPage } from './_lib/substitute.js'
 
 function isValidUrl(str: string): boolean {
   try {
@@ -66,7 +67,7 @@ export default async function handler(
 
   if (!url || typeof url !== 'string' || !isValidUrl(url)) {
     res.status(400).json({
-      error: '請提供有效的商品頁 URL（需包含 http:// 或 https://）',
+      error: '請提供有效的網址',
       code: 400,
     } satisfies ApiError)
     return
@@ -97,31 +98,27 @@ export default async function handler(
     const platform = isShopify ? 'shopify' as const : null
     const inputType = detectPageType(inputData)
 
+    // robots.txt + llms.txt run alongside discovery; awaited in Step 5.
+    const asyncChecks = Promise.all([
+      checkRobotsTxtBlocking(url),
+      checkLlmsTxt(url),
+    ])
+
     // Step 3: Find the store's pages; a non-product input is scored through
-    // the first product page found (keeping the input if that page fails).
+    // the first product page found, if that page has product markup.
     const found = await discoverStore(url, inputCrawl.html, isShopify)
       .catch(() => ({ policies: [], products: [] }))
 
-    let crawlResult = inputCrawl
-    let pageData = inputData
-    let pageType = inputType
-    let analyzedUrl = url
-    if (inputType !== 'product' && found.products.length > 0) {
-      const candidate = found.products[0].url
-      try {
-        const productCrawl = await crawlUrl(candidate)
-        const productData = parseHtml(productCrawl.html, productCrawl.url, productCrawl.crawlTimeMs)
-        if (detectPageType(productData) === 'product') {
-          crawlResult = productCrawl
-          pageData = productData
-          pageType = 'product'
-          analyzedUrl = candidate
-        }
-      } catch {
-        // Keep the page the user entered.
-      }
-    }
-    const substituted = analyzedUrl !== url
+    const picked = await pickAnalyzedPage(
+      { url, crawl: inputCrawl, data: inputData, type: inputType },
+      found.products,
+      (candidate) => crawlUrl(candidate),
+    )
+    const crawlResult = picked.crawl
+    const pageData = picked.data
+    const pageType = picked.type
+    const analyzedUrl = picked.url
+    const substituted = picked.substituted
 
     let pageTypeMessage: string | undefined
     if (!substituted && pageType === 'homepage') {
@@ -137,11 +134,8 @@ export default async function handler(
     // Step 4: Score with all rules
     const ruleResults = runAllRules(pageData)
 
-    // Step 5: Async checks (robots.txt + llms.txt) in parallel
-    const [robotsResult, hasLlmsTxt] = await Promise.all([
-      checkRobotsTxtBlocking(url),
-      checkLlmsTxt(url),
-    ])
+    // Step 5: Async checks (robots.txt + llms.txt), started before discovery
+    const [robotsResult, hasLlmsTxt] = await asyncChecks
 
     // Override robots.txt rule result
     const robotsIndex = ruleResults.findIndex((r) => r.id === 'robots-txt-ai')

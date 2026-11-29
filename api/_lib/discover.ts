@@ -15,6 +15,8 @@ const TIMEOUT_MS = 5_000
 const MAX_PRODUCTS = 5
 const USER_AGENT = 'AIViz/1.0 (+https://ai-vision-check-pink.vercel.app/about)'
 const POLICY_KINDS: PolicyKind[] = ['shipping', 'refund', 'terms', 'contact']
+/** Shopify product pages always live under /products/. */
+const SHOPIFY_PRODUCT_PATTERNS = ['/products/']
 
 /** "shop.com/x" → "https://shop.com/x"; input that already has a scheme is kept. */
 export function withScheme(input: string): string {
@@ -25,7 +27,7 @@ export function withScheme(input: string): string {
 async function policyFound(origin: string, path: string): Promise<boolean> {
   try {
     const page = await fetchPage(`${origin}${path}`, { headers: { 'User-Agent': USER_AGENT } }, TIMEOUT_MS)
-    return page.status >= 200 && page.status < 300 && page.finalUrl.pathname.replace(/\/$/, '') === path
+    return page.status >= 200 && page.status < 300 && page.finalUrl.pathname.replace(/\/$/, '').endsWith(path)
   } catch {
     return false
   }
@@ -58,7 +60,11 @@ export async function findShopifyProducts(origin: string): Promise<DiscoveredPro
 }
 
 /** Same-host links that look like product pages, as https URLs without query or hash. */
-export function findProductLinks(html: string, pageUrl: string): DiscoveredProduct[] {
+export function findProductLinks(
+  html: string,
+  pageUrl: string,
+  patterns: string[] = PRODUCT_PATH_PATTERNS,
+): DiscoveredProduct[] {
   const base = new URL(pageUrl)
   const self = `https://${base.hostname}${base.pathname}`
   const $ = cheerio.load(html)
@@ -75,7 +81,7 @@ export function findProductLinks(html: string, pageUrl: string): DiscoveredProdu
     if (url.hostname !== base.hostname) return
     if (url.protocol !== 'https:' && url.protocol !== 'http:') return
     const path = url.pathname.toLowerCase()
-    if (!PRODUCT_PATH_PATTERNS.some((p) => path.includes(p))) return
+    if (!patterns.some((p) => path.includes(p))) return
     const href = `https://${url.hostname}${url.pathname}`
     if (seen.has(href)) return
     seen.add(href)
@@ -96,7 +102,7 @@ export async function discoverStore(
   // Products linked from the entered page first (what the shop features), then
   // products.json to fill up; the first occurrence of a URL keeps its place.
   const merged = new Map<string, DiscoveredProduct>()
-  for (const p of [...findProductLinks(html, pageUrl), ...products]) {
+  for (const p of [...findProductLinks(html, pageUrl, SHOPIFY_PRODUCT_PATTERNS), ...products]) {
     const prev = merged.get(p.url)
     if (!prev) merged.set(p.url, p)
     else if (!prev.title && p.title) merged.set(p.url, { url: p.url, title: p.title })
