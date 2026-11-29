@@ -95,6 +95,7 @@ export function Report({ data, onReset }: ReportProps) {
 
         {/* Shopify detected CTA */}
         {data.platform === 'shopify' && <ShopifyCta />}
+        {data.platform === 'shopify' && <AiAnswersCta url={data.url} />}
 
         {/* Page type warning */}
         {data.pageTypeMessage && (
@@ -240,6 +241,27 @@ function DynamicRenderWarning({ url }: { url: string }) {
           )}
         </div>
       </div>
+    </div>
+  )
+}
+
+function AiAnswersCta({ url }: { url: string }) {
+  const { t } = useI18n()
+  const host = new URL(url).hostname
+
+  return (
+    <div className="glass-card p-5 animate-fade-in-up" style={{ borderColor: 'rgba(13, 115, 119, 0.2)' }}>
+      <p className="text-sm font-semibold text-text-primary mb-1">{t('report.aiAnswers.title')}</p>
+      <p className="text-sm text-text-muted leading-relaxed mb-3">{t('report.aiAnswers.desc')}</p>
+      <a
+        href={`/ai-answers?url=${encodeURIComponent(host)}`}
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-accent text-bg hover:bg-accent/90 active:scale-[0.97] transition-all"
+      >
+        {t('report.aiAnswers.button')}
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </a>
     </div>
   )
 }

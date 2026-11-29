@@ -6,6 +6,7 @@ import { UrlInput } from './components/UrlInput'
 import { AnalysisProgress } from './components/AnalysisProgress'
 import { Report } from './components/Report'
 import { About } from './components/About'
+import { AiAnswersPage } from './ai-answers/AiAnswersPage'
 import { BlogList } from './blog/BlogList'
 import { BlogPost } from './blog/BlogPost'
 import { getAlternatePost } from './blog/posts'
@@ -17,9 +18,10 @@ function App() {
   const { state, analyze, reset: rawReset, setSharedReport } = useAnalysis()
   const { t, locale, setLocale } = useI18n()
   const savedRef = useRef(false)
-  const [page, setPage] = useState<'app' | 'about' | 'blog' | 'blog-post'>(() => {
+  const [page, setPage] = useState<'app' | 'about' | 'blog' | 'blog-post' | 'ai-answers'>(() => {
     const path = window.location.pathname
     if (path === '/about') return 'about'
+    if (path === '/ai-answers') return 'ai-answers'
     if (path.startsWith('/blog/')) return 'blog-post'
     if (path === '/blog') return 'blog'
     return 'app'
@@ -90,10 +92,20 @@ function App() {
     rawReset()
   }
 
+  const defaultDescription = useRef<string | null>(null)
+
   // Dynamic document title per page (blog post sets its own title)
   useEffect(() => {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+    if (meta && defaultDescription.current === null) defaultDescription.current = meta.content
+    if (meta && defaultDescription.current !== null) {
+      meta.content = page === 'ai-answers' ? t('meta.description.aiAnswers') : defaultDescription.current
+    }
+
     if (page === 'about') {
       document.title = t('meta.title.about')
+    } else if (page === 'ai-answers') {
+      document.title = t('meta.title.aiAnswers')
     } else if (page === 'blog') {
       document.title = 'Blog — AIViz'
     } else if (page === 'blog-post') {
@@ -142,7 +154,9 @@ function App() {
         </select>
       </div>
 
-      {page === 'about' ? (
+      {page === 'ai-answers' ? (
+        <AiAnswersPage onHome={() => { setPage('app'); window.history.pushState({}, '', '/') }} />
+      ) : page === 'about' ? (
         <About onBack={() => { setPage('app'); window.history.pushState({}, '', '/') }} />
       ) : page === 'blog' ? (
         <BlogList
@@ -157,7 +171,7 @@ function App() {
         />
       ) : (
         <>
-          {state.status === 'idle' && <Landing onAnalyze={(url) => analyze(url, locale)} onAbout={() => { setPage('about'); window.history.pushState({}, '', '/about') }} onBlog={() => { setPage('blog'); window.history.pushState({}, '', '/blog') }} />}
+          {state.status === 'idle' && <Landing onAnalyze={(url) => analyze(url, locale)} onAbout={() => { setPage('about'); window.history.pushState({}, '', '/about') }} onBlog={() => { setPage('blog'); window.history.pushState({}, '', '/blog') }} onAiAnswers={() => { setPage('ai-answers'); window.history.pushState({}, '', '/ai-answers') }} />}
           {state.status === 'loading' && <AnalysisProgress step={state.step} />}
           {state.status === 'loading-report' && <ReportLoading />}
           {state.status === 'success' && <Report data={state.data} onReset={reset} />}
@@ -168,7 +182,7 @@ function App() {
   )
 }
 
-function Landing({ onAnalyze, onAbout, onBlog }: { onAnalyze: (url: string) => void; onAbout: () => void; onBlog: () => void }) {
+function Landing({ onAnalyze, onAbout, onBlog, onAiAnswers }: { onAnalyze: (url: string) => void; onAbout: () => void; onBlog: () => void; onAiAnswers: () => void }) {
   const { t } = useI18n()
 
   return (
@@ -237,6 +251,13 @@ function Landing({ onAnalyze, onAbout, onBlog }: { onAnalyze: (url: string) => v
 
       {/* Navigation links */}
       <div className="flex items-center gap-4 mt-12 animate-fade-in-up stagger-3">
+        <button
+          onClick={onAiAnswers}
+          className="text-xs text-accent hover:text-accent/80 transition-colors"
+        >
+          {t('landing.nav.aiAnswers')} {'\u2192'}
+        </button>
+        <span className="w-1 h-1 rounded-full bg-text-dim" />
         <button
           onClick={onAbout}
           className="text-xs text-accent hover:text-accent/80 transition-colors"
