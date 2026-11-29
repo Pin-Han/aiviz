@@ -17,7 +17,8 @@ export function pageName(data: AnalysisResponse): string {
   const found = data.discovery?.products.find((p) => p.title && samePage(p.url, data.url))
   if (found?.title) return found.title
   try {
-    return new URL(data.url).pathname
+    const u = new URL(data.url)
+    return u.pathname && u.pathname !== '/' ? u.pathname : u.hostname
   } catch {
     return data.url
   }
@@ -35,6 +36,8 @@ export function VisibilityHero({ data, onAnalyzeUrl }: { data: AnalysisResponse;
   const discovery = data.discovery
   const policiesFound = discovery ? discovery.policies.filter((p) => p.found).length : 0
   const productCount = discovery ? uniqueProducts(discovery.products, discovery.analyzedUrl).length : 0
+
+  const hasPages = policiesFound > 0 || productCount > 0
 
   return (
     <div className="glass-card p-6 animate-fade-in-up">
@@ -63,18 +66,21 @@ export function VisibilityHero({ data, onAnalyzeUrl }: { data: AnalysisResponse;
             {t('visibility.analyzed', { page: pageName(data) })}
             {discovery.substituted && t('visibility.inputWasNotProduct')}
           </p>
-          <p className="mt-1">
-            {discovery.policies.length > 0
-              ? t('visibility.found', { policies: policiesFound, products: productCount })
-              : t('visibility.foundProductsOnly', { products: productCount })}
-            <button
-              onClick={() => setShowPages(!showPages)}
-              className="ml-3 text-xs text-accent hover:text-accent/80 transition-colors"
-            >
-              {showPages ? t('visibility.hidePages') : t('visibility.showPages')}
-            </button>
-          </p>
-          {showPages && (
+          {hasPages && (
+            <p className="mt-1">
+              {discovery.policies.length > 0
+                ? t('visibility.found', { policies: policiesFound, products: productCount })
+                : t('visibility.foundProductsOnly', { products: productCount })}
+              <button
+                onClick={() => setShowPages(!showPages)}
+                aria-expanded={showPages}
+                className="ml-3 text-xs text-accent hover:text-accent/80 transition-colors"
+              >
+                {showPages ? t('visibility.hidePages') : t('visibility.showPages')}
+              </button>
+            </p>
+          )}
+          {hasPages && showPages && (
             <div className="mt-4">
               <DiscoveryPanel discovery={discovery} onAnalyze={onAnalyzeUrl} />
             </div>

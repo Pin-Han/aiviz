@@ -100,9 +100,10 @@ export function AiAnswersSection({ host, autoStart }: { host: string; autoStart:
           {state.run.rows.map((row) => (
             <AnswerCard key={row.questionId} row={row} onRetry={() => retry(row.questionId)} />
           ))}
-          <InstallCta location="ai_answers_bottom" />
         </>
       )}
+
+      <InstallCta location="ai_answers_bottom" />
     </section>
   )
 }
