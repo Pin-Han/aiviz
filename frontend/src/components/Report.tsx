@@ -8,6 +8,7 @@ import { NarrativeReport } from './NarrativeReport'
 import { AiSuggestions } from './AiSuggestions'
 import { SearchSimulation } from './SearchSimulation'
 import { ShareButton } from './ShareButton'
+import { AI_ANSWERS_PREFILL_KEY } from '../ai-answers/prefill'
 
 interface ReportProps {
   data: AnalysisResponse
@@ -254,7 +255,15 @@ function AiAnswersCta({ url }: { url: string }) {
       <p className="text-sm font-semibold text-text-primary mb-1">{t('report.aiAnswers.title')}</p>
       <p className="text-sm text-text-muted leading-relaxed mb-3">{t('report.aiAnswers.desc')}</p>
       <a
-        href={`/ai-answers?url=${encodeURIComponent(host)}`}
+        href="/ai-answers"
+        onClick={() => {
+          // The domain travels in sessionStorage, not the URL GA4 records.
+          try {
+            sessionStorage.setItem(AI_ANSWERS_PREFILL_KEY, host)
+          } catch {
+            // Storage blocked: the page just opens empty.
+          }
+        }}
         className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-accent text-bg hover:bg-accent/90 active:scale-[0.97] transition-all"
       >
         {t('report.aiAnswers.button')}

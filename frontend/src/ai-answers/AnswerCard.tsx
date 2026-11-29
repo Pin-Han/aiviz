@@ -1,4 +1,5 @@
 import type { AnswerRow } from '@aiviz/shared/ai-answers.js'
+import { ANSWERS_MAX_ATTEMPTS } from '@aiviz/shared/constants.js'
 import { useI18n } from '../i18n'
 
 /** Neutral tone on purpose: we flag, we never say the AI is wrong. */
@@ -37,9 +38,11 @@ export function AnswerCard({ row, onRetry }: { row: AnswerRow; onRetry: () => vo
           {row.state === 'error' && (
             <div className="text-sm text-text-muted">
               <p>{t('aiAnswers.card.error')}</p>
-              <button onClick={onRetry} className="mt-2 text-xs text-accent hover:text-accent/80 transition-colors">
-                {t('aiAnswers.card.retry')} {'↻'}
-              </button>
+              {(row.attempts ?? 0) < ANSWERS_MAX_ATTEMPTS && (
+                <button onClick={onRetry} className="mt-2 text-xs text-accent hover:text-accent/80 transition-colors">
+                  {t('aiAnswers.card.retry')} {'↻'}
+                </button>
+              )}
             </div>
           )}
           {row.state === 'unavailable' && (

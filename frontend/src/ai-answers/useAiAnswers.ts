@@ -6,6 +6,7 @@ import type {
   AnswersStartResponse,
   Unsupported,
 } from '@aiviz/shared/ai-answers.js'
+import { ANSWERS_MAX_ATTEMPTS } from '@aiviz/shared/constants.js'
 
 const API_BASE = import.meta.env.VITE_API_URL ?? ''
 const CONCURRENCY = 3
@@ -96,15 +97,22 @@ export function useAiAnswers(locale: string) {
       return
     }
 
+    if (typeof body !== 'object' || body === null) {
+      setState({ status: 'error', code: 'network' })
+      return
+    }
     const data = body as AnswersStartResponse
     if ('unsupported' in data) {
       setState({ status: 'unsupported', reason: data.unsupported })
       return
     }
 
-    // A cached run may hold failed rows: ask those again.
+    // A cached run may hold failed rows: ask those again, unless the server
+    // has already used up their attempts (it would only return them as is).
     const rows = data.rows.map((r) =>
-      r.state === 'error' ? { ...r, state: 'pending' as const, error: undefined } : r,
+      r.state === 'error' && (r.attempts ?? 0) < ANSWERS_MAX_ATTEMPTS
+        ? { ...r, state: 'pending' as const, error: undefined }
+        : r,
     )
     const run = { ...data, rows }
     setState(withRows(run, rows))

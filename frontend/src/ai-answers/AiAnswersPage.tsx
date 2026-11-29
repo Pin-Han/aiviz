@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { AnswersRunView } from '@aiviz/shared/ai-answers.js'
 import { useI18n } from '../i18n'
 import { UrlInput } from '../components/UrlInput'
@@ -6,15 +6,32 @@ import { SHOPIFY_APP_URL, trackShopifyClick } from '../utils/shopify'
 import { useAiAnswers } from './useAiAnswers'
 import { AnswerCard } from './AnswerCard'
 import { UnsupportedView } from './UnsupportedView'
+import { AI_ANSWERS_PREFILL_KEY } from './prefill'
 
 function initialUrl(): string {
-  return new URLSearchParams(window.location.search).get('url') ?? ''
+  try {
+    return sessionStorage.getItem(AI_ANSWERS_PREFILL_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+function clearInitialUrl(): void {
+  try {
+    sessionStorage.removeItem(AI_ANSWERS_PREFILL_KEY)
+  } catch {
+    // Storage blocked: nothing was stored either.
+  }
 }
 
 export function AiAnswersPage({ onHome }: { onHome: () => void }) {
   const { t, locale } = useI18n()
   const { state, start, retry, reset } = useAiAnswers(locale)
   const reported = useRef<string | null>(null)
+  // Read once, then forget it so a reload or a later visit starts empty.
+  // Removed in an effect, not the initializer, which StrictMode may run twice.
+  const [prefill] = useState(initialUrl)
+  useEffect(clearInitialUrl, [])
 
   // GA4: one completion event per run; no store domain is sent.
   useEffect(() => {
@@ -59,7 +76,7 @@ export function AiAnswersPage({ onHome }: { onHome: () => void }) {
                 placeholder={t('aiAnswers.input.placeholder')}
                 hint={t('aiAnswers.input.hint')}
                 submitLabel={t('aiAnswers.input.submit')}
-                initialValue={initialUrl()}
+                initialValue={prefill}
                 inputType="text"
               />
             </div>
