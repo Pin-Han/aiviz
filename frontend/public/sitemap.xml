@@ -101,4 +101,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ai-vision-check-pink.vercel.app/blog/holiday-sale-price-ai.en" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://ai-vision-check-pink.vercel.app/blog/holiday-sale-price-ai.zh-TW" />
   </url>
+  <url>
+    <loc>https://ai-vision-check-pink.vercel.app/blog/ai-answers-your-customers.zh-TW</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://ai-vision-check-pink.vercel.app/blog/ai-answers-your-customers.zh-TW" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-vision-check-pink.vercel.app/blog/ai-answers-your-customers.en" />
+  </url>
+  <url>
+    <loc>https://ai-vision-check-pink.vercel.app/blog/ai-answers-your-customers.en</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-vision-check-pink.vercel.app/blog/ai-answers-your-customers.en" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://ai-vision-check-pink.vercel.app/blog/ai-answers-your-customers.zh-TW" />
+  </url>
 </urlset>
