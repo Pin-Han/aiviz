@@ -13,7 +13,7 @@ Monorepo with three npm workspaces:
 
 ```
 frontend/   → React 19 SPA (Vite + Tailwind CSS), deployed as Vercel static
-api/        → Vercel Serverless Functions (3 endpoints)
+api/        → Vercel Serverless Functions (6 endpoints)
 shared/     → TypeScript types & constants used by both
 ```
 
@@ -86,7 +86,7 @@ Google Analytics 4 (G-Y76NWTCKV1). Custom event `analysis_complete` with params:
 ```bash
 npm install                          # Install all workspaces
 cd frontend && npm run dev           # Frontend dev server (localhost:5173)
-npm test                             # Run all tests (74 tests, API only)
+npm test                             # Run all tests (141 tests, API only)
 cd frontend && npx tsc --noEmit      # Type check frontend
 cd frontend && npm run build         # Build frontend
 vercel --prod                        # Deploy to production
