@@ -20,3 +20,9 @@ export const STATUS_LABELS: Record<string, string> = {
   warn: '警告',
   fail: '未通過',
 }
+
+// ── AI answer check (/ai-answers) ─────────────────────
+export const ANSWERS_RATE_LIMIT_PER_IP = 5
+export const ANSWERS_RATE_LIMIT_GLOBAL = 200
+export const ANSWERS_CACHE_TTL_SECONDS = 60 * 60 * 24 * 7
+export const ANSWERS_UNSUPPORTED_TTL_SECONDS = 60 * 60

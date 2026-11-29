@@ -40,4 +40,29 @@ describe('checkRateLimit (in-memory fallback)', () => {
     expect(result.allowed).toBe(true)
     expect(result.remaining).toBe(2)
   })
+
+  it('counts answers checks separately from page scans', async () => {
+    const { checkRateLimit } = await import('../rate-limiter.js')
+    const opts = { prefix: 'rate:answers', perIp: 5, global: 200 }
+
+    await checkRateLimit('10.0.0.9')
+    await checkRateLimit('10.0.0.9')
+    await checkRateLimit('10.0.0.9')
+    const result = await checkRateLimit('10.0.0.9', opts)
+
+    expect(result.allowed).toBe(true)
+    expect(result.remaining).toBe(4)
+  })
+
+  it('blocks the sixth answers check from one IP', async () => {
+    const { checkRateLimit } = await import('../rate-limiter.js')
+    const opts = { prefix: 'rate:answers', perIp: 5, global: 200 }
+
+    for (let i = 0; i < 5; i++) {
+      expect((await checkRateLimit('10.0.0.10', opts)).allowed).toBe(true)
+    }
+    const result = await checkRateLimit('10.0.0.10', opts)
+
+    expect(result.allowed).toBe(false)
+  })
 })
