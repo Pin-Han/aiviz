@@ -6,7 +6,6 @@ import { UrlInput } from './components/UrlInput'
 import { AnalysisProgress } from './components/AnalysisProgress'
 import { Report } from './components/Report'
 import { About } from './components/About'
-import { AiAnswersPage } from './ai-answers/AiAnswersPage'
 import { BlogList } from './blog/BlogList'
 import { BlogPost } from './blog/BlogPost'
 import { getAlternatePost } from './blog/posts'
@@ -18,10 +17,15 @@ function App() {
   const { state, analyze, reset: rawReset, setSharedReport } = useAnalysis()
   const { t, locale, setLocale } = useI18n()
   const savedRef = useRef(false)
-  const [page, setPage] = useState<'app' | 'about' | 'blog' | 'blog-post' | 'ai-answers'>(() => {
+  const [sharedView, setSharedView] = useState(false)
+  const [page, setPage] = useState<'app' | 'about' | 'blog' | 'blog-post'>(() => {
     const path = window.location.pathname
     if (path === '/about') return 'about'
-    if (path === '/ai-answers') return 'ai-answers'
+    if (path === '/ai-answers') {
+      // The standalone page was merged into the report.
+      window.history.replaceState({}, '', '/')
+      return 'app'
+    }
     if (path.startsWith('/blog/')) return 'blog-post'
     if (path === '/blog') return 'blog'
     return 'app'
@@ -40,7 +44,10 @@ function App() {
       fetch(`${API_BASE}/api/reports/${id}`)
         .then((res) => res.ok ? res.json() : null)
         .then((data) => {
-          if (data) setSharedReport(data)
+          if (data) {
+            setSharedView(true)
+            setSharedReport(data)
+          }
         })
         .catch(() => {})
       return
@@ -52,6 +59,7 @@ function App() {
     if (encoded) {
       const data = decodeReport(encoded)
       if (data) {
+        setSharedView(true)
         setSharedReport(data)
         window.history.replaceState({}, '', window.location.pathname)
       }
@@ -69,6 +77,7 @@ function App() {
         analyzed_url: state.data.url,
         score: state.data.score.total,
         page_type: state.data.pageType,
+        analyzed_substitute: state.data.discovery?.substituted ?? false,
       })
     }
 
@@ -88,24 +97,22 @@ function App() {
 
   const reset = () => {
     savedRef.current = false
+    setSharedView(false)
     window.history.replaceState({}, '', '/')
     rawReset()
   }
 
-  const defaultDescription = useRef<string | null>(null)
+  const startAnalysis = (url: string) => {
+    savedRef.current = false
+    setSharedView(false)
+    window.history.replaceState({}, '', '/')
+    analyze(url, locale)
+  }
 
   // Dynamic document title per page (blog post sets its own title)
   useEffect(() => {
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-    if (meta && defaultDescription.current === null) defaultDescription.current = meta.content
-    if (meta && defaultDescription.current !== null) {
-      meta.content = page === 'ai-answers' ? t('meta.description.aiAnswers') : defaultDescription.current
-    }
-
     if (page === 'about') {
       document.title = t('meta.title.about')
-    } else if (page === 'ai-answers') {
-      document.title = t('meta.title.aiAnswers')
     } else if (page === 'blog') {
       document.title = 'Blog — AIViz'
     } else if (page === 'blog-post') {
@@ -154,9 +161,7 @@ function App() {
         </select>
       </div>
 
-      {page === 'ai-answers' ? (
-        <AiAnswersPage onHome={() => { setPage('app'); window.history.pushState({}, '', '/') }} />
-      ) : page === 'about' ? (
+      {page === 'about' ? (
         <About onBack={() => { setPage('app'); window.history.pushState({}, '', '/') }} />
       ) : page === 'blog' ? (
         <BlogList
@@ -171,10 +176,10 @@ function App() {
         />
       ) : (
         <>
-          {state.status === 'idle' && <Landing onAnalyze={(url) => analyze(url, locale)} onAbout={() => { setPage('about'); window.history.pushState({}, '', '/about') }} onBlog={() => { setPage('blog'); window.history.pushState({}, '', '/blog') }} onAiAnswers={() => { setPage('ai-answers'); window.history.pushState({}, '', '/ai-answers') }} />}
+          {state.status === 'idle' && <Landing onAnalyze={startAnalysis} onAbout={() => { setPage('about'); window.history.pushState({}, '', '/about') }} onBlog={() => { setPage('blog'); window.history.pushState({}, '', '/blog') }} />}
           {state.status === 'loading' && <AnalysisProgress step={state.step} />}
           {state.status === 'loading-report' && <ReportLoading />}
-          {state.status === 'success' && <Report data={state.data} onReset={reset} />}
+          {state.status === 'success' && <Report data={state.data} onReset={reset} shared={sharedView} onAnalyzeUrl={startAnalysis} />}
           {state.status === 'error' && <ErrorView message={state.message} onReset={reset} />}
         </>
       )}
@@ -182,7 +187,7 @@ function App() {
   )
 }
 
-function Landing({ onAnalyze, onAbout, onBlog, onAiAnswers }: { onAnalyze: (url: string) => void; onAbout: () => void; onBlog: () => void; onAiAnswers: () => void }) {
+function Landing({ onAnalyze, onAbout, onBlog }: { onAnalyze: (url: string) => void; onAbout: () => void; onBlog: () => void }) {
   const { t } = useI18n()
 
   return (
@@ -209,7 +214,7 @@ function Landing({ onAnalyze, onAbout, onBlog, onAiAnswers }: { onAnalyze: (url:
       </div>
 
       <div className="w-full max-w-2xl animate-fade-in-up stagger-1">
-        <UrlInput onSubmit={onAnalyze} disabled={false} />
+        <UrlInput onSubmit={onAnalyze} disabled={false} inputType="text" />
       </div>
 
       {/* Feature cards */}
@@ -251,13 +256,6 @@ function Landing({ onAnalyze, onAbout, onBlog, onAiAnswers }: { onAnalyze: (url:
 
       {/* Navigation links */}
       <div className="flex items-center gap-4 mt-12 animate-fade-in-up stagger-3">
-        <button
-          onClick={onAiAnswers}
-          className="text-xs text-accent hover:text-accent/80 transition-colors"
-        >
-          {t('landing.nav.aiAnswers')} {'\u2192'}
-        </button>
-        <span className="w-1 h-1 rounded-full bg-text-dim" />
         <button
           onClick={onAbout}
           className="text-xs text-accent hover:text-accent/80 transition-colors"

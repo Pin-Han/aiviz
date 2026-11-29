@@ -41,16 +41,18 @@ Files under `api/_lib/` and `api/_rules/` are prefixed with `_` so Vercel does N
 - `_rules/` — 13 scoring rules in 3 categories (accessibility, basic, advanced)
 - `_lib/answers/` — AI answer check engine (ported from shopify-seo-checkup, maintained independently)
 - `_lib/client-ip.ts` — Client IP from `x-forwarded-for`
+- `_lib/discover.ts` — Find policy and product pages from any store URL
 
 ### Data Flow
 
 1. `POST /api/analyze` with `{ url, locale }`
-2. Crawl HTML → parse structured data (JSON-LD, OG, Meta)
+2. Crawl HTML → parse structured data (JSON-LD, OG, Meta); find store pages (_lib/discover.ts) and, for a non-product input, score the first product page found
 3. Run 13 rules across 3 categories → score 0-130
 4. Parallel: check robots.txt + llms.txt live
 5. Parallel: Gemini AI readability assessment + search simulation (locale-aware)
 6. Return `AnalysisResponse` → frontend renders report
 7. Frontend auto-saves report via `POST /api/reports` → URL updates to `/r/:id`
+8. Shopify stores: the report's AI answers section calls POST /api/ai-answers/start, then /ask per question (3 concurrent). Shared reports (/r/:id) do not include answers.
 
 ### Frontend Routing
 
@@ -59,6 +61,7 @@ No router library. URL-based state detection:
 - `/about` → About page
 - `/r/:id` → Load report from Redis
 - `?r=...` → Legacy compressed report (LZ-string, backwards compat)
+- /ai-answers → redirects to / (merged into the report)
 
 ### i18n
 
@@ -86,7 +89,7 @@ Google Analytics 4 (G-Y76NWTCKV1). Custom event `analysis_complete` with params:
 ```bash
 npm install                          # Install all workspaces
 cd frontend && npm run dev           # Frontend dev server (localhost:5173)
-npm test                             # Run all tests (141 tests, API only)
+npm test                             # Run all tests (152 tests, API only)
 cd frontend && npx tsc --noEmit      # Type check frontend
 cd frontend && npm run build         # Build frontend
 vercel --prod                        # Deploy to production

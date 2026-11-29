@@ -8,15 +8,20 @@ import { NarrativeReport } from './NarrativeReport'
 import { AiSuggestions } from './AiSuggestions'
 import { SearchSimulation } from './SearchSimulation'
 import { ShareButton } from './ShareButton'
-import { AI_ANSWERS_PREFILL_KEY } from '../ai-answers/prefill'
+import { DiscoveryPanel } from './DiscoveryPanel'
+import { AiAnswersSection } from '../ai-answers/AiAnswersSection'
 
 interface ReportProps {
   data: AnalysisResponse
   onReset: () => void
+  /** Opened from a shared link (/r/:id or ?r=): AI answers wait for a click. */
+  shared: boolean
+  onAnalyzeUrl: (url: string) => void
 }
 
-export function Report({ data, onReset }: ReportProps) {
+export function Report({ data, onReset, shared, onAnalyzeUrl }: ReportProps) {
   const { t, locale } = useI18n()
+  const host = new URL(data.url).hostname
   const pct = Math.round((data.score.total / SCORE_MAX_TOTAL) * 100)
 
   const verdict = pct >= 80 ? {
@@ -96,7 +101,6 @@ export function Report({ data, onReset }: ReportProps) {
 
         {/* Shopify detected CTA */}
         {data.platform === 'shopify' && <ShopifyCta />}
-        {data.platform === 'shopify' && <AiAnswersCta url={data.url} />}
 
         {/* Page type warning */}
         {data.pageTypeMessage && (
@@ -106,6 +110,14 @@ export function Report({ data, onReset }: ReportProps) {
         {/* Dynamic rendering warning */}
         {isDynamicRender && !data.pageTypeMessage && (
           <DynamicRenderWarning url={data.url} />
+        )}
+
+        {/* Pages we found */}
+        {data.discovery && <DiscoveryPanel discovery={data.discovery} onAnalyze={onAnalyzeUrl} />}
+
+        {/* AI shopping assistant answers (Shopify stores) */}
+        {data.platform === 'shopify' && (
+          <AiAnswersSection key={host} host={host} autoStart={!shared} />
         )}
 
         {/* Score overview */}
@@ -242,35 +254,6 @@ function DynamicRenderWarning({ url }: { url: string }) {
           )}
         </div>
       </div>
-    </div>
-  )
-}
-
-function AiAnswersCta({ url }: { url: string }) {
-  const { t } = useI18n()
-  const host = new URL(url).hostname
-
-  return (
-    <div className="glass-card p-5 animate-fade-in-up" style={{ borderColor: 'rgba(13, 115, 119, 0.2)' }}>
-      <p className="text-sm font-semibold text-text-primary mb-1">{t('report.aiAnswers.title')}</p>
-      <p className="text-sm text-text-muted leading-relaxed mb-3">{t('report.aiAnswers.desc')}</p>
-      <a
-        href="/ai-answers"
-        onClick={() => {
-          // The domain travels in sessionStorage, not the URL GA4 records.
-          try {
-            sessionStorage.setItem(AI_ANSWERS_PREFILL_KEY, host)
-          } catch {
-            // Storage blocked: the page just opens empty.
-          }
-        }}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-accent text-bg hover:bg-accent/90 active:scale-[0.97] transition-all"
-      >
-        {t('report.aiAnswers.button')}
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-          <path d="M5 12h14M12 5l7 7-7 7" />
-        </svg>
-      </a>
     </div>
   )
 }
