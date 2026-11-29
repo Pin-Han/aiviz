@@ -110,10 +110,13 @@ export default async function handler(
       const candidate = found.products[0].url
       try {
         const productCrawl = await crawlUrl(candidate)
-        crawlResult = productCrawl
-        pageData = parseHtml(productCrawl.html, productCrawl.url, productCrawl.crawlTimeMs)
-        pageType = detectPageType(pageData)
-        analyzedUrl = candidate
+        const productData = parseHtml(productCrawl.html, productCrawl.url, productCrawl.crawlTimeMs)
+        if (detectPageType(productData) === 'product') {
+          crawlResult = productCrawl
+          pageData = productData
+          pageType = 'product'
+          analyzedUrl = candidate
+        }
       } catch {
         // Keep the page the user entered.
       }

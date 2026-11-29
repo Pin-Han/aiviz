@@ -93,5 +93,13 @@ export async function discoverStore(
   if (!isShopify) return { policies: [], products: findProductLinks(html, pageUrl) }
   const origin = `https://${new URL(pageUrl).hostname}`
   const [policies, products] = await Promise.all([findPolicies(origin), findShopifyProducts(origin)])
-  return { policies, products: products.length > 0 ? products : findProductLinks(html, pageUrl) }
+  // Products linked from the entered page first (what the shop features), then
+  // products.json to fill up; the first occurrence of a URL keeps its place.
+  const merged = new Map<string, DiscoveredProduct>()
+  for (const p of [...findProductLinks(html, pageUrl), ...products]) {
+    const prev = merged.get(p.url)
+    if (!prev) merged.set(p.url, p)
+    else if (!prev.title && p.title) merged.set(p.url, { url: p.url, title: p.title })
+  }
+  return { policies, products: [...merged.values()].slice(0, MAX_PRODUCTS) }
 }

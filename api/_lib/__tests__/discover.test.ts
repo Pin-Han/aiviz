@@ -92,6 +92,21 @@ describe('discoverStore', () => {
     expect(spy).not.toHaveBeenCalled()
   })
 
+  it('prefers products linked from the entered page over products.json order', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = new URL(String(input))
+      if (url.pathname === '/products.json') {
+        return Response.json({ products: [{ handle: 'b', title: 'B' }, { handle: 'a', title: 'A json' }] })
+      }
+      return new Response('', { status: 404 })
+    })
+    const found = await discoverStore('https://shop.com/', '<a href="/products/a">A link</a>', true)
+    expect(found.products).toEqual([
+      { url: 'https://shop.com/products/a', title: 'A link' },
+      { url: 'https://shop.com/products/b', title: 'B' },
+    ])
+  })
+
   it('falls back to page links when products.json is empty', async () => {
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
       const url = new URL(String(input))
