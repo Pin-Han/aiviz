@@ -24,6 +24,8 @@ shared/     → TypeScript types & constants used by both
 | `api/analyze.ts` | POST | Main analysis — crawl, parse, score, AI assess |
 | `api/reports.ts` | POST | Save report to Redis, return short ID |
 | `api/reports/[id].ts` | GET | Retrieve saved report by ID |
+| `api/ai-answers/start.ts` | POST | AI answer check — read store, prepare 7 policy questions (cached 7 days) |
+| `api/ai-answers/ask.ts` | POST | Ask one question via Shopify `ask_business`, return `AnswerRow` |
 
 ### API Internals (not endpoints)
 
@@ -37,6 +39,8 @@ Files under `api/_lib/` and `api/_rules/` are prefixed with `_` so Vercel does N
 - `_lib/rate-limiter.ts` — Per-IP + global daily rate limiting
 - `_lib/page-detector.ts` — Detect if URL is product/homepage/other
 - `_rules/` — 13 scoring rules in 3 categories (accessibility, basic, advanced)
+- `_lib/answers/` — AI answer check engine (ported from shopify-seo-checkup, maintained independently)
+- `_lib/client-ip.ts` — Client IP from `x-forwarded-for`
 
 ### Data Flow
 

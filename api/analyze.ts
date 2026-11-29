@@ -8,6 +8,7 @@ import { checkRateLimit } from './_lib/rate-limiter.js'
 import { detectPageType } from './_lib/page-detector.js'
 import { parseRobotsTxt, AI_BOTS } from './_rules/accessibility/robots-txt.js'
 import { translateRuleResults } from './_lib/rule-i18n.js'
+import { getClientIp } from './_lib/client-ip.js'
 
 function isValidUrl(str: string): boolean {
   try {
@@ -16,12 +17,6 @@ function isValidUrl(str: string): boolean {
   } catch {
     return false
   }
-}
-
-function getClientIp(req: VercelRequest): string {
-  const forwarded = req.headers['x-forwarded-for']
-  if (typeof forwarded === 'string') return forwarded.split(',')[0].trim()
-  return req.socket?.remoteAddress ?? 'unknown'
 }
 
 async function checkRobotsTxtBlocking(url: string): Promise<{ blocked: string[]; blanketBlock: boolean }> {
