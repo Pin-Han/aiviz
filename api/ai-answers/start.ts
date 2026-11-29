@@ -29,6 +29,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       case 'rate_limited':
         res.status(429).json({ error: 'rate_limited' } satisfies AnswersError)
         return
+      case 'storage_unavailable':
+        res.status(503).json({ error: 'storage_unavailable' } satisfies AnswersError)
+        return
       case 'unsupported':
         res.status(200).json({ unsupported: outcome.reason } satisfies AnswersStartResponse)
         return

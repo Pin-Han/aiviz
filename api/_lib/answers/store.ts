@@ -59,6 +59,23 @@ async function withRedis<T>(redisOp: (redis: Redis) => Promise<T>, memOp: () => 
 }
 
 // ── Public API ────────────────────────────────────────
+/**
+ * Whether a run can be carried from start to ask. start and ask are separate
+ * functions, so the memory fallback cannot bridge them in production: when
+ * Redis is configured but failing, the check is unavailable. Without Redis
+ * (local dev) one process serves both, so memory is fine.
+ */
+export async function storageAvailable(): Promise<boolean> {
+  const redis = getRedis()
+  if (!redis) return true
+  try {
+    await redis.get('answers:v1:health')
+    return true
+  } catch {
+    return false
+  }
+}
+
 export async function getCachedRunId(host: string, lang: QuestionLanguage): Promise<string | null> {
   return withRedis(
     async (redis) => (await redis.get<string>(hostKey(host, lang))) ?? null,

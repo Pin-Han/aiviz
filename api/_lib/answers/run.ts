@@ -29,6 +29,7 @@ import {
   releaseAskLock,
   saveRun,
   setUnsupported,
+  storageAvailable,
   updateRow,
 } from './store.js'
 import { normalizeStoreUrl } from './url.js'
@@ -78,6 +79,7 @@ function toView(run: AnswerRun, cachedAt: string | null): AnswersRunView {
 export type StartOutcome =
   | { kind: 'invalid_url' }
   | { kind: 'rate_limited' }
+  | { kind: 'storage_unavailable' }
   | { kind: 'unsupported'; reason: Unsupported }
   | { kind: 'ok'; view: AnswersRunView }
 
@@ -90,6 +92,7 @@ async function rememberUnsupported(host: string, reason: Unsupported): Promise<S
 export async function startRun(input: { url: string; uiLocale: string; ip: string }): Promise<StartOutcome> {
   const host = normalizeStoreUrl(input.url)
   if (!host) return { kind: 'invalid_url' }
+  if (!(await storageAvailable())) return { kind: 'storage_unavailable' }
 
   const known = await getUnsupported(host)
   if (known) return { kind: 'unsupported', reason: known }

@@ -233,6 +233,7 @@ const zhTW: Record<string, string> = {
   'aiAnswers.unsupported.unreachable': '暫時連不上這家店，請稍後再試。',
   'aiAnswers.error.invalid_url': '網址格式看起來不對，請輸入商店網址，例如 yourstore.com',
   'aiAnswers.error.rate_limited': '今天的檢查次數用完了，明天再來。',
+  'aiAnswers.error.storage_unavailable': 'AI 回答檢查暫時無法使用，請稍後再試。',
   'aiAnswers.error.generic': '連線失敗，請稍後再試。',
   'aiAnswers.section.title': 'AI 購物助理怎麼回答你的買家',
   'aiAnswers.section.desc': '我們用買家的口吻問了這家店的 AI 購物助理幾個運費、退貨、付款問題。下面是它的回答，旁邊是你的政策原文。',

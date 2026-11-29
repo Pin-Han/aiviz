@@ -79,11 +79,13 @@ export function AiAnswersSection({ host, autoStart }: { host: string; autoStart:
             <p>
               {state.code === 'rate_limited'
                 ? t('aiAnswers.error.rate_limited')
-                : state.code === 'invalid_url'
-                  ? t('aiAnswers.error.invalid_url')
-                  : t('aiAnswers.error.generic')}
+                : state.code === 'storage_unavailable'
+                  ? t('aiAnswers.error.storage_unavailable')
+                  : state.code === 'invalid_url'
+                    ? t('aiAnswers.error.invalid_url')
+                    : t('aiAnswers.error.generic')}
             </p>
-            {state.code !== 'rate_limited' && (
+            {state.code !== 'rate_limited' && state.code !== 'storage_unavailable' && (
               <button onClick={begin} className="mt-2 text-xs text-accent hover:text-accent/80 transition-colors">
                 {t('aiAnswers.card.retry')} {'↻'}
               </button>

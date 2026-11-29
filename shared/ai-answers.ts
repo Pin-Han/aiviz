@@ -50,6 +50,7 @@ export type AnswersErrorCode =
   | 'bad_request'
   | 'method_not_allowed'
   | 'server_error'
+  | 'storage_unavailable'
 
 export interface AnswersError {
   error: AnswersErrorCode

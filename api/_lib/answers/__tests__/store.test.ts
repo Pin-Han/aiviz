@@ -52,3 +52,10 @@ describe('answers store (in-memory)', () => {
     expect(await store.getUnsupported('locked.com')).toBe('password_protected')
   })
 })
+
+describe('storageAvailable', () => {
+  it('is true without Redis (local dev memory)', async () => {
+    const store = await import('../store.js')
+    expect(await store.storageAvailable()).toBe(true)
+  })
+})

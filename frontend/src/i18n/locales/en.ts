@@ -233,6 +233,7 @@ const en: Record<string, string> = {
   'aiAnswers.unsupported.unreachable': "We couldn't reach this store. Please try again later.",
   'aiAnswers.error.invalid_url': "That doesn't look like a store URL. Try something like yourstore.com",
   'aiAnswers.error.rate_limited': "You've used today's checks. Come back tomorrow.",
+  'aiAnswers.error.storage_unavailable': 'The AI answer check is temporarily unavailable. Please try again later.',
   'aiAnswers.error.generic': 'Connection failed. Please try again later.',
   'aiAnswers.section.title': 'What the AI shopping assistant tells your shoppers',
   'aiAnswers.section.desc': "We asked this store's AI shopping assistant a few shipping, returns and payment questions in a shopper's voice. Here are its answers, beside your own policy text.",
