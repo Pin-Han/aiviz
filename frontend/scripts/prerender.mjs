@@ -190,6 +190,74 @@ function renderBlogIndex() {
   return html
 }
 
+/** Read flat 'key': 'value' pairs from a locale file without compiling TypeScript. */
+function loadLocale(lang) {
+  const src = readFileSync(join(ROOT, `src/i18n/locales/${lang}.ts`), 'utf-8')
+  const dict = {}
+  for (const m of src.matchAll(/^\s*'([^']+)':\s*'((?:[^'\\]|\\.)*)',?\s*$/gm)) {
+    dict[m[1]] = m[2].replace(/\\n/g, ' ').replace(/\\'/g, "'").replace(/\\\\/g, '\\')
+  }
+  return dict
+}
+
+function renderAbout() {
+  const t = loadLocale('zh-TW')
+  const k = (key) => {
+    if (!(key in t)) throw new Error(`prerender: missing locale key ${key}`)
+    return esc(t[key])
+  }
+  const url = `${SITE}/about`
+  const title = '關於 AIViz — 免費的 AI 搜尋可見度檢測工具'
+  const description = t['about.what.desc']
+
+  let html = shell
+  html = setTitle(html, title)
+  html = setMeta(html, 'name', 'description', description)
+  html = setCanonical(html, url)
+  html = setHreflang(html, 'zh-TW', url)
+  html = setHreflang(html, 'en', url)
+  html = setHreflang(html, 'x-default', url)
+  html = setMeta(html, 'property', 'og:title', title)
+  html = setMeta(html, 'property', 'og:description', description)
+  html = setMeta(html, 'property', 'og:url', url)
+  html = setMeta(html, 'name', 'twitter:title', title)
+  html = setMeta(html, 'name', 'twitter:description', description)
+
+  const who = ['shopify', 'cyberbiz', 'woo', 'marketer'].map((w) => `<li>${k(`about.who.${w}`)}</li>`).join('')
+  const how = [1, 2, 3, 4]
+    .map((i) => `<li><strong>${k(`about.how.step${i}.title`)}</strong>：${k(`about.how.step${i}.desc`)}</li>`)
+    .join('')
+  html = setRoot(html, `      <main style="${WRAP}">
+        <p><a href="/">AIViz</a></p>
+        <h1>${k('about.hero.title')}</h1>
+        <p>${k('about.hero.subtitle')}</p>
+        <h2>${k('about.what.title')}</h2><p>${k('about.what.desc')}</p>
+        <h2>${k('about.who.title')}</h2><ul>${who}</ul>
+        <h2>${k('about.how.title')}</h2><ol>${how}</ol>
+        <h2>${k('about.shopify.title')}</h2><p>${k('about.shopify.desc')}</p>
+        <h2>${k('about.contact.title')}</h2><p>${k('about.contact.desc')}</p>
+        <p><a href="/">${esc('免費檢測你的商品頁')}</a> · <a href="/blog">${esc('部落格')}</a> · <a href="https://github.com/Pin-Han/aiviz">GitHub</a></p>
+      </main>`)
+  return html
+}
+
+/** Keep the homepage's static intro and add links to the latest posts, so crawlers reach them from "/". */
+function renderHome() {
+  const inner = shell.match(/<div id="root">([\s\S]*?)<\/div>\s*<noscript>/)[1].trimEnd()
+  const list = (lang, heading) =>
+    `<h2>${heading}</h2><ul>${posts
+      .filter((p) => p.lang === lang)
+      .slice(0, 5)
+      .map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a></li>`)
+      .join('')}</ul>`
+  return setRoot(shell, `${inner}
+      <nav style="max-width:640px;margin:0 auto;padding:0 16px 48px;font-family:system-ui,sans-serif;font-size:0.875rem;line-height:1.7">
+        ${list('zh-TW', '最新文章')}
+        ${list('en', 'Latest posts')}
+        <p><a href="/blog">所有文章 · All posts</a> · <a href="/about">關於 AIViz</a></p>
+      </nav>`)
+}
+
 function renderSitemap() {
   const latest = posts.map((p) => p.updated).sort().at(-1)
   const entry = (loc, lastmod, alts = []) =>
@@ -232,7 +300,9 @@ for (const post of posts) {
   writeFileSync(join(DIST, 'blog', `${post.slug}.html`), renderPost(post))
 }
 
+writeFileSync(join(DIST, 'about.html'), renderAbout())
+writeFileSync(join(DIST, 'index.html'), renderHome())
 writeFileSync(join(DIST, 'sitemap.xml'), renderSitemap())
 writeFileSync(join(DIST, 'llms.txt'), renderLlmsTxt())
 
-console.log(`prerendered ${posts.length} blog posts + blog index, sitemap.xml, llms.txt`)
+console.log(`prerendered ${posts.length} blog posts + blog index, about, home links, sitemap.xml, llms.txt`)

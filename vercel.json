@@ -26,6 +26,10 @@
       "destination": "/api/og-report?id=:id"
     },
     {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
       "source": "/blog",
       "destination": "/blog.html"
     },
@@ -55,6 +59,13 @@
           "value": "Content-Type"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/ai-answers",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
