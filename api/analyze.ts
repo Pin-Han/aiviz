@@ -147,8 +147,8 @@ export default async function handler(
           score: 0,
           status: 'fail',
           message: 'robots.txt 封鎖了所有主要 AI 爬蟲，你的商品在 AI 搜尋中完全隱形',
-          fix: '移除 robots.txt 中對 AI 爬蟲的封鎖，或至少允許 GPTBot 和 Google-Extended',
-          code: '# 允許 AI 爬蟲存取\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /',
+          fix: '移除 robots.txt 中對 AI 爬蟲的封鎖，或至少允許 OAI-SearchBot、GPTBot 和 Google-Extended',
+          code: '# 允許 AI 爬蟲存取\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /',
         }
       } else if (blocked.length > 0) {
         ruleResults[robotsIndex] = {

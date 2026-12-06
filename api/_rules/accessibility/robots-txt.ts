@@ -17,7 +17,19 @@ export const robotsTxtRule: Rule = {
   },
 }
 
-export const AI_BOTS = ['GPTBot', 'Google-Extended', 'CCBot', 'anthropic-ai', 'PerplexityBot', 'Bytespider']
+// OAI-SearchBot is what ChatGPT search uses to fetch pages it cites and links to;
+// GPTBot is OpenAI's training crawler. Blocking the former hides a store from
+// ChatGPT answers even when GPTBot is allowed.
+export const AI_BOTS = [
+  'OAI-SearchBot',
+  'GPTBot',
+  'Google-Extended',
+  'PerplexityBot',
+  'ClaudeBot',
+  'anthropic-ai',
+  'CCBot',
+  'Bytespider',
+]
 
 export function parseRobotsTxt(text: string): { blocked: string[]; blanketBlock: boolean } {
   // Split into sections by User-agent

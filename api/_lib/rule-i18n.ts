@@ -20,7 +20,7 @@ const EN: Record<string, RuleTranslation> = {
       warn: 'Some AI crawlers are blocked: {0}',
     },
     fixes: {
-      fail: 'Remove AI crawler blocks in robots.txt, or at least allow GPTBot and Google-Extended',
+      fail: 'Remove AI crawler blocks in robots.txt, or at least allow OAI-SearchBot, GPTBot and Google-Extended',
       warn: 'Consider allowing these AI crawlers: {0}',
     },
   },
