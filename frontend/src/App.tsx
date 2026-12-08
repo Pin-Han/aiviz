@@ -17,9 +17,15 @@ function App() {
   const { state, analyze, reset: rawReset, setSharedReport } = useAnalysis()
   const { t, locale, setLocale } = useI18n()
   const savedRef = useRef(false)
+  const [sharedView, setSharedView] = useState(false)
   const [page, setPage] = useState<'app' | 'about' | 'blog' | 'blog-post'>(() => {
     const path = window.location.pathname
     if (path === '/about') return 'about'
+    if (path === '/ai-answers') {
+      // The standalone page was merged into the report.
+      window.history.replaceState({}, '', '/')
+      return 'app'
+    }
     if (path.startsWith('/blog/')) return 'blog-post'
     if (path === '/blog') return 'blog'
     return 'app'
@@ -38,7 +44,10 @@ function App() {
       fetch(`${API_BASE}/api/reports/${id}`)
         .then((res) => res.ok ? res.json() : null)
         .then((data) => {
-          if (data) setSharedReport(data)
+          if (data) {
+            setSharedView(true)
+            setSharedReport(data)
+          }
         })
         .catch(() => {})
       return
@@ -50,15 +59,17 @@ function App() {
     if (encoded) {
       const data = decodeReport(encoded)
       if (data) {
+        setSharedView(true)
         setSharedReport(data)
         window.history.replaceState({}, '', window.location.pathname)
       }
     }
   }, [setSharedReport])
 
-  // Auto-save report to backend, update URL, and track GA4 event
+  // Auto-save report to backend, update URL, and track GA4 event.
+  // A shared report was already saved and tracked when it was made.
   useEffect(() => {
-    if (state.status !== 'success' || savedRef.current) return
+    if (state.status !== 'success' || sharedView || savedRef.current) return
     savedRef.current = true
 
     // GA4: track analysis completion
@@ -67,6 +78,7 @@ function App() {
         analyzed_url: state.data.url,
         score: state.data.score.total,
         page_type: state.data.pageType,
+        analyzed_substitute: state.data.discovery?.substituted ?? false,
       })
     }
 
@@ -82,12 +94,20 @@ function App() {
         }
       })
       .catch(() => {})
-  }, [state])
+  }, [state, sharedView])
 
   const reset = () => {
     savedRef.current = false
+    setSharedView(false)
     window.history.replaceState({}, '', '/')
     rawReset()
+  }
+
+  const startAnalysis = (url: string) => {
+    savedRef.current = false
+    setSharedView(false)
+    window.history.replaceState({}, '', '/')
+    analyze(url, locale)
   }
 
   // Dynamic document title per page (blog post sets its own title)
@@ -157,10 +177,10 @@ function App() {
         />
       ) : (
         <>
-          {state.status === 'idle' && <Landing onAnalyze={(url) => analyze(url, locale)} onAbout={() => { setPage('about'); window.history.pushState({}, '', '/about') }} onBlog={() => { setPage('blog'); window.history.pushState({}, '', '/blog') }} />}
+          {state.status === 'idle' && <Landing onAnalyze={startAnalysis} onAbout={() => { setPage('about'); window.history.pushState({}, '', '/about') }} onBlog={() => { setPage('blog'); window.history.pushState({}, '', '/blog') }} />}
           {state.status === 'loading' && <AnalysisProgress step={state.step} />}
           {state.status === 'loading-report' && <ReportLoading />}
-          {state.status === 'success' && <Report data={state.data} onReset={reset} />}
+          {state.status === 'success' && <Report data={state.data} onReset={reset} shared={sharedView} onAnalyzeUrl={startAnalysis} />}
           {state.status === 'error' && <ErrorView message={state.message} onReset={reset} />}
         </>
       )}
@@ -189,13 +209,13 @@ function Landing({ onAnalyze, onAbout, onBlog }: { onAnalyze: (url: string) => v
           {t('landing.title.line1')}<br className="sm:hidden" />
           <span className="text-accent">{t('landing.title.line2')}</span>
         </h1>
-        <p className="text-sm text-text-muted max-w-md mx-auto leading-relaxed whitespace-pre-line">
+        <p className="text-base text-text-primary/80 max-w-xl mx-auto leading-relaxed whitespace-pre-line">
           {t('landing.subtitle')}
         </p>
       </div>
 
       <div className="w-full max-w-2xl animate-fade-in-up stagger-1">
-        <UrlInput onSubmit={onAnalyze} disabled={false} />
+        <UrlInput onSubmit={onAnalyze} disabled={false} inputType="text" />
       </div>
 
       {/* Feature cards */}

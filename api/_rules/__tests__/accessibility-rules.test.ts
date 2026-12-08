@@ -51,6 +51,12 @@ describe('parseRobotsTxt', () => {
     expect(result.blocked.length).toBe(2)
   })
 
+  it('detects ChatGPT search and Claude crawler blocks', () => {
+    const txt = 'User-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /'
+    const result = parseRobotsTxt(txt)
+    expect(result.blocked).toEqual(['OAI-SearchBot', 'ClaudeBot'])
+  })
+
   it('ignores non-AI bot blocks', () => {
     const txt = 'User-agent: SomeRandomBot\nDisallow: /'
     const result = parseRobotsTxt(txt)

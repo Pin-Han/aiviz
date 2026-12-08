@@ -110,6 +110,31 @@ export interface KeywordVisibility {
 
 export type AiSearchSimulation = SearchSimulationResult | { unavailable: true }
 
+// ── Store page discovery ────────────────────────────────
+
+export interface DiscoveredPolicy {
+  kind: 'shipping' | 'refund' | 'terms' | 'contact'
+  url: string
+  found: boolean
+}
+
+export interface DiscoveredProduct {
+  url: string
+  title?: string
+}
+
+export interface Discovery {
+  /** What the user typed (with https:// added when missing). */
+  inputUrl: string
+  /** The page that was actually scored. */
+  analyzedUrl: string
+  /** True when a non-product input was scored through a found product page. */
+  substituted: boolean
+  /** Empty for non-Shopify stores. */
+  policies: DiscoveredPolicy[]
+  products: DiscoveredProduct[]
+}
+
 // ── API Response ────────────────────────────────────────
 
 export interface AnalysisResponse {
@@ -138,6 +163,8 @@ export interface AnalysisResponse {
   pageType: 'product' | 'homepage' | 'other'
   pageTypeMessage?: string
   platform?: 'shopify' | null
+  /** Missing on reports saved before discovery existed. */
+  discovery?: Discovery
   meta: {
     crawlTimeMs: number
     aiCallTimeMs: number

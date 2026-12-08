@@ -20,3 +20,19 @@ export const STATUS_LABELS: Record<string, string> = {
   warn: '警告',
   fail: '未通過',
 }
+
+// ── AI answer check (/ai-answers) ─────────────────────
+export const ANSWERS_RATE_LIMIT_PER_IP = 5
+export const ANSWERS_RATE_LIMIT_GLOBAL = 200
+export const ANSWERS_CACHE_TTL_SECONDS = 60 * 60 * 24 * 7
+export const ANSWERS_UNSUPPORTED_TTL_SECONDS = 60 * 60
+/** Starts per IP / overall per day, checked before any store is fetched. */
+export const ANSWERS_START_RATE_LIMIT_PER_IP = 30
+export const ANSWERS_START_RATE_LIMIT_GLOBAL = 3000
+/** Asks per IP / overall per day. */
+export const ANSWERS_ASK_RATE_LIMIT_PER_IP = 100
+export const ANSWERS_ASK_RATE_LIMIT_GLOBAL = 3000
+/** A failing question is asked at most this many times. */
+export const ANSWERS_MAX_ATTEMPTS = 3
+/** One request asks a question at a time; the lock outlives the 25 s ask. */
+export const ANSWERS_ASK_LOCK_SECONDS = 30

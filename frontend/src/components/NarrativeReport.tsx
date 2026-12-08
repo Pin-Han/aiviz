@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { AnalysisResponse, RuleStatus } from '@aiviz/shared/types.js'
 import { SCORE_MAX_ACCESSIBILITY, SCORE_MAX_BASIC, SCORE_MAX_ADVANCED } from '@aiviz/shared/constants.js'
+import { visibilityOf } from '@aiviz/shared/visibility.js'
 import { useI18n } from '../i18n'
 
 interface NarrativeReportProps {
@@ -39,7 +40,16 @@ export function NarrativeReport({ data }: NarrativeReportProps) {
   const basicRules = data.rules.filter((r) => r.category === 'basic')
   const advancedRules = data.rules.filter((r) => r.category === 'advanced')
 
-  const accessStatus = getLayerStatus(data.score.accessibility, SCORE_MAX_ACCESSIBILITY)
+  const scoreAccess = getLayerStatus(data.score.accessibility, SCORE_MAX_ACCESSIBILITY)
+  // Never contradict the hero: the crawler layer can't look better than the visibility verdict.
+  const verdict = visibilityOf(data.rules)
+  const accessStatus = {
+    ...scoreAccess,
+    status:
+      verdict === 'blocked' ? ('bad' as const)
+      : verdict === 'partial' && scoreAccess.status === 'good' ? ('warn' as const)
+      : scoreAccess.status,
+  }
   const basicStatus = getLayerStatus(data.score.basic, SCORE_MAX_BASIC)
   const advancedStatus = getLayerStatus(data.score.advanced, SCORE_MAX_ADVANCED)
 
@@ -53,11 +63,6 @@ export function NarrativeReport({ data }: NarrativeReportProps) {
 
   return (
     <div className="space-y-4 animate-fade-in-up stagger-2">
-      <div className="flex items-center gap-2 mb-1">
-        <h2 className="text-sm font-semibold text-text-primary">{t('narrative.title')}</h2>
-        <span className="text-xs font-mono text-text-dim tracking-wider bg-surface-2 px-1.5 py-0.5 rounded">{t('narrative.tag')}</span>
-      </div>
-
       {/* Layer 1: Can AI crawlers access? */}
       <NarrativeLayer
         number={1}
@@ -129,6 +134,7 @@ function NarrativeLayer({
       {/* Layer header */}
       <button
         onClick={() => setExpanded(!expanded)}
+        aria-expanded={expanded}
         className="w-full p-5 text-left hover:bg-surface-2/30 transition-colors"
       >
         <div className="flex items-start gap-4">
@@ -140,7 +146,7 @@ function NarrativeLayer({
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-0.5">
               <h3 className="text-sm font-semibold text-text-primary">{title}</h3>
-              <span className="text-xs font-mono text-text-dim tracking-wider">{subtitle}</span>
+              <span className="text-xs text-text-dim">{subtitle}</span>
             </div>
 
             {/* Mini status bar */}

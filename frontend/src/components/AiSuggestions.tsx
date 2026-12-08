@@ -45,7 +45,6 @@ export function AiSuggestions({ rules, aiReadability }: AiSuggestionsProps) {
           </svg>
         </div>
         <h2 className="text-sm font-semibold text-text-primary">{t('suggestions.title')}</h2>
-        <span className="text-xs font-mono text-text-dim tracking-wider bg-surface-2 px-1.5 py-0.5 rounded">{t('suggestions.tag')}</span>
       </div>
 
       {/* AI Readability Summary */}
@@ -58,7 +57,7 @@ export function AiSuggestions({ rules, aiReadability }: AiSuggestionsProps) {
           {/* Competitiveness */}
           {(aiReadability as Exclude<AiReadability, { unavailable: true }>).competitivenessScore > 0 && (
             <div className="mt-3 flex items-center gap-3">
-              <span className="text-xs font-mono text-text-dim tracking-wider">{t('aiReadability.citation')}</span>
+              <span className="text-xs text-text-dim">{t('aiReadability.citation')}</span>
               <div className="flex-1 h-1.5 bg-surface rounded-full overflow-hidden max-w-[120px]">
                 <div
                   className={`h-full rounded-full ${
@@ -79,7 +78,7 @@ export function AiSuggestions({ rules, aiReadability }: AiSuggestionsProps) {
       {/* Fix list */}
       {independentFixes.length > 0 && (
         <div className="space-y-2.5">
-          <p className="text-xs text-text-dim font-mono tracking-wider">{t('suggestions.priorityFixes')}</p>
+          <p className="text-xs text-text-dim">{t('suggestions.priorityFixes')}</p>
           {independentFixes.map((r, i) => (
             <FixRow key={r.id} rule={r} index={i + 1} />
           ))}
@@ -143,7 +142,7 @@ function FixRow({ rule, index }: { rule: AnalysisResponse['rules'][0]; index: nu
             <div className="mt-2">
               <button
                 onClick={() => setShowCode(!showCode)}
-                className="text-xs font-mono text-accent/70 hover:text-accent transition-colors"
+                className="text-xs text-accent/70 hover:text-accent transition-colors"
               >
                 {showCode ? t('suggestions.hideCode') : t('suggestions.showCode')}
               </button>
@@ -154,7 +153,7 @@ function FixRow({ rule, index }: { rule: AnalysisResponse['rules'][0]; index: nu
                   </pre>
                   <button
                     onClick={handleCopy}
-                    className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded text-xs font-mono tracking-wider bg-surface-2 border border-border text-text-dim hover:text-text-primary opacity-0 group-hover:opacity-100 transition-all"
+                    className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded text-xs bg-surface-2 border border-border text-text-dim hover:text-text-primary opacity-0 group-hover:opacity-100 transition-all"
                   >
                     {copied ? t('rules.copied') : t('rules.copy')}
                   </button>

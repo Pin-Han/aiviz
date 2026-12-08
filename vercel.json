@@ -4,6 +4,12 @@
   "installCommand": "npm install",
   "functions": {
     "api/analyze.ts": {
+      "maxDuration": 45
+    },
+    "api/ai-answers/start.ts": {
+      "maxDuration": 20
+    },
+    "api/ai-answers/ask.ts": {
       "maxDuration": 30
     }
   },
@@ -18,6 +24,10 @@
         }
       ],
       "destination": "/api/og-report?id=:id"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
     },
     {
       "source": "/blog",
@@ -49,6 +59,13 @@
           "value": "Content-Type"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/ai-answers",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

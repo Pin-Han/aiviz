@@ -28,7 +28,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   }
 
   const id = randomBytes(6).toString('base64url') // 8 chars, URL-safe
-  await redis.set(`report:${id}`, JSON.stringify(report), { ex: REPORT_TTL })
+  try {
+    await redis.set(`report:${id}`, JSON.stringify(report), { ex: REPORT_TTL })
+  } catch (error) {
+    console.error('[reports] save failed', error)
+    res.status(503).json({ error: 'Storage unavailable' })
+    return
+  }
 
   res.status(201).json({ id })
 }

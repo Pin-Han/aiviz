@@ -37,7 +37,7 @@ AIViz scans a product page URL and produces a visibility report covering:
 
 ## Blog posts
 
-- [你的 Shopify 商品，ChatGPT 搜得到嗎？](https://ai-vision-check-pink.vercel.app/blog/can-chatgpt-find-your-shopify-products) — Shopify 店家如何檢查 AI 搜尋可見度的完整教學
+(Generated at build time by frontend/scripts/prerender.mjs.)
 
 ## Technical details
 

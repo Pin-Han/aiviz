@@ -5,10 +5,24 @@ interface UrlInputProps {
   onSubmit: (url: string) => void
   disabled: boolean
   remainingQuota?: number
+  placeholder?: string
+  hint?: string
+  submitLabel?: string
+  initialValue?: string
+  inputType?: 'url' | 'text'
 }
 
-export function UrlInput({ onSubmit, disabled, remainingQuota }: UrlInputProps) {
-  const [url, setUrl] = useState('')
+export function UrlInput({
+  onSubmit,
+  disabled,
+  remainingQuota,
+  placeholder,
+  hint,
+  submitLabel,
+  initialValue = '',
+  inputType = 'url',
+}: UrlInputProps) {
+  const [url, setUrl] = useState(initialValue)
   const [focused, setFocused] = useState(false)
   const { t } = useI18n()
 
@@ -36,12 +50,12 @@ export function UrlInput({ onSubmit, disabled, remainingQuota }: UrlInputProps) 
             <path d="m21 21-4.35-4.35" />
           </svg>
           <input
-            type="url"
+            type={inputType}
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
-            placeholder={t('input.placeholder')}
+            placeholder={placeholder ?? t('input.placeholder')}
             className="flex-1 bg-transparent py-3 text-text-primary placeholder-text-dim outline-none text-[15px]"
             disabled={disabled}
             required
@@ -57,9 +71,12 @@ export function UrlInput({ onSubmit, disabled, remainingQuota }: UrlInputProps) 
             transition-all duration-200 text-sm tracking-wide
           "
         >
-          {t('input.submit')}
+          {submitLabel ?? t('input.submit')}
         </button>
       </div>
+      {hint && (
+        <p className="mt-3 text-xs text-text-muted text-center">{hint}</p>
+      )}
       {remainingQuota !== undefined && (
         <p className="mt-3 text-xs text-text-muted text-center font-mono tracking-wider">
           {t('input.remaining', { remaining: remainingQuota })}
