@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ai-vision-check-pink.vercel.app/sitemap.xml
+Sitemap: https://aiviz-ten.vercel.app/sitemap.xml
 
 # AI model training crawlers — allow access for AI visibility
 User-agent: GPTBot

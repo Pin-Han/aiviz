@@ -12,7 +12,7 @@
 import { fetchPage } from './fetch-page.js'
 import type { Unsupported } from './types.js'
 
-const DEFAULT_SITE_URL = 'https://ai-vision-check-pink.vercel.app'
+const DEFAULT_SITE_URL = 'https://aiviz-ten.vercel.app'
 const ASK_TIMEOUT_MS = 25_000
 const UCP_TIMEOUT_MS = 6_000
 
