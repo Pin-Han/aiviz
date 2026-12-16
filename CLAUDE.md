@@ -4,7 +4,7 @@
 
 AIViz — open-source AI visibility checker for e-commerce product pages. Scans a product URL and reports how well AI search engines (ChatGPT, Perplexity, Gemini) can discover, understand, and recommend the product.
 
-**Live**: https://ai-vision-check-pink.vercel.app
+**Live**: https://aiviz-ten.vercel.app
 **Repo**: https://github.com/Pin-Han/aiviz
 
 ## Architecture

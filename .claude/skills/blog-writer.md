@@ -74,7 +74,7 @@ When writing about AI visibility, these are the facts:
 
 Every post must end with exactly two CTAs, naturally integrated (not a sales pitch):
 
-1. **AIViz free scan** — link to https://ai-vision-check-pink.vercel.app/
+1. **AIViz free scan** — link to https://aiviz-ten.vercel.app/
 2. **Shopify App** — link to https://apps.shopify.com/seo-checkup (only if relevant to audience)
 
 Frame CTAs as the natural "next step" from the article's takeaway, not as an ad.

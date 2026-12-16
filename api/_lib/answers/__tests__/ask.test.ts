@@ -11,7 +11,7 @@ const UCP_WITH_ASK = JSON.stringify({ ucp: { capabilities: { 'dev.ucp.common.ask
 
 describe('agentProfileUrl', () => {
   it('defaults to the production site', () => {
-    expect(agentProfileUrl()).toBe('https://ai-vision-check-pink.vercel.app/ucp/agent-profile.json')
+    expect(agentProfileUrl()).toBe('https://aiviz-ten.vercel.app/ucp/agent-profile.json')
   })
 
   it('follows PUBLIC_SITE_URL and the explicit override', () => {
