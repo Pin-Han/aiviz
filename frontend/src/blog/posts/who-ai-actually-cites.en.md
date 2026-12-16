@@ -59,7 +59,7 @@ It converts, too. Visibility Labs tracked 94 e-commerce stores over twelve month
 
 Open ChatGPT and ask it what a customer would ask — "best [your category] under [your price]" — then read the citations rather than the answer. Whichever domains come back are your real competitive set. That is where the recommendation gets made, and no amount of on-page work will put you there.
 
-Then check whether your page corroborates them. [Run your best-selling product URL through AIViz](https://ai-vision-check-pink.vercel.app/) and look at what a machine can actually extract: does it find your brand, your GTIN, your rating, your stock status? If it can't, you are absent from the conversation even on the days a reviewer puts you in it.
+Then check whether your page corroborates them. [Run your best-selling product URL through AIViz](https://aiviz-ten.vercel.app/) and look at what a machine can actually extract: does it find your brand, your GTIN, your rating, your stock status? If it can't, you are absent from the conversation even on the days a reviewer puts you in it.
 
 If you're past a handful of SKUs, [SEO Checkup](https://apps.shopify.com/seo-checkup) runs the same check across every product page in one pass.
 

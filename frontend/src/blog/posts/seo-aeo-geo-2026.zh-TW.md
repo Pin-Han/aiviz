@@ -62,7 +62,7 @@ Ahrefs 是 B2B SaaS，Semrush 研究的是行銷主題，兩者都沒辦法完�
 
 ## 這禮拜就做這一件事
 
-挑你最暢銷的那一個商品頁網址 —— 不是首頁 —— 看看機器載入這一頁時究竟看到什麼。[丟進 AIViz 掃一次](https://ai-vision-check-pink.vercel.app/)，看報告裡哪些欄位是缺的，把最嚴重的兩個補起來。就這樣。
+挑你最暢銷的那一個商品頁網址 —— 不是首頁 —— 看看機器載入這一頁時究竟看到什麼。[丟進 AIViz 掃一次](https://aiviz-ten.vercel.app/)，看報告裡哪些欄位是缺的，把最嚴重的兩個補起來。就這樣。
 
 如果你的 SKU 數量不只十來個，而「一個一個網址貼」正是讓你遲遲沒動手的原因，[SEO Checkup](https://apps.shopify.com/seo-checkup) 可以一次掃完整間店。
 
