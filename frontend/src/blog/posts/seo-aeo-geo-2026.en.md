@@ -62,7 +62,7 @@ Small channel. Disproportionate revenue. Growing fast. You don't need a strategy
 
 ## The one thing to do this week
 
-Take your single best-selling product URL — not your homepage — and check what a machine sees when it loads that page. [Run it through AIViz](https://ai-vision-check-pink.vercel.app/) and look at which fields come back missing. Fix the two worst ones. That's it.
+Take your single best-selling product URL — not your homepage — and check what a machine sees when it loads that page. [Run it through AIViz](https://aiviz-ten.vercel.app/) and look at which fields come back missing. Fix the two worst ones. That's it.
 
 If you're running more than a handful of SKUs and the thought of doing this URL by URL is what's stopping you, [SEO Checkup](https://apps.shopify.com/seo-checkup) scans the whole store in one pass.
 

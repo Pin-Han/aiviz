@@ -40,7 +40,7 @@ Google 搜尋的排名因素有上百個 — 外部連結、網站權重、頁�
 
 好消息是，你不需要改 Shopify 主題的 Liquid 程式碼（雖然那是最乾淨的做法）。最快的方式是用 Shopify App 注入額外的 JSON-LD。
 
-但在那之前，先搞清楚你缺什麼。到 [AIViz](https://ai-vision-check-pink.vercel.app/) 貼上你的商品頁 URL，報告會告訴你每個 Schema 欄位的狀態，而且直接給你可以複製的修復程式碼。
+但在那之前，先搞清楚你缺什麼。到 [AIViz](https://aiviz-ten.vercel.app/) 貼上你的商品頁 URL，報告會告訴你每個 Schema 欄位的狀態，而且直接給你可以複製的修復程式碼。
 
 舉個例子，如果你的商品缺 `aggregateRating` 和 `brand`，AIViz 會產生這樣的 JSON-LD 片段：
 
