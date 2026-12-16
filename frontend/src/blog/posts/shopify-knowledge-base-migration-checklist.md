@@ -10,27 +10,51 @@ If you used Shopify's Knowledge Base app to control what AI shopping assistants 
 
 **Disclosure:** I build SEO Checkup, a free Shopify app that checks whether AI assistants answer questions about your store correctly. This checklist is written so you can do the migration check manually, with or without any app.
 
-## What moved automatically — and what did not
+**Key takeaways**
 
-- **1,000 facts or fewer in the old app:** Shopify transferred and published your facts in the new knowledge base automatically.
-- **More than 1,000 facts:** nothing moved. You need to re-add the facts you want to keep before January 15, 2027.
-- **Facts Shopify drafts from your storefront:** these stay unpublished until you review and publish them. This is the step merchants most often miss — a drafted fact sitting unpublished does nothing for AI answers.
-- The new knowledge base holds up to 1,000 facts in total, counting generated and merchant-added facts.
+- Shopify's standalone Knowledge Base app stops after **January 15, 2027**; the knowledge base now lives under **Sales channels > Agentic > Knowledge base**.
+- Stores with **1,000 facts or fewer** had their facts transferred and published automatically. Stores over 1,000 facts need to re-add what they want to keep.
+- Facts Shopify drafts from your storefront stay **unpublished** until you review them — this is the step most worth double-checking.
+- A 10-minute pass over shipping, returns, and payment facts is usually enough to confirm AI assistants are quoting your current policies.
+
+## What moved automatically — and what did not?
+
+| Your situation | What happened | What is worth checking |
+|---|---|---|
+| 1,000 facts or fewer in the old app | Shopify transferred and published your facts automatically | Read the published facts once to confirm they still match your settings |
+| More than 1,000 facts | Nothing moved automatically | Re-add the facts shoppers ask about most, before January 15, 2027 |
+| Facts Shopify drafted from your storefront | Drafted, but unpublished | Review, fix, and publish the accurate ones — a drafted fact sitting unpublished does nothing for AI answers |
+
+The new knowledge base holds up to 1,000 facts in total, counting generated and merchant-added facts.
 
 ## The migration checklist
 
 1. **Open the new page.** Sales channels > Agentic, then Knowledge base in the Sources section. Confirm you can access it; store owners and staff with the right permissions can manage it.
 2. **Check what actually published.** Do not assume the transfer was clean. Read the published facts for shipping, returns, payment, and contact details, and compare each one against your current settings — shipping zones, return policy page, Settings > Payments.
 3. **Review unpublished drafts.** Facts Shopify scanned from your storefront wait for your approval. Publish the accurate ones, fix or discard the rest.
-4. **Hunt for contradictions.** The most common failure is not a missing fact, it is two sources disagreeing: an old policy page says returns are 30 days, your settings say 14, and the AI picks one at random. Compare pages against settings, not against what you remember setting up.
+4. **Hunt for contradictions.** The most common hiccup is not a missing fact, it is two sources disagreeing: an old policy page says returns are 30 days, your settings say 14, and the AI picks one at random. Compare pages against settings, not against what you remember setting up.
 5. **Re-add facts if you were over 1,000.** Prioritize the questions shoppers actually ask: shipping cost and time, return window, payment methods, warranty, contact.
 6. **Ask an AI assistant yourself.** Open ChatGPT or a similar assistant and ask what your store charges for shipping, how long returns take, and which payment methods you accept. Compare with reality. That is the answer your shoppers are getting.
 
 ## Why this matters beyond the deadline
 
-The knowledge base holds the non-product facts AI agents use about your store, and published facts are available to AI applications through Shopify's Storefront MCP. In other words, whatever is published there is what assistants will quote. A stale shipping fact is not a cosmetic issue; it is a wrong promise made to a shopper in your name.
+The knowledge base holds the non-product facts AI agents use about your store, and published facts are available to AI applications through Shopify's Storefront MCP. In other words, whatever is published there is what assistants will quote. A stale shipping fact is worth catching early, because an assistant may quote it to a shopper as if it were current.
 
 Migration is also a good moment to check the product side: if AI assistants never mention your products at all, that is usually a Catalog data problem, which I covered in [why your products may not be selected by AI](/blog/why-products-not-selected-by-ai). For a broader view of tools in this space, see our [comparison of AEO and AI visibility apps for Shopify](/blog/best-aeo-ai-visibility-apps-shopify).
+
+## FAQ
+
+**Where is the Shopify knowledge base now?**
+The knowledge base now lives in your Shopify admin under Sales channels > Agentic > Knowledge base, in the Sources section. It holds the non-product facts AI assistants use about your store, such as shipping, returns, and payment details.
+
+**What happens to my facts after January 15, 2027?**
+The standalone Knowledge Base app will no longer be available after January 15, 2027. Facts already transferred to the new Agentic knowledge base stay there; facts that never moved — for example from stores over the 1,000-fact limit — need to be re-added manually.
+
+**Do I need to do anything if my facts moved automatically?**
+A quick review is still worthwhile. Read the published shipping, returns, and payment facts and compare them with your current settings and policy pages, and check whether any drafted facts are waiting unpublished for your approval.
+
+**How can I tell what AI assistants are saying about my store?**
+Ask one directly. Open ChatGPT or a similar assistant and ask what your store charges for shipping, how long returns take, and which payment methods you accept, then compare the answers with your actual policies.
 
 ## Check your store in 60 seconds
 
@@ -39,3 +63,5 @@ Want a quick read on how AI assistants see your store today? Run the free scan o
 [Run the free AI visibility check](https://aiviz-ten.vercel.app/?utm_source=blog&utm_medium=article&utm_campaign=kb_migration)
 
 And if you want the answer-accuracy check automated inside Shopify — 10 common customer questions, wrong or incomplete answers flagged with the field to fix — that is what SEO Checkup does. It is free.
+
+*Last checked December 16, 2026, against Shopify's October 26, 2026 changelog.*
