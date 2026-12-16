@@ -3,7 +3,7 @@ import { useI18n } from '../i18n'
 import { getPostBySlug, getAlternatePost } from './posts'
 import { SHOPIFY_APP_URL, trackShopifyClick } from '../utils/shopify'
 
-const SITE_URL = 'https://ai-vision-check-pink.vercel.app'
+const SITE_URL = 'https://aiviz-ten.vercel.app'
 
 interface BlogPostProps {
   slug: string
