@@ -1,16 +1,25 @@
 ---
-title: "Why Your Products Aren't Selected by AI Shopping Assistants"
+title: "Why Your Products May Not Be Selected by AI Assistants — and What to Check First"
 description: "Products missing from ChatGPT and AI shopping answers usually have a Catalog data problem: missing category, barcode, or product type, or inconsistent data. A self-check list."
 date: "2026-12-16"
 lang: "en"
 tags: ["Shopify", "AI visibility", "Shopify Catalog"]
 ---
 
-A common merchant complaint right now: "My products never show up when shoppers ask ChatGPT." Before assuming the AI is ignoring you, check the data it reads. AI shopping channels draw on Shopify Catalog product records, and products quietly disappear from consideration when that record is incomplete or inconsistent — not because of your theme, and usually not because of robots.txt.
+A question we hear often from merchants: "My products never show up when shoppers ask ChatGPT — is the AI ignoring my store?" Usually the answer is simpler and more fixable than that. AI shopping channels draw on Shopify Catalog product records, and a product can drop out of consideration when that record is incomplete or inconsistent — not because of your theme, and usually not because of robots.txt. Let's look at the data the assistant reads.
+
+**Shopify Catalog eligibility** means a product record is complete enough to be included in the pool AI shopping channels can recommend from. Eligibility gets a product into the pool; how complete and consistent the record is helps decide whether it gets chosen.
 
 **Disclosure:** I build SEO Checkup, a free Shopify app that flags missing product data and checks whether AI assistants answer store questions correctly. Everything below can be checked manually in your admin.
 
-## The usual suspects
+**Key takeaways**
+
+- Products are usually passed over because of **Catalog data gaps** — missing category, vague product type, thin descriptions — not because an assistant is ignoring the store.
+- A missing barcode/GTIN alone does not exclude a product, and inventing one creates a bigger problem than leaving the field blank.
+- Inconsistent price, availability, shipping, or returns information across sources makes assistants hedge or skip.
+- Start with your best sellers: category, product type, description specifics, and alt text cover most of the gap.
+
+## What is usually worth checking first?
 
 ### 1. No category assigned
 A free-text product type is not the same as a category from Shopify's taxonomy. The category tells the agent what the product actually is. Products with no category are hard to match to a shopper's request, so they lose to products that are classified.
@@ -29,19 +38,36 @@ Price, availability, shipping, and returns information that disagree between you
 
 ## Self-check list
 
-1. Open your product list and sort or filter for products with no category. Assign taxonomy categories to your best sellers first.
-2. Check product type on top products: plain words, not internal codes.
-3. Look at barcode coverage. Add real GTINs where you have them; leave blank where you do not.
-4. Read your top 10 product descriptions as if you were an assistant deciding whether to recommend them. Add the missing specifics: materials, sizing, compatibility, use case.
-5. Add alt text to main product images.
-6. Confirm prices and availability in the Catalog record match your storefront, especially for variants.
-7. Ask an AI assistant a shopper-style question in your category and see who gets mentioned and why.
+| Check | Where to look | What "good" looks like |
+|---|---|---|
+| Category | Product list, filtered for no category | Taxonomy category assigned, best sellers first |
+| Product type | Top products | Plain words a shopper would use, not internal codes |
+| Barcode / GTIN | Product details | Real GTINs where you have them; blank where you do not |
+| Description | Top 10 products | Materials, sizing, compatibility, and use case spelled out |
+| Image alt text | Main product images | A short description of what the image shows |
+| Price & availability | Catalog record vs. storefront | Matching, including variants |
+
+Then ask an AI assistant a shopper-style question in your category and see who gets mentioned and why. Reading your top product descriptions as if you were the assistant deciding whether to recommend them is a surprisingly effective final pass.
 
 ## Eligibility is not the same as being chosen
 
 Passing Catalog eligibility gets your product into the pool. Being selected depends on how complete, consistent, and readable the record is compared with competitors. That is why two stores selling similar products get very different AI visibility.
 
 For tooling that attacks different parts of this — tracking, catalog fixes, answer accuracy — see our [comparison of AEO and AI visibility apps for Shopify](/blog/best-aeo-ai-visibility-apps-shopify).
+
+## FAQ
+
+**Why don't my products show up in ChatGPT shopping answers?**
+The most common reason is a Shopify Catalog data gap: no taxonomy category, a vague product type, or a thin description gives the assistant little to match against a shopper's request. Checking those fields on your best sellers is a good first step.
+
+**Do I need a barcode or GTIN for AI shopping channels?**
+Not by itself. Plenty of handmade and private-label products appear without a GTIN. A missing identifier matters most when it combines with a missing category and a thin description — and a made-up barcode is worse than a blank field.
+
+**Is it my theme or robots.txt keeping products out of AI answers?**
+Usually neither. AI shopping channels read Shopify Catalog product records, so incomplete or inconsistent product data is a far more common cause than theme code or crawler settings.
+
+**What should I fix first if I only have an hour?**
+Start with your best sellers: assign taxonomy categories, use plain-language product types, add description specifics (materials, sizing, compatibility, use case), and add alt text to main images. That covers most of what an assistant needs to recommend a product with confidence.
 
 ## Check your store in 60 seconds
 
