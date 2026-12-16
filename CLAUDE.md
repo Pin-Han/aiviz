@@ -26,6 +26,7 @@ shared/     → TypeScript types & constants used by both
 | `api/reports/[id].ts` | GET | Retrieve saved report by ID |
 | `api/ai-answers/start.ts` | POST | AI answer check — read store, prepare 7 policy questions (cached 7 days) |
 | `api/ai-answers/ask.ts` | POST | Ask one question via Shopify `ask_business`, return `AnswerRow` |
+| `api/og-report.ts` | GET | Serves `/r/:id` shell with report-specific Open Graph tags baked in for crawlers |
 
 ### API Internals (not endpoints)
 
@@ -79,21 +80,29 @@ Upstash Redis via Vercel Marketplace. Env vars: `KV_REST_API_URL`, `KV_REST_API_
 
 ### Analytics
 
-Google Analytics 4 (G-Y76NWTCKV1). Custom event `analysis_complete` with params:
-- `analyzed_url` — the URL that was scanned
-- `score` — total score
-- `page_type` — product/homepage/other
-- `analyzed_substitute` — whether a found product page was scored instead of the input
+Google Analytics 4 (G-Y76NWTCKV1). Five custom events; register any new
+event here in the same PR that adds it, or the funnel data becomes
+unreadable history.
+
+| Event | Fired when | Params |
+|-------|-----------|--------|
+| `analysis_complete` | A fresh scan finishes (not shared-report views) | `analyzed_url`, `score`, `page_type`, `analyzed_substitute` |
+| `ai_answers_complete` | An AI-answer run finishes | `question_count`, `maybe_unanswered_count`, `cached` (no store domain) |
+| `ai_answers_unsupported` | Store cannot support AI answers | `reason` |
+| `shopify_app_click` | Install CTA clicked | `click_location`, `link_url` |
+| `blog_feedback` | Blog article feedback vote | `article_slug`, `feedback` |
 
 ## Commands
 
 ```bash
 npm install                          # Install all workspaces
 cd frontend && npm run dev           # Frontend dev server (localhost:5173)
-npm test                             # Run all tests (164 tests, API only)
-cd frontend && npx tsc --noEmit      # Type check frontend
+npm test                             # Run all tests (171 tests, API only)
+npm run typecheck                    # tsc --noEmit in shared + api + frontend
+npm run check                        # typecheck + tests (the PR gate)
 cd frontend && npm run build         # Build frontend
-vercel --prod                        # Deploy to production
+# Deploy: merge to main, then trigger the Vercel deployment manually
+# (auto-deploy is not wired up) and read it back — see Agent conventions
 ```
 
 ## Key Files
@@ -110,6 +119,35 @@ vercel --prod                        # Deploy to production
 | `api/_rules/index.ts` | Rule registry (all 13 rules) |
 | `shared/types.ts` | All TypeScript interfaces |
 | `vercel.json` | Build, rewrites, CORS, function config |
+
+## Agent working conventions
+
+- **Canonical URL is https://aiviz-ten.vercel.app.** The old
+  `ai-vision-check-pink.vercel.app` is abandoned; any reference to it in
+  code, docs, canonical/OG tags or blog links is a bug — fix it on sight.
+- **Branch + PR, never push `main` directly.** Every PR carries check
+  evidence: `npm run check` (typecheck in all three workspaces + tests).
+  There is deliberately no lint script: the old root `lint` ran
+  `--workspaces --if-present` with no workspace defining one, so it passed
+  while checking nothing. Reintroduce lint only as a real ESLint setup.
+- **No-go zone: `api/_rules/` scoring logic.** The 13 rules and their
+  weights are the product's credibility; changes need explicit GM/owner
+  approval plus tests proving a perfect input can still reach max score.
+- **Answers engine is a port, not a sync.** `api/_lib/answers/` was ported
+  from shopify-seo-checkup (`app/services/answers/`, commit 984e7ca) and is
+  maintained independently. Fixes there do not flow back automatically —
+  when fixing an answers bug, check whether the other repo has it too and
+  say so in the PR.
+- **Install CTAs go through `frontend/src/utils/shopify.ts`.** Links carry
+  `utm_source=aiviz&utm_medium=checker&utm_campaign=<placement>` via
+  `shopifyInstallUrl(campaign)` and fire `shopify_app_click` via
+  `trackShopifyClick(location)`. No bare `apps.shopify.com` links.
+- **GA events are registered in the Analytics table above** in the same PR
+  that adds or renames one. No store domains or customer data in params.
+- **Deployment is manual until auto-deploy is wired**: after merging to
+  `main`, trigger the Vercel production deployment for the `aiviz` project
+  and read it back (production commit = `main` HEAD, state READY) before
+  calling the change live. A merged PR alone ships nothing here.
 
 ## Conventions
 
