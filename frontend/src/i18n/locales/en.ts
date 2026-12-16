@@ -150,6 +150,11 @@ const en: Record<string, string> = {
   'cta.desc': 'Automated scans and change alerts — AI monitoring is in development. Leave your email for early access. Shopify stores can already test how AI answers their customers with SEO Checkup.',
   'cta.button': 'Get early access',
   'cta.consulting': 'Or inquire about SEO / AEO / GEO consulting \u2192',
+  'cta.install.title.issues': '{count} issues found — fix them in your store',
+  'cta.install.desc.issues': 'SEO Checkup checks how AI answers your customers, points at the exact store content to fix, and lets you re-ask after fixing.',
+  'cta.install.title.clean': 'Looking good — keep it that way',
+  'cta.install.desc.clean': 'AI answers change as your catalog does. SEO Checkup re-checks weekly and flags wrong or incomplete answers.',
+  'cta.install.button': 'Install SEO Checkup free',
 
   // ── Landing (About link) ─────────────────────────────
   'landing.learnMore': 'Learn more about AIViz',

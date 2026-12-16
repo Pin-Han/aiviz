@@ -150,6 +150,11 @@ const zhTW: Record<string, string> = {
   'cta.desc': '自動定期掃描、變化通知 — AI 監控功能開發中，留下 email 搶先體驗。Shopify 店家可以先用 SEO Checkup 實測 AI 怎麼回答你的顧客。',
   'cta.button': '搶先體驗',
   'cta.consulting': '或洽詢 SEO / AEO / GEO 顧問服務 \u2192',
+  'cta.install.title.issues': '發現 {count} 個問題 — 在你的商店裡修好它們',
+  'cta.install.desc.issues': 'SEO Checkup 檢查 AI 如何回答你的顧客，指出要修的商店內容，修好後可重新提問驗證。',
+  'cta.install.title.clean': '狀況不錯 — 持續保持',
+  'cta.install.desc.clean': '商品目錄一變，AI 回答就可能跟著變。SEO Checkup 每週複查，標出答錯或不完整的回答。',
+  'cta.install.button': '免費安裝 SEO Checkup',
 
   // ── Landing (About link) ─────────────────────────────
   'landing.learnMore': '了解更多關於 AIViz',
