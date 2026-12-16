@@ -9,7 +9,10 @@ const en: Record<string, string> = {
   'landing.feature2.desc': "Ask your Shopify store's AI assistant shopper questions and see how it answers shipping, returns and payment",
   'landing.feature3.title': 'One-Click Fix Suggestions',
   'landing.feature3.desc': 'Generate copy-paste JSON-LD code snippets',
-  'landing.footer': 'OPEN SOURCE \u00B7 ZERO COST \u00B7 PRIVACY FIRST',
+  'landing.footer': 'FREE \u00B7 BY THE MAKER OF SEO CHECKUP ON SHOPIFY',
+  'landing.brandTagline': 'Free AI Visibility Checker',
+  'footer.dev': 'By Patrick Lin, developer of SEO Checkup on Shopify.',
+  'footer.privacy': 'We only fetch the public page you submit and save the report so you can share it by link. Results are indicative, not a guarantee of AI placement.',
 
   // ── URL Input ────────────────────────────────────────
   'input.placeholder': 'Enter a store or product page URL, e.g. yourstore.com',
@@ -241,9 +244,9 @@ const en: Record<string, string> = {
   'discovery.analyzeThis': 'Analyze this page',
 
   // ── Page Titles (SEO) ───────────────────────────────
-  'meta.title.home': 'AIViz — AI Visibility Checker',
-  'meta.title.about': 'About AIViz — AI Visibility Checker',
-  'meta.title.report': 'AI Visibility Report for {url} — AIViz',
+  'meta.title.home': 'SEO Checkup — Free AI Visibility Checker for Shopify Stores',
+  'meta.title.about': 'About — SEO Checkup Free AI Visibility Checker',
+  'meta.title.report': 'AI Visibility Report for {url} — SEO Checkup',
 }
 
 export default en

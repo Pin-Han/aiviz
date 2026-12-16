@@ -9,7 +9,10 @@ const zhTW: Record<string, string> = {
   'landing.feature2.desc': '用買家的口吻問你的 Shopify 商店，看 AI 怎麼回答運費、退貨、付款問題',
   'landing.feature3.title': '一鍵修復建議',
   'landing.feature3.desc': '產出可直接複製的 JSON-LD 程式碼片段',
-  'landing.footer': 'OPEN SOURCE \u00B7 ZERO COST \u00B7 PRIVACY FIRST',
+  'landing.footer': '免費 \u00B7 由 Shopify SEO Checkup 開發者製作',
+  'landing.brandTagline': '免費 AI 可見度檢查',
+  'footer.dev': '由 Patrick Lin 製作，Shopify app SEO Checkup 的開發者。',
+  'footer.privacy': '我們只抓取你提交的公開頁面，並保存報告供你以連結分享；結果僅供參考，不保證 AI 曝光。',
 
   // ── URL Input ────────────────────────────────────────
   'input.placeholder': '輸入商店或商品頁網址，例如 yourstore.com',
@@ -241,9 +244,9 @@ const zhTW: Record<string, string> = {
   'discovery.analyzeThis': '改分析這頁',
 
   // ── Page Titles (SEO) ───────────────────────────────
-  'meta.title.home': 'AIViz — AI 搜尋可見度檢測工具',
-  'meta.title.about': '關於 AIViz — AI 搜尋可見度檢測工具',
-  'meta.title.report': '{url} 的 AI 可見度報告 — AIViz',
+  'meta.title.home': 'SEO Checkup — 免費 AI 可見度檢查（Shopify 商家）',
+  'meta.title.about': '關於 — SEO Checkup 免費 AI 可見度檢查',
+  'meta.title.report': '{url} 的 AI 可見度報告 — SEO Checkup',
 }
 
 export default zhTW
