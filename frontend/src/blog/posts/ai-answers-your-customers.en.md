@@ -86,7 +86,7 @@ What you don't spell out, AI won't fill in for you. What it does fill in, you'll
 
 **2. Fill in Shopify's Knowledge Base.** Under Sales channels → Agentic, you can add questions and answers for AI agents. Shipping cost, delivery time, payment methods and cancellation rules are the ones to write first.
 
-**3. Ask it yourself.** It's hard to improve what you can't see. [Put your store's URL into AIViz](https://ai-vision-check-pink.vercel.app/). If you're on Shopify, the report's "What does AI tell your customers?" section asks your store's AI shopping assistant seven shopper questions and shows each answer next to your own policy text, so you can see at a glance which ones the AI may not have answered. For the full ten questions (including product questions) and how to fix each one, install the free [SEO Checkup](https://apps.shopify.com/seo-checkup) app.
+**3. Ask it yourself.** It's hard to improve what you can't see. [Put your store's URL into AIViz](https://aiviz-ten.vercel.app/). If you're on Shopify, the report's "What does AI tell your customers?" section asks your store's AI shopping assistant seven shopper questions and shows each answer next to your own policy text, so you can see at a glance which ones the AI may not have answered. For the full ten questions (including product questions) and how to fix each one, install the free [SEO Checkup](https://apps.shopify.com/seo-checkup) app.
 
 AI is already standing at your door greeting your customers. At least make sure it knows what shipping costs.
 

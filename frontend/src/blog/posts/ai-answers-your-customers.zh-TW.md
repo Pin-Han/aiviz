@@ -86,7 +86,7 @@ Shopify 的 Agentic 通路（後台「銷售管道 → Agentic」）已經對 Ch
 
 **2. 補上 Shopify 的 Knowledge Base。** 在後台「銷售管道 → Agentic」可以為 AI 代理補充常見問題與回答。運費、到貨時間、付款方式、取消訂單規定，這幾題最值得先寫。
 
-**3. 自己問一次。** 你很難改善一件你看不到的事。[把你的商店網址丟進 AIViz](https://ai-vision-check-pink.vercel.app/)，如果你是 Shopify 商店，報告裡的「AI 怎麼回答你的顧客？」會用買家的口吻問你的 AI 購物助理 7 個問題，把每一個回答和你的政策原文並排。哪一題 AI 可能沒有回答，一眼就看得到。想看完整的 10 題（包含商品問題）和修正方式，可以安裝免費的 [SEO Checkup](https://apps.shopify.com/seo-checkup)。
+**3. 自己問一次。** 你很難改善一件你看不到的事。[把你的商店網址丟進 AIViz](https://aiviz-ten.vercel.app/)，如果你是 Shopify 商店，報告裡的「AI 怎麼回答你的顧客？」會用買家的口吻問你的 AI 購物助理 7 個問題，把每一個回答和你的政策原文並排。哪一題 AI 可能沒有回答，一眼就看得到。想看完整的 10 題（包含商品問題）和修正方式，可以安裝免費的 [SEO Checkup](https://apps.shopify.com/seo-checkup)。
 
 AI 已經站在你的店門口替你招呼客人了。至少確定它知道運費是多少。
 

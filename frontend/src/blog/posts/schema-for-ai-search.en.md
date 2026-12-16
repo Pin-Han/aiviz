@@ -42,7 +42,7 @@ I assumed at least `brand` would be common. After scanning, only 4 out of 30 sto
 
 The good news: you don't need to edit your Shopify theme's Liquid templates (though that's the cleanest approach). The fastest path is injecting additional JSON-LD via a Shopify App.
 
-But first, figure out what's missing. Go to [AIViz](https://ai-vision-check-pink.vercel.app/), paste your product page URL, and the report will show you exactly which Schema fields need attention — with copy-paste fix code.
+But first, figure out what's missing. Go to [AIViz](https://aiviz-ten.vercel.app/), paste your product page URL, and the report will show you exactly which Schema fields need attention — with copy-paste fix code.
 
 For example, if you're missing `aggregateRating` and `brand`, AIViz generates this snippet:
 

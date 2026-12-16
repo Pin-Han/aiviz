@@ -54,7 +54,7 @@ Then put the reversal on your calendar for the morning after Cyber Monday. A sta
 
 ## Before November 1, check one URL
 
-Pick your single best-selling product — the one you'll feature in every holiday email. [Scan its URL with AIViz](https://ai-vision-check-pink.vercel.app/) and find the price check in the report. It shows the exact price and currency a machine pulls out of your page's structured data. Now open the same page in a private window and compare it with what a shopper would actually pay.
+Pick your single best-selling product — the one you'll feature in every holiday email. [Scan its URL with AIViz](https://aiviz-ten.vercel.app/) and find the price check in the report. It shows the exact price and currency a machine pulls out of your page's structured data. Now open the same page in a private window and compare it with what a shopper would actually pay.
 
 If they match, you're done. If they don't, you've just found the gap between your sale and every assistant that's about to be asked about it. Do the check again once your sale is live, because that's when the two numbers are most likely to drift apart.
 

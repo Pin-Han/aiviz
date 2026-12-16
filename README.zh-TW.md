@@ -10,7 +10,7 @@
 [![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FPin-Han%2Faiviz)
 [![Shopify App](https://img.shields.io/badge/Shopify_App-SEO_Checkup-96bf48?logo=shopify)](https://apps.shopify.com/seo-checkup)
 
-[線上試用](https://ai-vision-check-pink.vercel.app) · [Blog](https://ai-vision-check-pink.vercel.app/blog) · [Shopify App](https://apps.shopify.com/seo-checkup) · [English](README.md)
+[線上試用](https://aiviz-ten.vercel.app) · [Blog](https://aiviz-ten.vercel.app/blog) · [Shopify App](https://apps.shopify.com/seo-checkup) · [English](README.md)
 
 </div>
 

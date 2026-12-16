@@ -10,7 +10,7 @@ Scan any product page URL and find out if ChatGPT, Perplexity, and Gemini can di
 [![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FPin-Han%2Faiviz)
 [![Shopify App](https://img.shields.io/badge/Shopify_App-SEO_Checkup-96bf48?logo=shopify)](https://apps.shopify.com/seo-checkup)
 
-[Live Demo](https://ai-vision-check-pink.vercel.app) · [Blog](https://ai-vision-check-pink.vercel.app/blog) · [Shopify App](https://apps.shopify.com/seo-checkup) · [繁體中文](README.zh-TW.md)
+[Live Demo](https://aiviz-ten.vercel.app) · [Blog](https://aiviz-ten.vercel.app/blog) · [Shopify App](https://apps.shopify.com/seo-checkup) · [繁體中文](README.zh-TW.md)
 
 </div>
 
@@ -152,7 +152,7 @@ Register it in `api/_rules/index.ts` and add tests in `__tests__/`.
 
 - [x] Web tool — scan any URL, get AI visibility report
 - [x] Shopify App — [SEO Checkup](https://apps.shopify.com/seo-checkup)
-- [x] Blog — AI visibility insights ([/blog](https://ai-vision-check-pink.vercel.app/blog))
+- [x] Blog — AI visibility insights ([/blog](https://aiviz-ten.vercel.app/blog))
 - [ ] AI Brand Monitoring — track brand mentions across AI search
 - [ ] Competitor Analysis — compare AI visibility vs competitors
 - [ ] Scheduled Scans — periodic checks with change alerts

@@ -66,7 +66,7 @@ The second half of the holiday season is still ahead. Pick the three products yo
 1. **Make sure crawlers aren't blocked.** Some themes, apps and Cloudflare bot settings block AI search crawlers like `OAI-SearchBot` — the one ChatGPT search uses to fetch the pages it links to — and `PerplexityBot`. If they can't get in, you won't be in the answer.
 2. **Check the structured data.** Price, currency, availability, brand, ratings. These are the fields AI compares on; every missing one is a reason not to recommend you. If your sale runs as an automatic discount, AI may still be reading the full price ([more on that here](/blog/holiday-sale-price-ai.en)).
 
-[Run the product URL through AIViz](https://ai-vision-check-pink.vercel.app/) to cover both at once: it checks whether robots.txt blocks AI crawlers, including `OAI-SearchBot`, and shows the product data a machine actually reads from your page, with copy-paste fixes for anything missing.
+[Run the product URL through AIViz](https://aiviz-ten.vercel.app/) to cover both at once: it checks whether robots.txt blocks AI crawlers, including `OAI-SearchBot`, and shows the product data a machine actually reads from your page, with copy-paste fixes for anything missing.
 
 6.6x is Shopify's number. Your share of it is in your own analytics — and whether AI sends you the next shopper depends on whether what it reads is what you meant it to read.
 

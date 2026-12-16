@@ -28,7 +28,7 @@ Google 搜尋靠的是爬蟲索引 + 排名演算法，這套你可能已經熟�
 
 ## 我掃了幾十家 Shopify 商店，結果很驚人
 
-我用 [AIViz](https://ai-vision-check-pink.vercel.app/) 掃描了數十家台灣和國際的 Shopify 商店。發現一個模式：
+我用 [AIViz](https://aiviz-ten.vercel.app/) 掃描了數十家台灣和國際的 Shopify 商店。發現一個模式：
 
 - **大部分商店的 Product Schema 都是 Shopify 自動產生的**，基本欄位有，但進階欄位（`aggregateRating`、`brand`、`gtin`）幾乎都缺
 - **超過 60% 的商店沒有 `llms.txt`**，AI 爬蟲無從得知你的網站結構
@@ -44,7 +44,7 @@ Google 搜尋靠的是爬蟲索引 + 排名演算法，這套你可能已經熟�
 
 ### 第一步：用 AIViz 掃描你的商品頁
 
-到 [AIViz](https://ai-vision-check-pink.vercel.app/)，貼上你的任一商品頁 URL，等 60 秒。你會拿到一份報告，告訴你：
+到 [AIViz](https://aiviz-ten.vercel.app/)，貼上你的任一商品頁 URL，等 60 秒。你會拿到一份報告，告訴你：
 
 - AI 爬蟲能不能存取你的頁面
 - 結構化資料完不完整

@@ -29,9 +29,9 @@ AIViz scans a product page URL and produces a visibility report covering:
 
 ## Key URLs
 
-- Homepage: https://ai-vision-check-pink.vercel.app/
-- About: https://ai-vision-check-pink.vercel.app/about
-- Blog: https://ai-vision-check-pink.vercel.app/blog
+- Homepage: https://aiviz-ten.vercel.app/
+- About: https://aiviz-ten.vercel.app/about
+- Blog: https://aiviz-ten.vercel.app/blog
 - Shopify App: https://apps.shopify.com/seo-checkup
 - Source code: https://github.com/Pin-Han/aiviz
 

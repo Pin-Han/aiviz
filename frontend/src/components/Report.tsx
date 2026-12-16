@@ -8,6 +8,7 @@ import { SearchSimulation } from './SearchSimulation'
 import { ShareButton } from './ShareButton'
 import { VisibilityHero, pageName } from './VisibilityHero'
 import { AiAnswersSection } from '../ai-answers/AiAnswersSection'
+import { shopifyInstallUrl, trackShopifyClick } from '../utils/shopify'
 
 interface ReportProps {
   data: AnalysisResponse
@@ -102,40 +103,13 @@ export function Report({ data, onReset, shared, onAnalyzeUrl }: ReportProps) {
           )}
         </div>
 
-        {/* CTA (non-Shopify stores; Shopify reports promote inside the AI answers section) */}
-        {!isShopify && (
-          <div className="glass-card p-6 text-center animate-fade-in-up" style={{ borderColor: 'rgba(13, 115, 119, 0.15)' }}>
-            <h3 className="text-sm font-semibold text-text-primary mb-2">{t('cta.title')}</h3>
-            <p className="text-sm text-text-muted mb-4 max-w-md mx-auto leading-relaxed">{t('cta.desc')}</p>
-            <a
-              href="mailto:patrick04184@gmail.com?subject=AIViz%20-%20Early%20Access%20Request"
-              className="
-                inline-flex items-center gap-2 px-5 py-2.5
-                bg-accent text-bg rounded-xl text-xs font-semibold
-                hover:bg-accent/90 active:scale-[0.97] transition-all duration-200
-              "
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <rect x="2" y="4" width="20" height="16" rx="2"/>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-              </svg>
-              {t('cta.button')}
-            </a>
-            <p className="text-xs text-text-dim mt-3">
-              <a
-                href="mailto:patrick04184@gmail.com?subject=AIViz%20-%20SEO/AEO/GEO%20Consultation"
-                className="hover:text-text-muted transition-colors"
-              >
-                {t('cta.consulting')}
-              </a>
-            </p>
-          </div>
-        )}
+        {/* Install CTA: copy splits on issue count */}
+        <InstallCta issueCount={data.rules.filter((r) => r.status !== 'pass').length} />
 
         {/* Footer */}
         <div className="text-center pt-4 pb-8">
           <p className="text-xs font-mono text-text-dim tracking-[0.15em]">
-            CRAWL {data.meta.crawlTimeMs}ms &middot; AI {data.meta.aiCallTimeMs}ms &middot; AIViz v1.0
+            CRAWL {data.meta.crawlTimeMs}ms &middot; AI {data.meta.aiCallTimeMs}ms &middot; SEO Checkup
           </p>
         </div>
       </div>
@@ -211,6 +185,45 @@ function DynamicRenderWarning({ url }: { url: string }) {
           )}
         </div>
       </div>
+    </div>
+  )
+}
+
+function InstallCta({ issueCount }: { issueCount: number }) {
+  const { t } = useI18n()
+  const hasIssues = issueCount > 0
+
+  return (
+    <div className="glass-card p-6 text-center animate-fade-in-up" style={{ borderColor: 'rgba(150, 191, 72, 0.35)' }}>
+      <h3 className="text-sm font-semibold text-text-primary mb-2">
+        {hasIssues ? t('cta.install.title.issues', { count: issueCount }) : t('cta.install.title.clean')}
+      </h3>
+      <p className="text-sm text-text-muted mb-4 max-w-md mx-auto leading-relaxed">
+        {hasIssues ? t('cta.install.desc.issues') : t('cta.install.desc.clean')}
+      </p>
+      <a
+        href={shopifyInstallUrl('result_cta')}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cta="install"
+        onClick={trackShopifyClick('result_cta')}
+        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white hover:opacity-90 active:scale-[0.97] transition-all"
+        style={{ background: '#96bf48' }}
+      >
+        {t('cta.install.button')}
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </a>
+      <p className="text-xs text-text-dim mt-3">
+        <a
+          href="mailto:patrick04184@gmail.com?subject=SEO%20Checkup%20-%20SEO/AEO/GEO%20Consultation"
+          className="hover:text-text-muted transition-colors"
+        >
+          {t('cta.consulting')}
+        </a>
+      </p>
+      <p className="text-xs text-text-dim mt-2">{t('footer.dev')}</p>
     </div>
   )
 }

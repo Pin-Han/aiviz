@@ -24,7 +24,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '..')
 const DIST = join(ROOT, 'dist')
 const POSTS_DIR = join(ROOT, 'src/blog/posts')
-const SITE = 'https://ai-vision-check-pink.vercel.app'
+const SITE = 'https://aiviz-ten.vercel.app'
 
 const esc = (s) =>
   String(s ?? '')

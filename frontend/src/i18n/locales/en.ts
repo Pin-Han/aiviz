@@ -9,7 +9,10 @@ const en: Record<string, string> = {
   'landing.feature2.desc': "Ask your Shopify store's AI assistant shopper questions and see how it answers shipping, returns and payment",
   'landing.feature3.title': 'One-Click Fix Suggestions',
   'landing.feature3.desc': 'Generate copy-paste JSON-LD code snippets',
-  'landing.footer': 'OPEN SOURCE \u00B7 ZERO COST \u00B7 PRIVACY FIRST',
+  'landing.footer': 'FREE \u00B7 BY THE MAKER OF SEO CHECKUP ON SHOPIFY',
+  'landing.brandTagline': 'Free AI Visibility Checker',
+  'footer.dev': 'By Patrick Lin, developer of SEO Checkup on Shopify.',
+  'footer.privacy': 'We only fetch the public page you submit and save the report so you can share it by link. Results are indicative, not a guarantee of AI placement.',
 
   // ── URL Input ────────────────────────────────────────
   'input.placeholder': 'Enter a store or product page URL, e.g. yourstore.com',
@@ -147,6 +150,11 @@ const en: Record<string, string> = {
   'cta.desc': 'Automated scans and change alerts — AI monitoring is in development. Leave your email for early access. Shopify stores can already test how AI answers their customers with SEO Checkup.',
   'cta.button': 'Get early access',
   'cta.consulting': 'Or inquire about SEO / AEO / GEO consulting \u2192',
+  'cta.install.title.issues': '{count} issues found — fix them in your store',
+  'cta.install.desc.issues': 'SEO Checkup checks how AI answers your customers, points at the exact store content to fix, and lets you re-ask after fixing.',
+  'cta.install.title.clean': 'Looking good — keep it that way',
+  'cta.install.desc.clean': 'AI answers change as your catalog does. SEO Checkup re-checks weekly and flags wrong or incomplete answers.',
+  'cta.install.button': 'Install SEO Checkup free',
 
   // ── Landing (About link) ─────────────────────────────
   'landing.learnMore': 'Learn more about AIViz',
@@ -241,9 +249,9 @@ const en: Record<string, string> = {
   'discovery.analyzeThis': 'Analyze this page',
 
   // ── Page Titles (SEO) ───────────────────────────────
-  'meta.title.home': 'AIViz — AI Visibility Checker',
-  'meta.title.about': 'About AIViz — AI Visibility Checker',
-  'meta.title.report': 'AI Visibility Report for {url} — AIViz',
+  'meta.title.home': 'SEO Checkup — Free AI Visibility Checker for Shopify Stores',
+  'meta.title.about': 'About — SEO Checkup Free AI Visibility Checker',
+  'meta.title.report': 'AI Visibility Report for {url} — SEO Checkup',
 }
 
 export default en

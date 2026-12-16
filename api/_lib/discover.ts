@@ -13,7 +13,7 @@ import { PRODUCT_PATH_PATTERNS } from './page-detector.js'
 
 const TIMEOUT_MS = 5_000
 const MAX_PRODUCTS = 5
-const USER_AGENT = 'AIViz/1.0 (+https://ai-vision-check-pink.vercel.app/about)'
+const USER_AGENT = 'AIViz/1.0 (+https://aiviz-ten.vercel.app/about)'
 const POLICY_KINDS: PolicyKind[] = ['shipping', 'refund', 'terms', 'contact']
 /** Shopify product pages always live under /products/. */
 const SHOPIFY_PRODUCT_PATTERNS = ['/products/']

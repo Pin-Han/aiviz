@@ -115,7 +115,7 @@ function App() {
     if (page === 'about') {
       document.title = t('meta.title.about')
     } else if (page === 'blog') {
-      document.title = 'Blog — AIViz'
+      document.title = 'Blog — SEO Checkup'
     } else if (page === 'blog-post') {
       // BlogPost component sets its own title
     } else if (state.status === 'success') {
@@ -202,7 +202,8 @@ function Landing({ onAnalyze, onAbout, onBlog }: { onAnalyze: (url: string) => v
               <circle cx="12" cy="12" r="3"/>
             </svg>
           </div>
-          <span className="text-lg font-bold text-text-primary tracking-tight">AIViz</span>
+          <span className="text-lg font-bold text-text-primary tracking-tight">SEO Checkup</span>
+          <span className="text-xs text-text-muted">{t('landing.brandTagline')}</span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl font-bold text-text-primary mb-3 tracking-tight leading-tight">
@@ -275,6 +276,12 @@ function Landing({ onAnalyze, onAbout, onBlog }: { onAnalyze: (url: string) => v
       {/* Footer */}
       <p className="mt-6 text-xs font-mono text-text-muted tracking-[0.2em] animate-fade-in-up stagger-3">
         {t('landing.footer')}
+      </p>
+      <p className="mt-3 text-xs text-text-muted text-center max-w-md animate-fade-in-up stagger-3">
+        {t('footer.dev')}
+      </p>
+      <p className="mt-1 text-xs text-text-dim text-center max-w-md animate-fade-in-up stagger-3">
+        {t('footer.privacy')}
       </p>
     </div>
   )

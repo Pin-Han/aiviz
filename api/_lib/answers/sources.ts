@@ -10,7 +10,7 @@ import * as cheerio from 'cheerio'
 import { fetchPage } from './fetch-page.js'
 import type { PolicyKind, Storefront, Unsupported } from './types.js'
 
-const USER_AGENT = 'AIViz/1.0 (+https://ai-vision-check-pink.vercel.app/about)'
+const USER_AGENT = 'AIViz/1.0 (+https://aiviz-ten.vercel.app/about)'
 const PAGE_TIMEOUT_MS = 6_000
 
 export function parseStorefrontHtml(html: string): {
