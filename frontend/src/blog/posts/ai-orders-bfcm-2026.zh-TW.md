@@ -66,7 +66,7 @@ chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.
 1. **檢查爬蟲有沒有被擋。** 有些主題、App 或 Cloudflare 的防機器人設定，會順手把 AI 搜尋爬蟲擋掉，例如 `OAI-SearchBot`（ChatGPT 搜尋用來抓取它要附上連結的頁面）和 `PerplexityBot`。它們進不來，你的商品就不會出現在回答裡。
 2. **檢查結構化資料。** 價格、幣別、庫存狀態、品牌、評價。AI 做比較時看的就是這些欄位，缺一個，你就少一個被推薦的理由。如果你的活動價是用自動折扣做的，記得 AI 讀到的可能還是原價（之前寫過[這篇](/blog/holiday-sale-price-ai.zh-TW)）。
 
-[把商品網址丟進 AIViz](https://ai-vision-check-pink.vercel.app/)，這兩件事一次就能看完：它會檢查 robots.txt 有沒有擋 AI 爬蟲（包括 `OAI-SearchBot`），也會列出機器從你頁面實際讀到的商品資料，缺什麼直接給你可以複製的修正碼。
+[把商品網址丟進 AIViz](https://aiviz-ten.vercel.app/)，這兩件事一次就能看完：它會檢查 robots.txt 有沒有擋 AI 爬蟲（包括 `OAI-SearchBot`），也會列出機器從你頁面實際讀到的商品資料，缺什麼直接給你可以複製的修正碼。
 
 6.6 倍是整個 Shopify 的數字。你的店分到多少，只有你的後台知道；AI 會不會把下一個客人送過來，取決於它讀到的是不是你想讓它讀到的東西。
 

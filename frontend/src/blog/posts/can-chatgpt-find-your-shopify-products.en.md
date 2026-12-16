@@ -28,7 +28,7 @@ Miss any one of these, and AI search engines treat you like you don't exist.
 
 ## I scanned dozens of Shopify stores. The results were surprising.
 
-Using [AIViz](https://ai-vision-check-pink.vercel.app/), I scanned dozens of Shopify stores across different markets. A clear pattern emerged:
+Using [AIViz](https://aiviz-ten.vercel.app/), I scanned dozens of Shopify stores across different markets. A clear pattern emerged:
 
 - **Most stores rely on Shopify's auto-generated Product Schema** — basic fields are there, but advanced fields (`aggregateRating`, `brand`, `gtin`) are almost always missing
 - **Over 60% of stores have no `llms.txt`** — AI crawlers have no way to understand the site structure
@@ -44,7 +44,7 @@ No coding skills needed. Takes about 5 minutes:
 
 ### Step 1: Scan your product page with AIViz
 
-Go to [AIViz](https://ai-vision-check-pink.vercel.app/), paste any product page URL, and wait 60 seconds. You'll get a report showing:
+Go to [AIViz](https://aiviz-ten.vercel.app/), paste any product page URL, and wait 60 seconds. You'll get a report showing:
 
 - Whether AI crawlers can access your page
 - How complete your structured data is
