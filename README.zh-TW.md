@@ -60,7 +60,7 @@ cp api/.env.example api/.env
 # 啟動前端
 cd frontend && npm run dev
 
-# 跑測試（74 個）
+# 跑測試（171 個）
 npm test
 ```
 

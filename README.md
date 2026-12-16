@@ -86,7 +86,7 @@ cp api/.env.example api/.env
 # Run frontend
 cd frontend && npm run dev
 
-# Run tests (74 tests)
+# Run tests (171 tests)
 npm test
 ```
 
@@ -106,7 +106,7 @@ For report sharing, add [Upstash Redis](https://vercel.com/marketplace/upstash) 
 aiviz/
 ├── frontend/              # React 19 SPA (Vite + Tailwind CSS)
 │   ├── src/
-│   │   ├── components/    # Report, ScoreCard, RadarChart, etc.
+│   │   ├── components/    # Report, VisibilityHero, NarrativeReport, etc.
 │   │   ├── blog/          # Markdown blog with i18n
 │   │   ├── hooks/         # useAnalysis state machine
 │   │   └── i18n/          # zh-TW / en translations
