@@ -27,6 +27,7 @@ shared/     → TypeScript types & constants used by both
 | `api/ai-answers/start.ts` | POST | AI answer check — read store, prepare 7 policy questions (cached 7 days) |
 | `api/ai-answers/ask.ts` | POST | Ask one question via Shopify `ask_business`, return `AnswerRow` |
 | `api/og-report.ts` | GET | Serves `/r/:id` shell with report-specific Open Graph tags baked in for crawlers |
+| `api/waitlist.ts` | POST | Pro waitlist signup (paid-intent experiment) — email to Redis sorted set `waitlist:pro` |
 
 ### API Internals (not endpoints)
 
@@ -75,12 +76,13 @@ The `locale` is passed to `POST /api/analyze` so Gemini prompts instruct the mod
 Upstash Redis via Vercel Marketplace. Env vars: `KV_REST_API_URL`, `KV_REST_API_TOKEN`.
 
 - Report sharing: `report:{id}` keys, 30-day TTL
+- Pro waitlist: `waitlist:pro` sorted set (email → join timestamp) + `waitlist:pro:meta` hash, no TTL
 - Rate limiting: `rate:ip:{ip}` and `rate:global` keys, daily reset at midnight UTC+8
 - Falls back to in-memory Map when Redis is not configured (local dev)
 
 ### Analytics
 
-Google Analytics 4 (G-Y76NWTCKV1). Five custom events; register any new
+Google Analytics 4 (G-Y76NWTCKV1). Seven custom events; register any new
 event here in the same PR that adds it, or the funnel data becomes
 unreadable history.
 
@@ -91,13 +93,15 @@ unreadable history.
 | `ai_answers_unsupported` | Store cannot support AI answers | `reason` |
 | `shopify_app_click` | Install CTA clicked | `click_location`, `link_url` |
 | `blog_feedback` | Blog article feedback vote | `article_slug`, `feedback` |
+| `pro_waitlist_click` | Pro waitlist join button clicked (result page) | `click_location`, `price_usd` |
+| `pro_waitlist_submit` | Pro waitlist signup succeeded | `click_location`, `price_usd` (no email) |
 
 ## Commands
 
 ```bash
 npm install                          # Install all workspaces
 cd frontend && npm run dev           # Frontend dev server (localhost:5173)
-npm test                             # Run all tests (171 tests, API only)
+npm test                             # Run all tests (176 tests, API only)
 npm run typecheck                    # tsc --noEmit in shared + api + frontend
 npm run check                        # typecheck + tests (the PR gate)
 cd frontend && npm run build         # Build frontend

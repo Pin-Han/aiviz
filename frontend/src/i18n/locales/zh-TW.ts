@@ -156,6 +156,18 @@ const zhTW: Record<string, string> = {
   'cta.install.desc.clean': '商品目錄一變，AI 回答就可能跟著變。SEO Checkup 每週複查，標出答錯或不完整的回答。',
   'cta.install.button': '免費安裝 SEO Checkup',
 
+  // ── Pro waitlist (paid-intent experiment) ────────────
+  'proWaitlist.title': '每週監控＋AI 回答改變時提醒 — US$19/月。加入候補名單',
+  'proWaitlist.desc': 'Pro 還沒上線，我們先確認大家有沒有興趣。如果每週自動複查、回答有變化時通知你聽起來實用，留下 email，上線時我們會告訴你。現在不會收費。',
+  'proWaitlist.emailLabel': 'Email 地址',
+  'proWaitlist.placeholder': 'you@yourstore.com',
+  'proWaitlist.button': '加入候補名單',
+  'proWaitlist.sending': '加入中…',
+  'proWaitlist.joined': '加入成功，謝謝！Pro 準備好時會寄信通知你。',
+  'proWaitlist.already': '你已經在名單上了，謝謝！Pro 準備好時會寄信通知你。',
+  'proWaitlist.error': '送出失敗，請確認 email 後再試一次。',
+  'proWaitlist.privacy': '只用來通知 Pro 上線，不寄廣告、不外流。',
+
   // ── Landing (About link) ─────────────────────────────
   'landing.learnMore': '了解更多關於 AIViz',
 

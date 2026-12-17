@@ -8,6 +8,7 @@ import { SearchSimulation } from './SearchSimulation'
 import { ShareButton } from './ShareButton'
 import { VisibilityHero, pageName } from './VisibilityHero'
 import { AiAnswersSection } from '../ai-answers/AiAnswersSection'
+import { ProWaitlist } from './ProWaitlist'
 import { shopifyInstallUrl, trackShopifyClick } from '../utils/shopify'
 
 interface ReportProps {
@@ -105,6 +106,9 @@ export function Report({ data, onReset, shared, onAnalyzeUrl }: ReportProps) {
 
         {/* Install CTA: copy splits on issue count */}
         <InstallCta issueCount={data.rules.filter((r) => r.status !== 'pass').length} />
+
+        {/* Pro waitlist: paid-intent experiment, Pro not live yet */}
+        <ProWaitlist storeHost={host} />
 
         {/* Footer */}
         <div className="text-center pt-4 pb-8">
