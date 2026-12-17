@@ -1,6 +1,6 @@
-# AIViz — AI Visibility Checker
+# SEO Checkup — Free AI Visibility Checker
 
-> Free, open-source tool that checks if AI search engines (ChatGPT, Perplexity, Gemini) can discover, understand, and recommend your e-commerce products.
+> SEO Checkup (also known as AIViz) is a free, open-source tool that checks if AI search engines (ChatGPT, Perplexity, Gemini) can discover, understand, and recommend your e-commerce products.
 
 ## What it does
 
