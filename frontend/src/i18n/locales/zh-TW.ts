@@ -168,6 +168,13 @@ const zhTW: Record<string, string> = {
   'proWaitlist.error': '送出失敗，請確認 email 後再試一次。',
   'proWaitlist.privacy': '只用來通知 Pro 上線，不寄廣告、不外流。',
 
+  'audit.title': 'AI Store Audit by Patrick — US$29 beta，48 小時報告',
+  'audit.desc': '這份掃描是自動產生的。如果你想請真人幫忙看，我會親自檢查 AI 助理怎麼介紹你的商店、產品看起來有沒有資格被選中，48 小時內寄一份簡短報告，列出最值得先做的 3 件修復，依優先序排好。首批 10 家店。保留名額免費——現在不收款，我會先用 email 跟你確認細節。',
+  'audit.button': '保留我的稽核名額',
+  'audit.note': '不需要提供商店後台權限。我是 Patrick，SEO Checkup 的開發者，稽核由我親自做，所以名額有限。保留名額不會收取任何費用。',
+  'audit.emailSubject': 'AUDIT — 保留我的 AI Store Audit 名額（{host}）',
+  'audit.emailBody': 'Patrick 你好，\n\nAUDIT — 我想保留 AI Store Audit 的 beta 名額（US$29，48 小時報告）。\n\n商店：{host}\n\n我最想知道的是：\n\n謝謝！',
+
   // ── Landing (About link) ─────────────────────────────
   'landing.learnMore': '了解更多關於 AIViz',
 

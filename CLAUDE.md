@@ -95,6 +95,7 @@ unreadable history.
 | `blog_feedback` | Blog article feedback vote | `article_slug`, `feedback` |
 | `pro_waitlist_click` | Pro waitlist join button clicked (result page) | `click_location`, `price_usd` |
 | `pro_waitlist_submit` | Pro waitlist signup succeeded | `click_location`, `price_usd` (no email) |
+| `audit_intent_click` | Manual audit reserve button clicked (result page, no payment) | `click_location`, `price_usd` |
 
 ## Commands
 

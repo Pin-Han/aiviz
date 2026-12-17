@@ -8,6 +8,7 @@ import { SearchSimulation } from './SearchSimulation'
 import { ShareButton } from './ShareButton'
 import { VisibilityHero, pageName } from './VisibilityHero'
 import { AiAnswersSection } from '../ai-answers/AiAnswersSection'
+import { AuditOffer } from './AuditOffer'
 import { ProWaitlist } from './ProWaitlist'
 import { shopifyInstallUrl, trackShopifyClick } from '../utils/shopify'
 
@@ -107,7 +108,10 @@ export function Report({ data, onReset, shared, onAnalyzeUrl }: ReportProps) {
         {/* Install CTA: copy splits on issue count */}
         <InstallCta issueCount={data.rules.filter((r) => r.status !== 'pass').length} />
 
-        {/* Pro waitlist: paid-intent experiment, Pro not live yet */}
+        {/* Manual audit intent probe: primary paid-intent card, reserve only */}
+        <AuditOffer storeHost={host} />
+
+        {/* Pro waitlist: secondary paid-intent experiment, Pro not live yet */}
         <ProWaitlist storeHost={host} />
 
         {/* Footer */}
