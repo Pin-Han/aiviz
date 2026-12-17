@@ -73,10 +73,66 @@ const posts = readdirSync(POSTS_DIR)
       baseSlug: slug.replace(/\.(zh-TW|en)$/, ''),
       ...attributes,
       updated: attributes.updated ?? attributes.date,
+      body,
       html: marked.parse(body, { async: false }),
     }
   })
   .sort((a, b) => (b.date > a.date ? 1 : -1))
+
+/**
+ * Extract FAQ Q&A pairs from the post markdown so the prerendered HTML can
+ * carry FAQPage JSON-LD matching the visible FAQ section (same shape the
+ * client-side extractor in src/blog/faq.ts recognises): an "## FAQ" /
+ * "## Frequently asked questions" / "## 常見問題" heading, then one
+ * "### Question" (or bold-only question line) per entry.
+ */
+function stripInlineMd(text) {
+  return text
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`>#]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function extractFaq(body) {
+  const lines = body.split('\n')
+  const start = lines.findIndex((l) => /^##\s+.*(faq|frequently asked questions|常見問題)/i.test(l))
+  if (start === -1) return []
+  const entries = []
+  let current = null
+  const flush = () => {
+    if (current && current.parts.length > 0) {
+      entries.push({ question: current.question, answer: stripInlineMd(current.parts.join(' ')) })
+    }
+    current = null
+  }
+  for (const line of lines.slice(start + 1)) {
+    if (/^##\s/.test(line)) break
+    const h3 = line.match(/^###\s+(.*)$/)
+    const boldQ = line.match(/^\*\*(.+[?？])\*\*\s*$/)
+    if (h3 || boldQ) {
+      flush()
+      current = { question: stripInlineMd(h3 ? h3[1] : boldQ[1]), parts: [] }
+    } else if (current && line.trim() && !/^\|/.test(line.trim()) && !/^-{3,}$/.test(line.trim())) {
+      current.parts.push(line.trim().replace(/^[-*]\s+/, ''))
+    }
+  }
+  flush()
+  return entries.filter((e) => e.question && e.answer)
+}
+
+function faqPageJsonLd(entries) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: entries.map((e) => ({
+      '@type': 'Question',
+      name: e.question,
+      acceptedAnswer: { '@type': 'Answer', text: e.answer },
+    })),
+  }
+}
 
 /** Put static markup inside <div id="root">, replacing the homepage placeholder. */
 function setRoot(html, inner) {
@@ -163,6 +219,9 @@ function renderPost(post) {
     publisher: { '@type': 'Organization', name: 'AIViz', url: SITE },
     image: `${SITE}/og-image.png`,
   })
+
+  const faq = extractFaq(post.body)
+  if (faq.length > 0) html = injectJsonLd(html, faqPageJsonLd(faq))
 
   html = setRoot(html, postBody(post))
   return html

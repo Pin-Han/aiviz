@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useI18n } from '../i18n'
 import { getPostBySlug, getAlternatePost } from './posts'
+import { extractFaqFromHtml, faqPageJsonLd } from './faq'
 import { SHOPIFY_APP_URL, trackShopifyClick } from '../utils/shopify'
 
 const SITE_URL = 'https://aiviz-ten.vercel.app'
@@ -60,8 +61,27 @@ function setArticleJsonLd(post: { title: string; description: string; date: stri
 }
 
 /** Clean up injected SEO tags on unmount */
+/** Inject FAQPage JSON-LD when the post has a visible FAQ section */
+function setFaqJsonLd(html: string) {
+  const entries = extractFaqFromHtml(html)
+  const id = 'blog-faq-jsonld'
+  let el = document.getElementById(id) as HTMLScriptElement | null
+  if (entries.length === 0) {
+    el?.remove()
+    return
+  }
+  if (!el) {
+    el = document.createElement('script')
+    el.id = id
+    el.type = 'application/ld+json'
+    document.head.appendChild(el)
+  }
+  el.textContent = JSON.stringify(faqPageJsonLd(entries))
+}
+
 function cleanupBlogSeo() {
   document.getElementById('blog-article-jsonld')?.remove()
+  document.getElementById('blog-faq-jsonld')?.remove()
 }
 
 export function BlogPost({ slug, onBack, onSwitchPost }: BlogPostProps) {
@@ -98,6 +118,9 @@ export function BlogPost({ slug, onBack, onSwitchPost }: BlogPostProps) {
 
     // Article JSON-LD
     setArticleJsonLd(post)
+
+    // FAQPage JSON-LD (from the post's own FAQ section, if any)
+    setFaqJsonLd(post.html)
 
     // Scroll to top
     window.scrollTo(0, 0)
