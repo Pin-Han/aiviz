@@ -168,6 +168,13 @@ const en: Record<string, string> = {
   'proWaitlist.error': 'That didn’t go through — please check the email and try again.',
   'proWaitlist.privacy': 'Only used to tell you when Pro launches. No spam, no sharing.',
 
+  'audit.title': 'AI Store Audit by Patrick — US$29 beta, 48h report',
+  'audit.desc': 'This scan is automated. If you’d rather have a human look, I’ll personally review how AI assistants describe your store and whether your products look eligible to be picked, then send a short report within 48 hours with the 3 fixes that matter most, in order. First batch is 10 stores. Reserving a spot is free — no payment now; I’ll confirm the details with you by email first.',
+  'audit.button': 'Reserve my audit spot',
+  'audit.note': 'No store access needed. I’m Patrick, the developer behind SEO Checkup — I do these myself, which is why spots are limited. Nothing is charged when you reserve.',
+  'audit.emailSubject': 'AUDIT — reserve my AI Store Audit spot ({host})',
+  'audit.emailBody': 'Hi Patrick,\n\nAUDIT — I’d like to reserve a beta spot for the AI Store Audit (US$29, 48h report).\n\nStore: {host}\n\nThe thing I’m most curious about: \n\nThanks!',
+
   // ── Landing (About link) ─────────────────────────────
   'landing.learnMore': 'Learn more about AIViz',
 
