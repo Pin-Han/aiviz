@@ -156,6 +156,18 @@ const en: Record<string, string> = {
   'cta.install.desc.clean': 'AI answers change as your catalog does. SEO Checkup re-checks weekly and flags wrong or incomplete answers.',
   'cta.install.button': 'Install SEO Checkup free',
 
+  // ── Pro waitlist (paid-intent experiment) ────────────
+  'proWaitlist.title': 'Weekly monitoring + alerts when AI answers change — US$19/mo. Join the waitlist',
+  'proWaitlist.desc': 'Pro isn’t live yet — we’re checking interest first. If a weekly re-check with a heads-up when answers drift sounds useful, leave your email and we’ll let you know when it’s ready. No charge now.',
+  'proWaitlist.emailLabel': 'Email address',
+  'proWaitlist.placeholder': 'you@yourstore.com',
+  'proWaitlist.button': 'Join the waitlist',
+  'proWaitlist.sending': 'Joining…',
+  'proWaitlist.joined': 'You’re on the list — thanks! We’ll email you when Pro is ready.',
+  'proWaitlist.already': 'You’re already on the list — thanks! We’ll email you when Pro is ready.',
+  'proWaitlist.error': 'That didn’t go through — please check the email and try again.',
+  'proWaitlist.privacy': 'Only used to tell you when Pro launches. No spam, no sharing.',
+
   // ── Landing (About link) ─────────────────────────────
   'landing.learnMore': 'Learn more about AIViz',
 
