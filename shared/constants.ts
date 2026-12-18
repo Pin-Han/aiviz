@@ -36,3 +36,13 @@ export const ANSWERS_ASK_RATE_LIMIT_GLOBAL = 3000
 export const ANSWERS_MAX_ATTEMPTS = 3
 /** One request asks a question at a time; the lock outlives the 25 s ask. */
 export const ANSWERS_ASK_LOCK_SECONDS = 30
+
+// ── Gemini "Real AI answers" sample ───────────────────
+/** Samples per IP / overall per day; protects the free grounding allowance. */
+export const GEMINI_ANSWERS_RATE_LIMIT_PER_IP = 3
+export const GEMINI_ANSWERS_RATE_LIMIT_GLOBAL = 100
+/** Browser-side copy lifetime (asker's own history; server stores nothing). */
+export const GEMINI_ANSWERS_CACHE_DAYS = 7
+/** MCP tool calls per IP / overall per day. */
+export const MCP_RATE_LIMIT_PER_IP = 20
+export const MCP_RATE_LIMIT_GLOBAL = 500

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Pin-Han/aiviz",
+  "title": "SEO Checkup — AI Visibility Checker",
+  "description": "Check if AI shopping assistants can read your store and fix wrong answers.",
+  "version": "1.0.0",
+  "websiteUrl": "https://aiviz-ten.vercel.app",
+  "repository": {
+    "url": "https://github.com/Pin-Han/aiviz",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aiviz-ten.vercel.app/api/mcp"
+    }
+  ]
+}

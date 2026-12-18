@@ -160,3 +160,20 @@ Register it in `api/_rules/index.ts` and add tests in `__tests__/`.
 ## License
 
 MIT
+
+
+## Use from an AI agent (MCP + Skill)
+
+Remote MCP server (streamable HTTP, no API key, free with daily rate limits):
+
+```
+https://aiviz-ten.vercel.app/api/mcp
+```
+
+Tools: `scan_url`, `fix_priorities`, `llms_txt_draft`. Example (Claude Code):
+
+```bash
+claude mcp add --transport http seo-checkup https://aiviz-ten.vercel.app/api/mcp
+```
+
+Agent Skill: `npx skills add Pin-Han/aiviz --skill aiviz`

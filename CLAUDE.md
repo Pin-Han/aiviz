@@ -28,6 +28,8 @@ shared/     → TypeScript types & constants used by both
 | `api/ai-answers/ask.ts` | POST | Ask one question via Shopify `ask_business`, return `AnswerRow` |
 | `api/og-report.ts` | GET | Serves `/r/:id` shell with report-specific Open Graph tags baked in for crawlers |
 | `api/waitlist.ts` | POST | Pro waitlist signup (paid-intent experiment) — email to Redis sorted set `waitlist:pro` |
+| `api/gemini-answers.ts` | POST | "Real AI answers": one Gemini Google-Search-grounded sample of the 7 policy questions (Gemini only, daily rate caps protect free allowance; answers never stored server-side per Gemini terms — 7-day copy lives in asker's browser, Search Suggestions rendered unmodified) |
+| `api/mcp.ts` | POST | Remote MCP server (stateless streamable HTTP): `scan_url`, `fix_priorities`, `llms_txt_draft`; free + rate limited. Skill at `skills/aiviz/SKILL.md`, registry metadata `server.json` |
 
 ### API Internals (not endpoints)
 
@@ -96,6 +98,7 @@ unreadable history.
 | `pro_waitlist_click` | Pro waitlist join button clicked (result page) | `click_location`, `price_usd` |
 | `pro_waitlist_submit` | Pro waitlist signup succeeded | `click_location`, `price_usd` (no email) |
 | `audit_intent_click` | Manual audit reserve button clicked (result page, no payment) | `click_location`, `price_usd` |
+| `gemini_answers_complete` | A Gemini Real-AI-answers sample finishes | `question_count`, `source_count` (no store domain) |
 
 ## Commands
 
