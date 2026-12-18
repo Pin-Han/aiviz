@@ -1,4 +1,20 @@
+import type { Product, WithContext } from 'schema-dts'
 import type { Rule } from '../../../shared/types.js'
+
+const productSchemaExample: WithContext<Product> = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: '你的商品名稱',
+  description: '商品描述',
+  image: 'https://your-site.com/image.jpg',
+  brand: { '@type': 'Brand', name: '品牌名稱' },
+  offers: {
+    '@type': 'Offer',
+    price: '999',
+    priceCurrency: 'TWD',
+    availability: 'https://schema.org/InStock',
+  },
+}
 
 export const productSchemaRule: Rule = {
   id: 'product-schema',
@@ -21,25 +37,7 @@ export const productSchemaRule: Rule = {
       status: 'fail',
       message: '未偵測到 schema.org/Product，AI 搜尋引擎無法結構化理解此商品',
       fix: '在頁面 <head> 中加入 JSON-LD 格式的 Product schema',
-      code: `<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "你的商品名稱",
-  "description": "商品描述",
-  "image": "https://your-site.com/image.jpg",
-  "brand": {
-    "@type": "Brand",
-    "name": "品牌名稱"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "999",
-    "priceCurrency": "TWD",
-    "availability": "https://schema.org/InStock"
-  }
-}
-</script>`,
+      code: `<script type="application/ld+json">\n${JSON.stringify(productSchemaExample, null, 2)}\n</script>`,
     }
   },
 }
