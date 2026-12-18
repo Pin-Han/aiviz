@@ -8,7 +8,7 @@ export class GeminiProvider implements AIProvider {
 
   constructor(apiKey: string, lang: string = 'zh-TW') {
     const genAI = new GoogleGenerativeAI(apiKey)
-    this.model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' })
+    this.model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' })
     this.lang = lang
   }
 
