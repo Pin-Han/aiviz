@@ -1,3 +1,4 @@
+import robotsParser from 'robots-parser'
 import type { Rule } from '../../../shared/types.js'
 
 export const robotsTxtRule: Rule = {
@@ -31,33 +32,22 @@ export const AI_BOTS = [
   'Bytespider',
 ]
 
-export function parseRobotsTxt(text: string): { blocked: string[]; blanketBlock: boolean } {
-  // Split into sections by User-agent
-  const sections = text.split(/(?=User-agent:)/i)
-
-  const blocked: string[] = []
-
-  for (const section of sections) {
-    const agentMatch = section.match(/User-agent:\s*(.+)/i)
-    if (!agentMatch) continue
-
-    const agent = agentMatch[1].trim()
-    const hasDisallowAll = /Disallow:\s*\/\s*$/m.test(section)
-
-    if (!hasDisallowAll) continue
-
-    // Check if this is a blanket block
-    if (agent === '*') {
-      // Blanket block — but only counts if no specific Allow overrides
-      return { blocked: AI_BOTS, blanketBlock: true }
-    }
-
-    // Check if this agent matches any AI bot
-    const matchedBot = AI_BOTS.find((bot) => agent.toLowerCase() === bot.toLowerCase())
-    if (matchedBot && !blocked.includes(matchedBot)) {
-      blocked.push(matchedBot)
-    }
+export function parseRobotsTxt(
+  text: string,
+  pageUrl = 'https://example.com/products/test',
+): { blocked: string[]; blanketBlock: boolean } {
+  let url: URL
+  try {
+    url = new URL(pageUrl)
+  } catch {
+    url = new URL('https://example.com/products/test')
   }
 
-  return { blocked, blanketBlock: false }
+  // Judge the page the merchant actually asked us to scan. This catches
+  // path-level blocks such as `Disallow: /products/` and honours the
+  // longest-match Allow/Disallow rules instead of only `Disallow: /`.
+  const robots = robotsParser(`${url.origin}/robots.txt`, text)
+  const blocked = AI_BOTS.filter((bot) => robots.isDisallowed(url.href, bot) === true)
+
+  return { blocked, blanketBlock: blocked.length === AI_BOTS.length }
 }

@@ -27,7 +27,7 @@ async function checkRobotsTxtBlocking(url: string): Promise<{ blocked: string[];
     const res = await fetch(`${origin}/robots.txt`, { signal: AbortSignal.timeout(3000) })
     if (!res.ok) return { blocked: [], blanketBlock: false }
     const text = await res.text()
-    return parseRobotsTxt(text)
+    return parseRobotsTxt(text, url)
   } catch {
     return { blocked: [], blanketBlock: false }
   }

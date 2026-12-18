@@ -57,6 +57,31 @@ describe('parseRobotsTxt', () => {
     expect(result.blocked).toEqual(['OAI-SearchBot', 'ClaudeBot'])
   })
 
+  it('detects a path-level block for the scanned product page', () => {
+    const txt = 'User-agent: GPTBot\nDisallow: /products/'
+    const result = parseRobotsTxt(txt, 'https://shop.example/products/shoes')
+    expect(result.blocked).toEqual(['GPTBot'])
+  })
+
+  it('does not flag a path block that does not cover the scanned page', () => {
+    const txt = 'User-agent: GPTBot\nDisallow: /admin/'
+    const result = parseRobotsTxt(txt, 'https://shop.example/products/shoes')
+    expect(result.blocked).toEqual([])
+  })
+
+  it('honours a longer Allow rule over a broader Disallow', () => {
+    const txt = 'User-agent: *\nDisallow: /\nAllow: /products/'
+    const result = parseRobotsTxt(txt, 'https://shop.example/products/shoes')
+    expect(result.blocked).toEqual([])
+    expect(result.blanketBlock).toBe(false)
+  })
+
+  it('honours grouped user-agents and wildcard paths', () => {
+    const txt = 'User-agent: GPTBot\nUser-agent: ClaudeBot\nDisallow: /*.json$'
+    const result = parseRobotsTxt(txt, 'https://shop.example/products/shoes.json')
+    expect(result.blocked).toEqual(['GPTBot', 'ClaudeBot'])
+  })
+
   it('ignores non-AI bot blocks', () => {
     const txt = 'User-agent: SomeRandomBot\nDisallow: /'
     const result = parseRobotsTxt(txt)
