@@ -49,7 +49,7 @@ describe('parseGeminiResponse', () => {
         }],
       },
       'example.com',
-      'gemini-2.5-flash-lite',
+      'gemini-3.5-flash-lite',
       questions,
       '2026-12-18T00:00:00.000Z',
     )
