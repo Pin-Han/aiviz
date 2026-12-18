@@ -3,8 +3,15 @@
   "name": "io.github.Pin-Han/aiviz",
   "title": "SEO Checkup — AI Visibility Checker",
   "description": "Check if AI shopping assistants can read your store and fix wrong answers.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://aiviz-ten.vercel.app",
+  "icons": [
+    {
+      "src": "https://aiviz-ten.vercel.app/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/Pin-Han/aiviz",
     "source": "github"
