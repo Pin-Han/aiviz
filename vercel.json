@@ -11,6 +11,12 @@
     },
     "api/ai-answers/ask.ts": {
       "maxDuration": 30
+    },
+    "api/gemini-answers.ts": {
+      "maxDuration": 45
+    },
+    "api/mcp.ts": {
+      "maxDuration": 45
     }
   },
   "rewrites": [

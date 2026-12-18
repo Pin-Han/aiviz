@@ -8,6 +8,7 @@ import { SearchSimulation } from './SearchSimulation'
 import { ShareButton } from './ShareButton'
 import { VisibilityHero, pageName } from './VisibilityHero'
 import { AiAnswersSection } from '../ai-answers/AiAnswersSection'
+import { GeminiAnswersSection } from './GeminiAnswersSection'
 import { AuditOffer } from './AuditOffer'
 import { ProWaitlist } from './ProWaitlist'
 import { shopifyInstallUrl, trackShopifyClick } from '../utils/shopify'
@@ -75,6 +76,9 @@ export function Report({ data, onReset, shared, onAnalyzeUrl }: ReportProps) {
 
         {/* AI shopping assistant answers (Shopify stores) */}
         {isShopify && <AiAnswersSection key={host} host={host} autoStart={!shared} />}
+
+        {/* Real AI answers: Gemini API sample (any store) */}
+        <GeminiAnswersSection key={`gemini-${host}`} host={host} />
 
         {/* What to fix so AI understands the page */}
         <AiSuggestions rules={data.rules} aiReadability={data.aiReadability} />
