@@ -13,7 +13,7 @@
 import type { GeminiAnswerRow, GeminiAnswersResponse, GeminiSource } from '../../shared/gemini-answers.js'
 import { QUESTIONS, marketName, questionLanguage, questionText } from './answers/questions.js'
 
-export const GEMINI_ANSWERS_MODEL = process.env.GEMINI_ANSWERS_MODEL ?? 'gemini-2.5-flash'
+export const GEMINI_ANSWERS_MODEL = process.env.GEMINI_ANSWERS_MODEL ?? 'gemini-3.5-flash-lite'
 
 export function buildPrompt(host: string, locale: string): { prompt: string; questions: { id: string; text: string }[] } {
   const lang = questionLanguage(locale)
