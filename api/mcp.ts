@@ -11,9 +11,12 @@ import {
   toolText,
   type JsonRpcRequest,
 } from './_lib/mcp.js'
+import { recordMcpToolCall, type MetricsStore } from './_lib/metrics.js'
 import { checkRateLimit } from './_lib/rate-limiter.js'
+import { getRedis } from './_lib/redis.js'
 
 const RATE_LIMIT = { prefix: 'rate:mcp', perIp: MCP_RATE_LIMIT_PER_IP, global: MCP_RATE_LIMIT_GLOBAL }
+const KNOWN_TOOLS = new Set(['scan_url', 'fix_priorities', 'llms_txt_draft'])
 
 async function scan(origin: string, ip: string, args: Record<string, unknown>): Promise<Record<string, unknown>> {
   const res = await fetch(`${origin}/api/analyze`, {
@@ -82,19 +85,25 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         res.status(200).json(rpcResult(id, toolText('Missing required argument: url', true)))
         return
       }
+      if (!KNOWN_TOOLS.has(name)) {
+        res.status(200).json(rpcError(id, -32602, `unknown tool: ${name}`))
+        return
+      }
       const ip = getClientIp(req)
       const limit = await checkRateLimit(ip, RATE_LIMIT)
       if (!limit.allowed) {
         res.status(200).json(rpcResult(id, toolText('Daily free MCP limit reached. Try again tomorrow, or use https://aiviz-ten.vercel.app', true)))
         return
       }
+      // Aggregate usage counter for the daily standup (GET /api/metrics).
+      // Best-effort: a metrics failure must never break the tool call.
+      const redis = getRedis()
+      if (redis) {
+        await recordMcpToolCall(redis as unknown as MetricsStore, name).catch(() => {})
+      }
       try {
         if (name === 'llms_txt_draft') {
           res.status(200).json(rpcResult(id, toolText(llmsTxtDraft(args.url, args.name as string, args.description as string))))
-          return
-        }
-        if (name !== 'scan_url' && name !== 'fix_priorities') {
-          res.status(200).json(rpcError(id, -32602, `unknown tool: ${name}`))
           return
         }
         const proto = (req.headers['x-forwarded-proto'] as string) ?? 'https'
