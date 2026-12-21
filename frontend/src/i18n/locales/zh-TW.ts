@@ -2,7 +2,7 @@ const zhTW: Record<string, string> = {
   // ── Landing ──────────────────────────────────────────
   'landing.title.line1': '你的商品，',
   'landing.title.line2': 'AI 搜得到嗎？',
-  'landing.subtitle': '輸入商店或商品頁網址，60 秒看懂 AI 能不能找到、看懂你的商品\nShopify 店家還能看到 AI 怎麼回答你的顧客',
+  'landing.subtitle': 'AI agentic checkout 已預設開啟——商品資料不對，AI 通道就賣不出去。輸入商店或商品頁網址，60 秒看懂 AI 能不能找到、看懂你的商品\nShopify 店家還能看到 AI 怎麼回答你的顧客',
   'landing.feature1.title': '結構化資料評分',
   'landing.feature1.desc': '掃描 schema.org 標記完整度，8 項檢查規則',
   'landing.feature2.title': 'AI 購物助理實測',

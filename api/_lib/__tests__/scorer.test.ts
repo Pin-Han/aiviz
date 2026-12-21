@@ -30,6 +30,14 @@ const FULL_PAGE: PageData = {
       ratingValue: '4.5',
       reviewCount: '100',
     },
+    review: [
+      {
+        '@type': 'Review',
+        author: { '@type': 'Person', name: 'Jane' },
+        reviewRating: { '@type': 'Rating', ratingValue: '5' },
+        reviewBody: 'Great quality.',
+      },
+    ],
   },
   openGraph: { title: 'Test', description: 'Test' },
   metaTags: { title: 'Test' },
@@ -80,6 +88,13 @@ describe('runAllRules', () => {
       'name-description',
       'price-currency',
     ])
+  })
+
+  it('gives aggregate-rating max score for a perfect rating input (aggregateRating + review)', () => {
+    const results = runAllRules(FULL_PAGE)
+    const rating = results.find((r) => r.id === 'aggregate-rating')
+    expect(rating?.status).toBe('pass')
+    expect(rating?.score).toBe(rating?.maxScore)
   })
 
   it('does not collapse rules when product-schema passes', () => {
