@@ -2,7 +2,7 @@ const en: Record<string, string> = {
   // ── Landing ──────────────────────────────────────────
   'landing.title.line1': 'Your product — ',
   'landing.title.line2': 'Can AI find it?',
-  'landing.subtitle': 'See in 60 seconds whether AI can find and understand your products.\nShopify stores also see how AI answers their customers.',
+  'landing.subtitle': 'Agentic checkout is on by default: wrong product data means AI channels can\'t sell your products. See in 60 seconds whether AI can find and understand them.\nShopify stores also see how AI answers their customers.',
   'landing.feature1.title': 'Structured Data Scoring',
   'landing.feature1.desc': 'Scan schema.org markup completeness with 8 check rules',
   'landing.feature2.title': 'AI Shopping Assistant Test',

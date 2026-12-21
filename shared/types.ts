@@ -28,6 +28,21 @@ export interface JsonLdProduct {
     bestRating?: string | number
     worstRating?: string | number
   }
+  review?: JsonLdReview | JsonLdReview[]
+  [key: string]: unknown
+}
+
+export interface JsonLdReview {
+  '@type': string
+  author?: { '@type': string; name: string } | string
+  reviewRating?: {
+    '@type': string
+    ratingValue?: string | number
+    bestRating?: string | number
+    worstRating?: string | number
+  }
+  reviewBody?: string
+  datePublished?: string
   [key: string]: unknown
 }
 

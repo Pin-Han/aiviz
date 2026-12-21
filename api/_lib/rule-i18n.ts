@@ -136,17 +136,21 @@ const EN: Record<string, RuleTranslation> = {
   'aggregate-rating': {
     name: 'Aggregate Rating',
     messages: {
-      pass: 'Rating data complete ({0} stars, {1} reviews)',
+      pass: 'Rating data complete ({0} stars, {1} reviews, including review entries)',
       fail_no_schema: 'No Product schema — cannot check rating info',
-      fail: 'No aggregateRating detected — AI cannot assess product reputation',
+      fail: 'No aggregateRating or review detected — AI cannot assess product reputation',
       warn_over: 'Rating value out of range: ratingValue ({0}) exceeds bestRating ({1}). Google and AI search engines may ignore this data',
       warn_under: 'Rating value below minimum: ratingValue ({0}) is less than worstRating ({1})',
+      warn_no_review: 'aggregateRating present ({0} stars, {1} reviews) but no review detected — without individual reviews the rating carries less weight, and AI and search engines have less to verify reputation against',
+      warn_no_aggregate: 'review present but no aggregateRating detected — AI has no summary rating to assess product reputation',
     },
     fixes: {
       fail_no_schema: 'Add Product schema first (see product-schema rule)',
-      fail: 'Add aggregateRating to Product schema',
+      fail: 'Add aggregateRating and review to Product schema',
       warn_over: 'Fix ratingValue to not exceed bestRating, or adjust bestRating to the correct maximum (e.g. {0})',
       warn_under: 'Fix ratingValue to not be below worstRating ({0})',
+      warn_no_review: 'Add review entries (individual reviews) to Product schema so the aggregateRating is backed by review content',
+      warn_no_aggregate: 'Add aggregateRating to Product schema',
     },
   },
   'brand-info': {
@@ -206,6 +210,8 @@ function findMessageKey(rule: RuleTranslation, status: string, originalMsg: stri
   if (status === 'warn' && originalMsg.includes('描述過短')) return 'warn_short'
   if (status === 'warn' && originalMsg.includes('超出範圍')) return 'warn_over'
   if (status === 'warn' && originalMsg.includes('低於最低分')) return 'warn_under'
+  if (status === 'warn' && (originalMsg.includes('未偵測到 review') || originalMsg.includes('加入 review'))) return 'warn_no_review'
+  if (status === 'warn' && (originalMsg.includes('未偵測到 aggregateRating') || originalMsg.includes('加入 aggregateRating'))) return 'warn_no_aggregate'
 
   return keys[0] ?? status
 }
