@@ -286,6 +286,11 @@ function Landing({ onAnalyze, onAbout, onBlog }: { onAnalyze: (url: string) => v
       <p className="mt-1 text-xs text-text-dim text-center max-w-md animate-fade-in-up stagger-3">
         {t('footer.privacy')}
       </p>
+      <p className="mt-2 text-xs text-text-dim text-center animate-fade-in-up stagger-3">
+        <a href="https://toolindex.net/?ref=listed" target="_blank" rel="nofollow noopener" className="hover:text-text-muted transition-colors">
+          Listed on Tool Index
+        </a>
+      </p>
     </div>
   )
 }
