@@ -3,6 +3,7 @@ import { useAnalysis } from './hooks/useAnalysis'
 import { useI18n, SUPPORTED_LOCALES } from './i18n'
 import type { Locale } from './i18n'
 import { UrlInput } from './components/UrlInput'
+import { ShellSection } from './components/ShellSection'
 import { AnalysisProgress } from './components/AnalysisProgress'
 import { Report } from './components/Report'
 import { About } from './components/About'
@@ -255,6 +256,8 @@ function Landing({ onAnalyze, onAbout, onBlog }: { onAnalyze: (url: string) => v
           description={t('landing.feature3.desc')}
         />
       </div>
+
+      <ShellSection />
 
       {/* Navigation links */}
       <div className="flex items-center gap-4 mt-12 animate-fade-in-up stagger-3">
