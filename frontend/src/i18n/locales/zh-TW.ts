@@ -23,7 +23,7 @@ const zhTW: Record<string, string> = {
   'landing.shell.step4.title': '複檢與監控',
   'landing.shell.step4.desc': '修完再跑一次檢查。複檢乾淨，比猜測可靠。',
   'landing.shell.connect.title': '把檢查工具接進 Shell',
-  'landing.shell.connect.desc': '先到 shell.app 用商店帳號登入。在 Shell 開 Settings，再到 Agents、Connections，選 Add custom MCP server，貼上這個 URL。我們的檢查工具免登入。'你會得到 3 個唯讀工具：scan_url、fix_priorities、llms_txt_draft。',
+  'landing.shell.connect.desc': '先到 shell.app 用商店帳號登入。在 Shell 開 Settings，再到 Agents、Connections，選 Add custom MCP server，貼上這個 URL。我們的檢查工具免登入。你會得到 3 個唯讀工具：scan_url、fix_priorities、llms_txt_draft。',
   'landing.shell.copyUrl': '複製 MCP URL',
   'landing.shell.prompt.title': '把這段貼進 Shell（先換成你的商店網址）',
   'landing.shell.prompt.text': '用 SEO Checkup MCP 工具檢查我的商店：https://[your-store.myshopify.com]（把中括號換成我的真實商店網址）。先跑 scan_url，再跑 fix_priorities。列出最可能讓 AI 通道賣不出去的 3 個問題，指出要修的確切欄位或頁面。在 Shell 草擬修復，但我逐項核准之前不要發布任何東西。我核准後，再跑一次 scan_url，告訴我改了什麼。',
