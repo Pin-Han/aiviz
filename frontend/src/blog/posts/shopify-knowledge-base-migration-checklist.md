@@ -1,7 +1,7 @@
 ---
 title: "Shopify Knowledge Base App Is Ending Jan 15: A Migration Checklist"
 description: "Shopify's Knowledge Base app stops after January 15, 2027. Where the new Agentic knowledge base lives, what moved automatically, and what to check so AI answers stay correct."
-date: "2026-12-16"
+date: "2026-12-26"
 lang: "en"
 tags: ["Shopify", "AI visibility", "Knowledge base"]
 ---
@@ -36,6 +36,22 @@ The new knowledge base holds up to 1,000 facts in total, counting generated and 
 5. **Re-add facts if you were over 1,000.** Prioritize the questions shoppers actually ask: shipping cost and time, return window, payment methods, warranty, contact.
 6. **Ask an AI assistant yourself.** Open ChatGPT or a similar assistant and ask what your store charges for shipping, how long returns take, and which payment methods you accept. Compare with reality. That is the answer your shoppers are getting.
 
+## Published is not verified: ask these 7 questions
+
+Publishing your facts does not guarantee AI assistants actually use them. A fact can sit in draft, or another page can say something different, and the answer shoppers hear stays blank or wrong. After you publish, ask an AI assistant these 7 questions about your store:
+
+1. How much is shipping? Is there a free-shipping minimum?
+2. How many days until my order arrives?
+3. Do you ship to my country?
+4. How many days do I have to return an item — and from when?
+5. Who pays for return shipping?
+6. What payment methods do you take?
+7. How do I contact support?
+
+Sort each answer three ways: correct, not specified, or wrong. "Not specified" usually means the fact is still a draft or buried where assistants can't find it. "Wrong" usually means two sources disagree — a policy page says one thing, your settings or facts say another. Both are fixable in minutes once you see them side by side. Re-ask in a fresh chat a day after fixing, and again after any policy change.
+
+One timing note: the old way assistants read store policies also stops on January 15, so a check that only tests the old route can give false confidence. Verify the answers shoppers actually get now, not the endpoint you used last year.
+
 ## Why this matters beyond the deadline
 
 The knowledge base holds the non-product facts AI agents use about your store, and published facts are available to AI applications through Shopify's Storefront MCP. In other words, whatever is published there is what assistants will quote. A stale shipping fact is worth catching early, because an assistant may quote it to a shopper as if it were current.
@@ -64,4 +80,4 @@ Want a quick read on how AI assistants see your store today? Run the free scan o
 
 And if you want the answer-accuracy check automated inside Shopify — 10 common customer questions, wrong or incomplete answers flagged with the field to fix — that is what SEO Checkup does. It is free.
 
-*Last checked December 16, 2026, against Shopify's October 26, 2026 changelog.*
+*Last checked December 26, 2026, against Shopify's October 26, 2026 changelog.*
