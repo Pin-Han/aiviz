@@ -31,7 +31,7 @@ Miss any one of these, and AI search engines treat you like you don't exist.
 Using [AIViz](https://aiviz-ten.vercel.app/), I scanned dozens of Shopify stores across different markets. A clear pattern emerged:
 
 - **Most stores rely on Shopify's auto-generated Product Schema** — basic fields are there, but advanced fields (`aggregateRating`, `brand`, `gtin`) are almost always missing
-- **Over 60% of stores have no `llms.txt`** — AI crawlers have no way to understand the site structure
+- **`llms.txt` is not the gap it looks like** — Shopify already serves a default one for every store, and Google has said it ignores the file. What actually goes missing is clear shipping, returns and payment answers
 - **Some stores' `robots.txt` actually blocks AI crawlers** — actively giving up this traffic source
 
 The irony? These stores had decent traditional SEO. Google could find them. ChatGPT couldn't.

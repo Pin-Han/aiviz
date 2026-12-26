@@ -3,7 +3,7 @@ import type { Rule } from '../../../shared/types.js'
 export const llmsTxtRule: Rule = {
   id: 'llms-txt',
   name: 'llms.txt 檔案',
-  description: '檢查網站根目錄是否有 llms.txt（新興 AI 爬蟲標準）',
+  description: '看網站根目錄的 llms.txt 寫了什麼（Shopify 商店預設就有；Google 已表示忽略此檔，不必另外買工具加）',
   category: 'advanced',
   maxScore: 10,
 
@@ -14,8 +14,8 @@ export const llmsTxtRule: Rule = {
     return {
       score: 0,
       status: 'fail',
-      message: '未偵測到 llms.txt，這是一個新興的 AI 爬蟲標準',
-      fix: '在網站根目錄建立 llms.txt 檔案，描述你的網站內容供 AI 爬蟲使用',
+      message: '未偵測到 llms.txt。Shopify 商店預設就有這個檔；沒有也不代表 AI 找不到你，Google 已表示忽略此檔',
+      fix: '先不用急著加。真正影響 AI 回答的是運費、退貨、付款這些答案寫得清不清楚；想寫得更清楚可用下方草稿參考',
       code: `# llms.txt - AI Crawler Guide\n# See https://llmstxt.org for details\n\n# Site: Your Store Name\n# Description: Brief description of your store\n\n## Products\n- /products/ - Browse all products`,
     }
   },

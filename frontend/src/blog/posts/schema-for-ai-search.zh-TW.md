@@ -78,7 +78,7 @@ Allow: /
 
 Shopify 的預設 `robots.txt` 通常不會擋 AI 爬蟲，但如果你之前有自訂過，建議檢查一下。
 
-**llms.txt**：這是一個放在網站根目錄的 Markdown 檔案，讓 AI 爬蟲快速理解你的網站結構。根據 AskNeedle 的研究，83% 的 AI 引用來自過去 12 個月內更新過的頁面。`llms.txt` 讓 AI 知道你的網站是活的、有在維護的。
+**llms.txt**：放在網站根目錄的 Markdown 檔案。先講清楚：Shopify 已為每家商店預設提供，Google 也已表示忽略此檔。付錢請人加之前，先看你自己的寫了什麼（yourstore.com/llms.txt）。
 
 ## 做完這些，分數會怎麼變？
 

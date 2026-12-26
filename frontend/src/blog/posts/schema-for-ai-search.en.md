@@ -80,7 +80,7 @@ Allow: /
 
 Shopify's default `robots.txt` usually doesn't block AI crawlers, but if you've customized yours, check.
 
-**llms.txt**: A Markdown file at your site root that helps AI crawlers understand your site structure. AskNeedle's research found that 83% of AI citations come from pages updated within the past 12 months. An `llms.txt` file signals that your site is active and maintained.
+**llms.txt**: A Markdown file at your site root. Be careful with claims here: Shopify already serves a default one for every store, and Google has said it ignores the file. Check what yours says (yourstore.com/llms.txt) before paying anyone to add one.
 
 ## What happens to your score after fixing this?
 

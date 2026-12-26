@@ -181,10 +181,10 @@ const EN: Record<string, RuleTranslation> = {
     name: 'llms.txt File',
     messages: {
       pass: 'llms.txt file detected',
-      fail: 'No llms.txt detected — this is an emerging AI crawler standard',
+      fail: 'No llms.txt detected. Shopify stores already get one by default, and Google has said it ignores this file — missing it does not mean AI cannot find you',
     },
     fixes: {
-      fail: 'Create an llms.txt file at the site root describing your website content for AI crawlers',
+      fail: 'No rush to add one. What matters more is whether your shipping, returns and payment answers are clear. The draft below is only a wording reference',
     },
   },
 }

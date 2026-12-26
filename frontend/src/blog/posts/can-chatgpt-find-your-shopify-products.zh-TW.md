@@ -31,7 +31,7 @@ Google 搜尋靠的是爬蟲索引 + 排名演算法，這套你可能已經熟�
 我用 [AIViz](https://aiviz-ten.vercel.app/) 掃描了數十家台灣和國際的 Shopify 商店。發現一個模式：
 
 - **大部分商店的 Product Schema 都是 Shopify 自動產生的**，基本欄位有，但進階欄位（`aggregateRating`、`brand`、`gtin`）幾乎都缺
-- **超過 60% 的商店沒有 `llms.txt`**，AI 爬蟲無從得知你的網站結構
+- **`llms.txt` 不是看起來那個缺口** — Shopify 已為每家商店預設提供，Google 也已表示忽略此檔。真正常缺的是寫清楚的運費、退貨與付款答案
 - **少數商店的 `robots.txt` 甚至直接封鎖了 AI 爬蟲**，等於主動放棄這個流量來源
 
 最諷刺的是，這些商店的傳統 SEO 做得都不差。Google 搜得到它們，但 ChatGPT 搜不到。

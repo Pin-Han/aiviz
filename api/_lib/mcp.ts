@@ -56,7 +56,7 @@ export const MCP_TOOLS = [
       openWorldHint: true,
     },
     description:
-      'Generate a starter llms.txt draft for a store URL that the merchant can review and publish at /llms.txt.',
+      'Draft clearer llms.txt wording for a store URL. Note: Shopify stores already have a default /llms.txt and Google ignores the file, so this is a wording reference, not a ranking fix.',
     inputSchema: {
       type: 'object',
       properties: {
