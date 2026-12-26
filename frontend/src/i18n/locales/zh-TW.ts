@@ -1,8 +1,8 @@
 const zhTW: Record<string, string> = {
   // ── Landing ──────────────────────────────────────────
-  'landing.title.line1': '你的商品，',
-  'landing.title.line2': 'AI 搜得到嗎？',
-  'landing.subtitle': 'AI agentic checkout 已預設開啟——商品資料不對，AI 通道就賣不出去。輸入商店或商品頁網址，60 秒看懂 AI 能不能找到、看懂你的商品\nShopify 店家還能看到 AI 怎麼回答你的顧客',
+  'landing.title.line1': '廣告把客人帶進來，',
+  'landing.title.line2': '別讓 AI 答錯把訂單漏掉。',
+  'landing.subtitle': '給正在投廣告、持續成長的商店：如果 AI 把運費或退貨政策說錯，你花廣告費帶來的訂單就可能在最後一步漏掉。貼上商店或商品頁網址，先檢查 AI 怎麼回答、修好來源，再複檢一次。\n這是給 AI 回答的第二道檢查，不承諾流量或排名。',
   'landing.feature1.title': '結構化資料評分',
   'landing.feature1.desc': '掃描 schema.org 標記完整度，8 項檢查規則',
   'landing.feature2.title': 'AI 購物助理實測',
@@ -10,7 +10,7 @@ const zhTW: Record<string, string> = {
   'landing.feature3.title': '一鍵修復建議',
   'landing.feature3.desc': '產出可直接複製的 JSON-LD 程式碼片段',
   'landing.footer': '免費 \u00B7 由 Shopify SEO Checkup 開發者製作',
-  'landing.brandTagline': '免費 AI 可見度檢查',
+  'landing.brandTagline': '免費 AI 回答檢查',
   'landing.shell.eyebrow': 'SHOPIFY SHELL + SEO CHECKUP',
   'landing.shell.title': '在 Shell 裡建。用 SEO Checkup 驗證。',
   'landing.shell.intro': '還不熟 Shell？它是 Shopify 的對話工作區，在 shell.app 用你的商店帳號登入，就能請它用即時商店資料草擬頁面、商品更新或小 app。很快。但改得快，也可能把運費承諾寫錯，或漏掉條碼。這時候，第二雙眼睛就派上用場。',

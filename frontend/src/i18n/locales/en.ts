@@ -1,8 +1,8 @@
 const en: Record<string, string> = {
   // ── Landing ──────────────────────────────────────────
-  'landing.title.line1': 'Your product — ',
-  'landing.title.line2': 'Can AI find it?',
-  'landing.subtitle': 'Agentic checkout is on by default: wrong product data means AI channels can\'t sell your products. See in 60 seconds whether AI can find and understand them.\nShopify stores also see how AI answers their customers.',
+  'landing.title.line1': 'Your ads bring shoppers in. ',
+  'landing.title.line2': 'Wrong AI answers can lose them.',
+  'landing.subtitle': 'For growing stores spending on ads: if AI gets your shipping or returns policy wrong, an order your ads already earned can leak away. Paste your store or product URL — check what AI says, fix the source, then re-check.\nA simple second check on AI answers, with no traffic or ranking promises.',
   'landing.feature1.title': 'Structured Data Scoring',
   'landing.feature1.desc': 'Scan schema.org markup completeness with 8 check rules',
   'landing.feature2.title': 'AI Shopping Assistant Test',
@@ -10,7 +10,7 @@ const en: Record<string, string> = {
   'landing.feature3.title': 'One-Click Fix Suggestions',
   'landing.feature3.desc': 'Generate copy-paste JSON-LD code snippets',
   'landing.footer': 'FREE \u00B7 BY THE MAKER OF SEO CHECKUP ON SHOPIFY',
-  'landing.brandTagline': 'Free AI Visibility Checker',
+  'landing.brandTagline': 'Free AI Answer Check',
   'landing.shell.eyebrow': 'SHOPIFY SHELL + SEO CHECKUP',
   'landing.shell.title': 'Build in Shell. Verify with SEO Checkup.',
   'landing.shell.intro': 'New to Shell? It is Shopify\'s chat workspace at shell.app: sign in with your store account and ask it to draft a page, a product update, or a small app from your live store data. Fast. But fast edits can also ship a wrong shipping promise or drop a barcode. That is where a second check earns its keep.',
