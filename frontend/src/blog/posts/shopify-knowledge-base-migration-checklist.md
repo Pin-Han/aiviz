@@ -15,6 +15,7 @@ If you used Shopify's Knowledge Base app to control what AI shopping assistants 
 - Shopify's standalone Knowledge Base app stops after **January 15, 2027**; the knowledge base now lives under **Sales channels > Agentic > Knowledge base**.
 - Stores with **1,000 facts or fewer** had their facts transferred and published automatically. Stores over 1,000 facts need to re-add what they want to keep.
 - Facts Shopify drafts from your storefront stay **unpublished** until you review them — this is the step most worth double-checking.
+- Before the old app shuts down, **export or copy the customer questions it could not answer** — that list is gold, and it disappears with the app. Add one fact per question in the new knowledge base.
 - A 10-minute pass over shipping, returns, and payment facts is usually enough to confirm AI assistants are quoting your current policies.
 
 ## What moved automatically — and what did not?
@@ -34,7 +35,22 @@ The new knowledge base holds up to 1,000 facts in total, counting generated and 
 3. **Review unpublished drafts.** Facts Shopify scanned from your storefront wait for your approval. Publish the accurate ones, fix or discard the rest.
 4. **Hunt for contradictions.** The most common hiccup is not a missing fact, it is two sources disagreeing: an old policy page says returns are 30 days, your settings say 14, and the AI picks one at random. Compare pages against settings, not against what you remember setting up.
 5. **Re-add facts if you were over 1,000.** Prioritize the questions shoppers actually ask: shipping cost and time, return window, payment methods, warranty, contact.
-6. **Ask an AI assistant yourself.** Open ChatGPT or a similar assistant and ask what your store charges for shipping, how long returns take, and which payment methods you accept. Compare with reality. That is the answer your shoppers are getting.
+6. **Save the unanswered questions before the old app closes.** See the next section — this one has a hard deadline.
+7. **Ask an AI assistant yourself.** Open ChatGPT or a similar assistant and ask what your store charges for shipping, how long returns take, and which payment methods you accept. Compare with reality. That is the answer your shoppers are getting.
+
+## Before January 15: save the questions AI could not answer
+
+The old Knowledge Base app kept a record of customer questions it had no answer for. That list is the most honest market research you will ever get: real shoppers, asking real things, that your store left blank. When the app shuts down on January 15, 2027, that record goes with it.
+
+Do this before then:
+
+1. **Open the old Knowledge Base app** and find its unanswered or unmatched customer questions.
+2. **Export them if you can; copy or screenshot them if you cannot.** Even a plain text file is enough. Do not wait for a perfect export.
+3. **Sort by how often each question was asked.** The top of the list is where shoppers are quietly giving up.
+4. **Add one fact per question** in the new knowledge base (Sales channels > Agentic > Knowledge base). Keep each fact short and specific — one question, one clear answer, no marketing language.
+5. **Publish, then re-ask.** Ask an AI assistant the same questions a day later and confirm the answers now come back correct instead of blank.
+
+If a question keeps coming up and you do not have a policy for it yet — international returns, gift wrapping, wholesale pricing — that is a business decision worth making, not just a fact worth adding. The unanswered list tells you exactly which decisions shoppers are waiting on.
 
 ## Published is not verified: ask these 7 questions
 
@@ -65,6 +81,9 @@ The knowledge base now lives in your Shopify admin under Sales channels > Agenti
 
 **What happens to my facts after January 15, 2027?**
 The standalone Knowledge Base app will no longer be available after January 15, 2027. Facts already transferred to the new Agentic knowledge base stay there; facts that never moved — for example from stores over the 1,000-fact limit — need to be re-added manually.
+
+**What should I save from the old app before it shuts down?**
+The customer questions it could not answer. Export or copy that list before January 15, 2027, sort it by frequency, and add one fact per question in the new knowledge base. Once the app closes, that record is gone.
 
 **Do I need to do anything if my facts moved automatically?**
 A quick review is still worthwhile. Read the published shipping, returns, and payment facts and compare them with your current settings and policy pages, and check whether any drafted facts are waiting unpublished for your approval.
