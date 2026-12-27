@@ -10,7 +10,7 @@ const zhTW: Record<string, string> = {
   'landing.feature3.title': '一鍵修復建議',
   'landing.feature3.desc': '產出可直接複製的 JSON-LD 程式碼片段',
   'landing.footer': '免費 \u00B7 由 Shopify SEO Checkup 開發者製作',
-  'landing.brandTagline': '免費 AI 回答檢查',
+  'landing.brandTagline': '給投廣告商店的免費 AI 回答檢查',
   'landing.shell.eyebrow': 'SHOPIFY SHELL + SEO CHECKUP',
   'landing.shell.title': '在 Shell 裡建。用 SEO Checkup 驗證。',
   'landing.shell.intro': '還不熟 Shell？它是 Shopify 的對話工作區，在 shell.app 用你的商店帳號登入，就能請它用即時商店資料草擬頁面、商品更新或小 app。很快。但改得快，也可能把運費承諾寫錯，或漏掉條碼。這時候，第二雙眼睛就派上用場。',
@@ -167,7 +167,7 @@ const zhTW: Record<string, string> = {
   'share.summaryPrompt': '複製這段摘要分享：',
 
   // ── CTA ──────────────────────────────────────────────
-  'cta.title': '想持續追蹤你的 AI 可見度？',
+  'cta.title': 'AI 回答變了、可能漏掉訂單時，想收到提醒嗎？',
   'cta.desc': '自動定期掃描、變化通知 — AI 監控功能開發中，留下 email 搶先體驗。Shopify 店家可以先用 SEO Checkup 實測 AI 怎麼回答你的顧客。',
   'cta.button': '搶先體驗',
   'cta.consulting': '或洽詢 SEO / AEO / GEO 顧問服務 \u2192',
@@ -201,8 +201,8 @@ const zhTW: Record<string, string> = {
 
   // ── About Page ───────────────────────────────────────
   'about.back': '返回首頁',
-  'about.hero.title': '讓 AI 搜尋引擎找到你的商品',
-  'about.hero.subtitle': 'AIViz 是一款免費的 AI 可見度健檢工具，專為電商賣家設計。',
+  'about.hero.title': '廣告把客人帶進來，別讓 AI 答錯把訂單漏掉',
+  'about.hero.subtitle': '給正在投廣告、持續成長的商店的免費檢查：看 AI 怎麼回答運費、退貨與付款問題，修好來源，再複檢一次。',
 
   'about.what.title': '這是什麼？',
   'about.what.desc': 'Google 有 Rich Results Test，讓你檢查網頁是否符合 Google 搜尋的結構化資料標準。但 AI 搜尋引擎（ChatGPT、Perplexity、Gemini）用不同的方式理解你的商品。AIViz 就是為此而生 — 60 秒內告訴你 AI 搜得到你的商品嗎。',
@@ -299,9 +299,9 @@ const zhTW: Record<string, string> = {
   'discovery.analyzeThis': '改分析這頁',
 
   // ── Page Titles (SEO) ───────────────────────────────
-  'meta.title.home': 'SEO Checkup — 免費 AI 可見度檢查（Shopify 商家）',
-  'meta.title.about': '關於 — SEO Checkup 免費 AI 可見度檢查',
-  'meta.title.report': '{url} 的 AI 可見度報告 — SEO Checkup',
+  'meta.title.home': 'SEO Checkup — 免費檢查：AI 答錯會不會漏掉你廣告帶來的訂單？',
+  'meta.title.about': '關於 — SEO Checkup 給投廣告商店的免費檢查',
+  'meta.title.report': '{url} 的 AI 回答檢查 — SEO Checkup',
 }
 
 export default zhTW

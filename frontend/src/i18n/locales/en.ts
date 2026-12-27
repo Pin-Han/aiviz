@@ -10,7 +10,7 @@ const en: Record<string, string> = {
   'landing.feature3.title': 'One-Click Fix Suggestions',
   'landing.feature3.desc': 'Generate copy-paste JSON-LD code snippets',
   'landing.footer': 'FREE \u00B7 BY THE MAKER OF SEO CHECKUP ON SHOPIFY',
-  'landing.brandTagline': 'Free AI Answer Check',
+  'landing.brandTagline': 'Free AI-answer check for ad-driven stores',
   'landing.shell.eyebrow': 'SHOPIFY SHELL + SEO CHECKUP',
   'landing.shell.title': 'Build in Shell. Verify with SEO Checkup.',
   'landing.shell.intro': 'New to Shell? It is Shopify\'s chat workspace at shell.app: sign in with your store account and ask it to draft a page, a product update, or a small app from your live store data. Fast. But fast edits can also ship a wrong shipping promise or drop a barcode. That is where a second check earns its keep.',
@@ -167,7 +167,7 @@ const en: Record<string, string> = {
   'share.summaryPrompt': 'Copy this summary to share it:',
 
   // ── CTA ──────────────────────────────────────────────
-  'cta.title': 'Want to track your AI visibility over time?',
+  'cta.title': 'Want a heads-up when AI answers change and could lose a sale?',
   'cta.desc': 'Automated scans and change alerts — AI monitoring is in development. Leave your email for early access. Shopify stores can already test how AI answers their customers with SEO Checkup.',
   'cta.button': 'Get early access',
   'cta.consulting': 'Or inquire about SEO / AEO / GEO consulting \u2192',
@@ -201,8 +201,8 @@ const en: Record<string, string> = {
 
   // ── About Page ───────────────────────────────────────
   'about.back': 'Back to Home',
-  'about.hero.title': 'Help AI search engines find your products',
-  'about.hero.subtitle': 'AIViz is a free AI visibility health checker designed for e-commerce sellers.',
+  'about.hero.title': 'Your ads bring shoppers in. Wrong AI answers can lose them.',
+  'about.hero.subtitle': 'A free check for growing stores spending on ads: see what AI tells shoppers about your shipping, returns and payment policies, fix the source, then re-check.',
 
   'about.what.title': 'What is this?',
   'about.what.desc': 'Google has Rich Results Test to check if your page meets Google Search structured data standards. But AI search engines (ChatGPT, Perplexity, Gemini) understand your products differently. AIViz was built for this — in 60 seconds, find out if AI can discover your product.',
@@ -299,9 +299,9 @@ const en: Record<string, string> = {
   'discovery.analyzeThis': 'Analyze this page',
 
   // ── Page Titles (SEO) ───────────────────────────────
-  'meta.title.home': 'SEO Checkup — Free AI Visibility Checker for Shopify Stores',
-  'meta.title.about': 'About — SEO Checkup Free AI Visibility Checker',
-  'meta.title.report': 'AI Visibility Report for {url} — SEO Checkup',
+  'meta.title.home': 'SEO Checkup — Free check: are wrong AI answers losing your ad-driven sales?',
+  'meta.title.about': 'About — SEO Checkup free check for ad-driven stores',
+  'meta.title.report': 'AI answer check for {url} — SEO Checkup',
 }
 
 export default en

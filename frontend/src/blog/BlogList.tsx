@@ -29,7 +29,7 @@ export function BlogList({ onBack, onPost }: BlogListProps) {
         <div className="text-center py-6 animate-fade-in-up">
           <h1 className="text-2xl sm:text-3xl font-bold text-text-primary mb-2 tracking-tight">Blog</h1>
           <p className="text-sm text-text-muted">
-            {locale === 'zh-TW' ? '電商 AI 可見度趨勢與教學' : 'AI visibility insights for e-commerce'}
+            {locale === 'zh-TW' ? '白話聊聊：別讓 AI 答錯漏掉廣告帶來的訂單' : 'Plain-English notes on stopping wrong AI answers from losing ad-driven sales'}
           </p>
         </div>
 

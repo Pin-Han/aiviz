@@ -199,12 +199,12 @@ export function BlogPost({ slug, onBack, onSwitchPost }: BlogPostProps) {
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <div className="flex-1">
               <p className="text-sm font-semibold text-text-primary mb-1">
-                {post.lang === 'zh-TW' ? '想檢查你的商品 AI 可見度？' : 'Check your store\'s AI visibility'}
+                {post.lang === 'zh-TW' ? 'AI 答錯，會不會漏掉你廣告帶來的訂單？' : 'Are wrong AI answers losing your ad-driven sales?'}
               </p>
               <p className="text-sm text-text-muted">
                 {post.lang === 'zh-TW'
-                  ? '用 AIViz 免費掃描，60 秒拿到報告。'
-                  : 'Scan with AIViz for free — get your report in 60 seconds.'}
+                  ? '用 AIViz 免費掃描：檢查 AI 怎麼回答、修好、再複檢，約 60 秒。'
+                  : 'Scan free with AIViz — check what AI says, fix it, then re-check in about 60 seconds.'}
               </p>
             </div>
             <div className="flex gap-2">
