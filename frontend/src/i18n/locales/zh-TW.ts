@@ -163,6 +163,8 @@ const zhTW: Record<string, string> = {
   'share.copied': '已複製',
   'share.button': '分享',
   'share.prompt': '複製此連結分享報告：',
+  'share.summary': '複製摘要',
+  'share.summaryPrompt': '複製這段摘要分享：',
 
   // ── CTA ──────────────────────────────────────────────
   'cta.title': '想持續追蹤你的 AI 可見度？',

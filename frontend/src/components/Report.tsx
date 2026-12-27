@@ -5,7 +5,7 @@ import { useI18n } from '../i18n'
 import { NarrativeReport } from './NarrativeReport'
 import { AiSuggestions } from './AiSuggestions'
 import { SearchSimulation } from './SearchSimulation'
-import { ShareButton } from './ShareButton'
+import { ShareButton, CopySummaryButton } from './ShareButton'
 import { VisibilityHero, pageName } from './VisibilityHero'
 import { AiAnswersSection } from '../ai-answers/AiAnswersSection'
 import { GeminiAnswersSection } from './GeminiAnswersSection'
@@ -41,7 +41,8 @@ export function Report({ data, onReset, shared, onAnalyzeUrl }: ReportProps) {
               {pageName(data)} &middot; {new Date(data.analyzedAt).toLocaleString(locale)}
             </p>
           </div>
-          <div className="flex gap-2 flex-shrink-0 ml-4">
+          <div className="flex flex-wrap justify-end gap-2 flex-shrink-0 ml-4">
+            <CopySummaryButton data={data} />
             <ShareButton data={data} />
             <button
               onClick={onReset}

@@ -163,6 +163,8 @@ const en: Record<string, string> = {
   'share.copied': 'Copied',
   'share.button': 'Share',
   'share.prompt': 'Copy this link to share the report:',
+  'share.summary': 'Copy summary',
+  'share.summaryPrompt': 'Copy this summary to share it:',
 
   // ── CTA ──────────────────────────────────────────────
   'cta.title': 'Want to track your AI visibility over time?',
