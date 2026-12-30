@@ -57,7 +57,7 @@ Payment is the honest part of this story. The test store has no payment provider
 
 Because the buyer never sees your admin. They see what an AI assistant says about your shipping, your returns window, your prices. Agentic checkout is on by default now, so a wrong answer or an ineligible product can get you dropped before checkout, not after.
 
-Shell is good at making changes. It is not built to audit how outside AI channels describe you, or whether your products still meet Catalog and UCP eligibility rules like barcodes, categories, and policy pages. That outside view is the job we built SEO Checkup for. Build in Shell. Verify with SEO Checkup. Then publish.
+Shell is good at making changes. It is not built to audit how outside AI channels describe you, or whether your products still carry the details AI needs to recommend and sell them, like barcodes, categories, and policy pages. That outside view is the job we built SEO Checkup for. Build in Shell. Verify with SEO Checkup. Then publish.
 
 ## FAQ
 

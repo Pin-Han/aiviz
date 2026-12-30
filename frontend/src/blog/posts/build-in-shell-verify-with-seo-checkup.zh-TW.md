@@ -57,7 +57,7 @@ Shell 就多了我們 3 個唯讀工具：`scan_url`、`fix_priorities`、`llms_
 
 因為買家從來看不到你的後台。他看到的是 AI 助理怎麼說你的運費、退貨期限、價格。Agentic checkout 現在預設開啟，答錯或商品不符合資格，可能在結帳前就被排除，不是結帳後。
 
-Shell 擅長做變更。它不是設計來稽核外部 AI 通道怎麼描述你，或商品是否還符合 Catalog 與 UCP 資格，如條碼、分類、政策頁。這個店外視角正是我們做 SEO Checkup 的原因。在 Shell 裡建。用 SEO Checkup 驗證。然後才發布。
+Shell 擅長做變更。它不是設計來稽核外部 AI 通道怎麼描述你，或商品是否還帶著 AI 推薦與販售需要的資料，如條碼、分類、政策頁。這個店外視角正是我們做 SEO Checkup 的原因。在 Shell 裡建。用 SEO Checkup 驗證。然後才發布。
 
 ## 常見問題
 
